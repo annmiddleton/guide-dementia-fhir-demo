@@ -42,3 +42,19 @@ The Zarit Burden Interview (Mapi Research Trust), CDR, FAST, and MoCA are copyri
 - [GUIDE model page](https://www.cms.gov/priorities/innovation/innovation-models/guide)
 - [US Core 6.1.0](https://hl7.org/fhir/us/core/STU6.1/)
 - [PACIO Cognitive Status IG](https://hl7.org/fhir/us/pacio-cs/)
+
+### Intellectual property statements
+
+{% include ip-statements.xhtml %}
+
+### Dependencies
+
+{% include dependency-table.xhtml %}
+
+### Globals
+
+{% include globals-table.xhtml %}
+
+### Cross-version analysis
+
+{% include cross-version-analysis.xhtml %}
