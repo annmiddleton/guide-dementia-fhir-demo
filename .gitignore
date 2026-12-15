@@ -1,0 +1,6 @@
+output/
+fsh-generated/
+input-cache/
+temp/
+template/
+__pycache__/

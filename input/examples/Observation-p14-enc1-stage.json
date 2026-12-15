@@ -1,0 +1,51 @@
+{
+  "resourceType": "Observation",
+  "id": "p14-enc1-stage",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "fast-stage",
+        "display": "Functional Assessment Staging Tool stage"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p14"
+  },
+  "encounter": {
+    "reference": "Encounter/p14-enc1"
+  },
+  "effectiveDateTime": "2025-11-03",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging"
+    ]
+  },
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "fast-6a",
+        "display": "FAST stage 6a"
+      }
+    ]
+  },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

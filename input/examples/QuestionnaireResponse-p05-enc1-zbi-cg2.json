@@ -1,0 +1,202 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p05-enc1-zbi-cg2",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/zbi-22",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p05"
+  },
+  "encounter": {
+    "reference": "Encounter/p05-enc1"
+  },
+  "authored": "2025-10-01T10:00:00-08:00",
+  "author": {
+    "reference": "RelatedPerson/p05-cg2"
+  },
+  "source": {
+    "reference": "RelatedPerson/p05-cg2"
+  },
+  "item": [
+    {
+      "linkId": "zbi-1",
+      "answer": [
+        {
+          "valueInteger": 4
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-2",
+      "answer": [
+        {
+          "valueInteger": 4
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-3",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-4",
+      "answer": [
+        {
+          "valueInteger": 0
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-5",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-6",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-7",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-8",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-9",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-10",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-11",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-12",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-13",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-14",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-15",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-16",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-17",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-18",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-19",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-20",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-21",
+      "answer": [
+        {
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "linkId": "zbi-22",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    }
+  ]
+}

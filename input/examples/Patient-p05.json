@@ -1,0 +1,89 @@
+{
+  "resourceType": "Patient",
+  "id": "p05",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2054-5",
+            "display": "Black or African American"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Black or African American"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2186-5",
+            "display": "Not Hispanic or Latino"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Not Hispanic or Latino"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/sid/mrn",
+      "value": "MRN-P05"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-mbi",
+      "value": "7E97NY5FA68"
+    }
+  ],
+  "name": [
+    {
+      "family": "Haddad",
+      "given": [
+        "Samir"
+      ]
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1942-06-03",
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "285 Dwight Way"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94702",
+      "country": "US"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-1005",
+      "use": "home"
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

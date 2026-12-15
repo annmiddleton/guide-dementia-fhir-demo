@@ -1,0 +1,63 @@
+{
+  "resourceType": "CareTeam",
+  "id": "p17-team",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam"
+    ]
+  },
+  "status": "active",
+  "subject": {
+    "reference": "Patient/p17"
+  },
+  "participant": [
+    {
+      "role": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "309343006",
+              "display": "Physician"
+            }
+          ]
+        }
+      ],
+      "member": {
+        "reference": "Practitioner/clinician-1"
+      }
+    },
+    {
+      "role": [
+        {
+          "text": "Care navigator"
+        }
+      ],
+      "member": {
+        "reference": "Practitioner/navigator-1",
+        "display": "Care navigator"
+      }
+    },
+    {
+      "role": [
+        {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "caregiver",
+              "display": "Unpaid caregiver (GUIDE definition)"
+            }
+          ]
+        }
+      ],
+      "member": {
+        "reference": "RelatedPerson/p17-cg2"
+      }
+    }
+  ],
+  "managingOrganization": [
+    {
+      "reference": "Organization/guide-participant"
+    }
+  ]
+}

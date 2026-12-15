@@ -1,0 +1,33 @@
+{
+  "resourceType": "Coverage",
+  "id": "p16c-medicare",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "SUBSIDIZ",
+        "display": "subsidized health program"
+      }
+    ],
+    "text": "Original Medicare Parts A and B"
+  },
+  "subscriberId": "3N80QV3KA63",
+  "beneficiary": {
+    "reference": "Patient/p16c"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self",
+        "display": "Self"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "display": "Centers for Medicare & Medicaid Services"
+    }
+  ]
+}

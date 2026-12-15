@@ -1,0 +1,422 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "guide-caregiver-assessment",
+  "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-caregiver-assessment",
+  "version": "0.1.0",
+  "name": "GUIDECaregiverAssessment",
+  "title": "GUIDE Caregiver Assessment (demonstration)",
+  "status": "draft",
+  "subjectType": [
+    "Patient"
+  ],
+  "description": "Original items written for this demonstration. Domains follow GUIDE RFA Appendix B Section 1.2; items informed by Alzheimer's & Dementia 2024 (10.1002/alz.092990), Dementia 2026 (10.1177/14713012261456892), and JGIM 2026 (10.1007/s11606-026-10208-w). Not a validated instrument.",
+  "item": [
+    {
+      "linkId": "ability",
+      "text": "Ability and willingness (RFA 1.2.1)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "able",
+          "text": "Are you able to give the help this person needs right now?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "partly",
+                "display": "Partly"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "willing",
+          "text": "Are you willing to keep giving this help?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "hours",
+          "text": "About how many hours a week do you spend helping?",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "linkId": "tasks",
+      "text": "Caregiving tasks (2026 home health tool; JGIM 2026)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "task-types",
+          "text": "Which kinds of help do you give?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "adl",
+                "display": "Personal care"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "iadl",
+                "display": "Household tasks and errands"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "meds",
+                "display": "Medications"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "health",
+                "display": "Appointments and talking with providers"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "supervision",
+                "display": "Supervision and safety"
+              }
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "linkId": "coord-difficulty",
+          "text": "How hard is it to coordinate care or manage the move home after a hospital stay?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "1",
+                "display": "1 (lowest)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "2",
+                "display": "2"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3",
+                "display": "3"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "4",
+                "display": "4"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "5",
+                "display": "5 (highest)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "knowledge",
+      "text": "Knowledge (RFA 1.2.2; 2024 panel)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "dx-understanding",
+          "text": "How well do you understand the diagnosis and what to expect?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "1",
+                "display": "1 (lowest)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "2",
+                "display": "2"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3",
+                "display": "3"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "4",
+                "display": "4"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "5",
+                "display": "5 (highest)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "anosognosia",
+          "text": "Has anyone explained that the person may not recognize their own memory problems?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "supports",
+      "text": "Needs and social supports (RFA 1.2.2)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "backup",
+          "text": "Is there someone you can call on if you need help or a break?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "respite-plan",
+          "text": "If you had a few hours off from caregiving, how would you use them?",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "linkId": "wellbeing",
+      "text": "Well-being and stress (RFA 1.2.2)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "own-health",
+          "text": "How would you rate your own health?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "1",
+                "display": "1 (lowest)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "2",
+                "display": "2"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3",
+                "display": "3"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "4",
+                "display": "4"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "5",
+                "display": "5 (highest)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "stress",
+          "text": "How stressful is caregiving for you right now?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "1",
+                "display": "1 (lowest)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "2",
+                "display": "2"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3",
+                "display": "3"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "4",
+                "display": "4"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "5",
+                "display": "5 (highest)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "other-challenges",
+          "text": "What other challenges are you facing?",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "linkId": "preferences",
+      "text": "Learning and cultural preferences (2024 panel)",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "learning",
+          "text": "How do you prefer to learn new caregiving skills?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "in-person",
+                "display": "In person"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "video",
+                "display": "Video"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "written",
+                "display": "Written materials"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "group",
+                "display": "Group class"
+              }
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "linkId": "language",
+          "text": "Preferred language for materials",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# GUIDE Dementia Care FHIR Model (Unofficial Demonstration)
+# Independent work; not affiliated with or endorsed by CMS or HL7.
+id: annmiddleton.guide.dementia.demo
+canonical: https://annmiddleton.github.io/guide-dementia-fhir-demo
+name: GUIDEDementiaFHIRDemo
+title: "GUIDE Dementia Care FHIR Model (Unofficial Demonstration)"
+description: >-
+  An independent, unofficial demonstration of how the CMS GUIDE dementia care
+  model's assessments, caregiver data, and tier logic can be represented in
+  FHIR R4 on US Core 6.1.0. Uses synthetic data only.
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC-BY-4.0
+jurisdiction: urn:iso:std:iso:3166#US "United States of America"
+publisher:
+  name: Ann Middleton (independent)
+  url: https://github.com/annmiddleton
+
+dependencies:
+  hl7.fhir.us.core: 6.1.0
+
+pages:
+  index.md:
+    title: Home
+  decisions.md:
+    title: Build Decisions
+  personas.md:
+    title: Synthetic Personas
+
+menu:
+  Home: index.html
+  Build Decisions: decisions.html
+  Personas: personas.html
+  Artifacts: artifacts.html
+
+parameters:
+  show-inherited-invariants: false
+  usage-stats-opt-out: true

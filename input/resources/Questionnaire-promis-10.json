@@ -1,0 +1,64 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "promis-10",
+  "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/promis-10",
+  "version": "0.1.0",
+  "name": "PROMIS10Responses",
+  "title": "PROMIS-10 Global Health (responses only)",
+  "status": "draft",
+  "subjectType": [
+    "Patient"
+  ],
+  "item": [
+    {
+      "linkId": "Global01",
+      "text": "PROMIS-10 Global01 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global02",
+      "text": "PROMIS-10 Global02 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global03",
+      "text": "PROMIS-10 Global03 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global04",
+      "text": "PROMIS-10 Global04 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global05",
+      "text": "PROMIS-10 Global05 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global06",
+      "text": "PROMIS-10 Global06 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global07",
+      "text": "PROMIS-10 Global07 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global08",
+      "text": "PROMIS-10 Global08 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global09",
+      "text": "PROMIS-10 Global09 (see HealthMeasures for item text)",
+      "type": "integer"
+    },
+    {
+      "linkId": "Global10",
+      "text": "PROMIS-10 Global10 (see HealthMeasures for item text)",
+      "type": "integer"
+    }
+  ]
+}

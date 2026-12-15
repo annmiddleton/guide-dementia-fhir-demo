@@ -1,0 +1,47 @@
+{
+  "resourceType": "Observation",
+  "id": "p16b-enc1-promis-gmh",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "promis10-gmh-t",
+        "display": "PROMIS-10 Global Mental Health T-score"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p16b"
+  },
+  "encounter": {
+    "reference": "Encounter/p16b-enc1"
+  },
+  "effectiveDateTime": "2025-09-12",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score"
+    ]
+  },
+  "valueQuantity": {
+    "value": 43,
+    "system": "http://unitsofmeasure.org",
+    "code": "{score}"
+  },
+  "derivedFrom": [
+    {
+      "reference": "QuestionnaireResponse/p16b-enc1-promis"
+    }
+  ]
+}
