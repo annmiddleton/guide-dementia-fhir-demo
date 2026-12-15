@@ -231,11 +231,11 @@ persona("p01", ("Alvarez", "Rosa"), "female", "1945-03-12", "Mild dementia, one 
         [A("2025-09-02", "initial", "CDR", 1, "yes-one", zbi={"cg1": 25}, primary="cg1", promis=(44, 46))],
         dict(tier="tier-low-dyad", respite=False))
 persona("p02", ("Chen", "Walter"), "male", "1941-11-30", "Mild dementia, strained caregiver",
-        {"cg1": dict(name=("Chen", "Grace"), gender="female", birth="1972-02-14", rel="DAU", reld="daughter", lives_with=False, medicare=False)},
+        {"cg1": dict(name=("Chen", "Grace"), gender="female", birth="1972-02-14", rel="DAU", reld="natural daughter", lives_with=False, medicare=False)},
         [A("2025-09-10", "initial", "FAST", "4", "yes-one", zbi={"cg1": 70}, primary="cg1", promis=(41, 39))],
         dict(tier="tier-low-dyad", respite=False))
 persona("p03", ("Okonkwo", "Beatrice"), "female", "1939-05-22", "Moderate dementia, moderate strain",
-        {"cg1": dict(name=("Okonkwo", "David"), gender="male", birth="1968-09-09", rel="SON", reld="son", lives_with=True, medicare=False)},
+        {"cg1": dict(name=("Okonkwo", "David"), gender="male", birth="1968-09-09", rel="SON", reld="natural son", lives_with=True, medicare=False)},
         [A("2025-09-18", "initial", "CDR", 2, "yes-one", zbi={"cg1": 30}, primary="cg1", promis=(39, 42))],
         dict(tier="tier-moderate-dyad", respite=True))
 persona("p04", ("Novak", "Henry"), "male", "1936-01-08", "Severe dementia, high strain",
@@ -244,7 +244,7 @@ persona("p04", ("Novak", "Henry"), "male", "1936-01-08", "Severe dementia, high 
         dict(tier="tier-high-dyad", respite=True))
 persona("p05", ("Haddad", "Samir"), "male", "1942-06-03", "Two caregivers; spouse on Medicare",
         {"cg1": dict(name=("Haddad", "Leila"), gender="female", birth="1944-10-21", **SP, lives_with=True, medicare=True),
-         "cg2": dict(name=("Haddad", "Nadia"), gender="female", birth="1975-01-30", rel="DAU", reld="daughter", lives_with=False, medicare=False)},
+         "cg2": dict(name=("Haddad", "Nadia"), gender="female", birth="1975-01-30", rel="DAU", reld="natural daughter", lives_with=False, medicare=False)},
         [A("2025-10-01", "initial", "CDR", 2, "yes-multiple", zbi={"cg1": 65, "cg2": 38}, primary="cg1", promis=(38, 40))],
         dict(tier="tier-high-dyad", respite=True))
 persona("p06", ("Brennan", "Margaret"), "female", "1944-08-19", "Mild dementia, lives alone",
@@ -257,7 +257,7 @@ persona("p08", ("Jackson", "Dolores"), "female", "1940-02-27", "Caregiver undete
         {}, [A("2025-10-14", "initial", "CDR", 2, "undetermined", promis=(40, 41))],
         dict(tier="tier-pending", respite=False))
 persona("p09", ("Petrov", "Ivan"), "male", "1937-07-15", "Assisted living resident",
-        {"cg1": dict(name=("Petrov", "Anna"), gender="female", birth="1966-03-03", rel="DAU", reld="daughter", lives_with=False, medicare=False)},
+        {"cg1": dict(name=("Petrov", "Anna"), gender="female", birth="1966-03-03", rel="DAU", reld="natural daughter", lives_with=False, medicare=False)},
         [A("2025-10-20", "initial", "CDR", 2, "yes-one", res="assisted-living", zbi={"cg1": 65}, primary="cg1", promis=(37, 39))],
         dict(tier="tier-high-dyad", respite=False))
 persona("p10", ("Moreau", "Claire"), "female", "1941-04-04", "Strain rises at reassessment",
@@ -291,7 +291,7 @@ persona("p15", ("Whitfield", "George"), "male", "1937-02-14", "Caregiver and leg
         [A("2025-11-10", "initial", "CDR", 2, "yes-one", zbi={"cg1": 45}, primary="cg1", promis=(38, 41))],
         dict(tier="tier-moderate-dyad", respite=True))
 persona("p16a", ("Lopez", "Carmen"), "female", "1944-05-05", "PROMIS-10 pair, maintained",
-        {"cg1": dict(name=("Lopez", "Miguel"), gender="male", birth="1970-07-07", rel="SON", reld="son", lives_with=False, medicare=False)},
+        {"cg1": dict(name=("Lopez", "Miguel"), gender="male", birth="1970-07-07", rel="SON", reld="natural son", lives_with=False, medicare=False)},
         [A("2025-09-10", "initial", "CDR", 1, "yes-one", zbi={"cg1": 22}, primary="cg1", promis=(42, 45)),
          A("2026-09-08", "annual", "CDR", 1, "yes-one", zbi={"cg1": 24}, primary="cg1", promis=(42, 45))],
         dict(tier="tier-low-dyad", respite=False, promis="maintained"))
@@ -307,7 +307,7 @@ persona("p16c", ("Harris", "Evelyn"), "female", "1940-06-06", "PROMIS-10 pair, s
         dict(tier="tier-low-dyad", respite=False, promis="excluded"))
 persona("p17", ("Ferreira", "Antonio"), "male", "1939-08-28", "Secondary caregiver becomes primary",
         {"cg1": dict(name=("Ferreira", "Lucia"), gender="female", birth="1941-04-14", **SP, lives_with=True, medicare=False, deceased="2026-04-20"),
-         "cg2": dict(name=("Ferreira", "Sofia"), gender="female", birth="1971-10-10", rel="DAU", reld="daughter", lives_with=False, medicare=False)},
+         "cg2": dict(name=("Ferreira", "Sofia"), gender="female", birth="1971-10-10", rel="DAU", reld="natural daughter", lives_with=False, medicare=False)},
         [A("2025-09-05", "initial", "CDR", 2, "yes-multiple", zbi={"cg1": 50, "cg2": 48}, primary="cg1", promis=(39, 41)),
          A("2026-05-12", "reassessment", "CDR", 2, "yes-one", zbi={"cg2": 48}, primary="cg2", reason="reason-new-caregiver")],
         dict(tier="tier-moderate-dyad", respite=True))
@@ -462,13 +462,13 @@ def build_persona(idx, p):
         res.append(e)
         # staging
         if a["tool"] == "CDR":
-            st = obs(f"{enc}-stage", pid, local("cdr-global"), when, enc, {"valueQuantity": {"value": a["val"], "system": "http://unitsofmeasure.org", "code": "{score}"}})
+            st = obs(f"{enc}-stage", pid, local("cdr-global"), when, enc, {"valueQuantity": {"value": a["val"], "unit": "score", "system": "http://unitsofmeasure.org", "code": "1"}})
         else:
             st = obs(f"{enc}-stage", pid, local("fast-stage"), when, enc, {"valueCodeableConcept": cc(LOCAL, f"fast-{a['val']}", f"FAST stage {a['val']}")})
         st["performer"] = [ref("Practitioner", "clinician-1")]
         res.append(st)
-        res.append(obs(f"{enc}-pcg", pid, local("has-caregiver"), when, enc, {"valueCodeableConcept": local(f"pcg-{a['pcg']}")}, category="social-history", profile=False))
-        res.append(obs(f"{enc}-residence", pid, local("residence-type"), when, enc, {"valueCodeableConcept": local(f"res-{a['res']}")}, category="social-history", profile=False))
+        res.append(obs(f"{enc}-pcg", pid, local("has-caregiver"), when, enc, {"valueCodeableConcept": local(f"pcg-{a['pcg']}")}, category="social-history", performer=ref("Practitioner", "clinician-1"), profile=False))
+        res.append(obs(f"{enc}-residence", pid, local("residence-type"), when, enc, {"valueCodeableConcept": local(f"res-{a['res']}")}, category="social-history", performer=ref("Practitioner", "clinician-1"), profile=False))
         zbi_obs = {}
         for key, score in a["zbi"].items():
             rid = cg_ids[key]; qr = f"{enc}-zbi-{key}"
@@ -500,9 +500,9 @@ def build_persona(idx, p):
                         "encounter": ref("Encounter", enc), "authored": f"{when}T09:30:00-08:00", "author": ref("Patient", pid), "source": ref("Patient", pid),
                         "item": [{"linkId": f"Global{i:02d}", "answer": [{"valueInteger": random.randint(2, 4)}]} for i in range(1, 11)]})
             res.append(obs(f"{enc}-promis-gph", pid, cc(LOINC, "71971-6", "PROMIS-10 Global Physical Health (GPH) score T-score"), when, enc,
-                           {"valueQuantity": {"value": gph, "system": "http://unitsofmeasure.org", "code": "{score}"}}, derived=[ref("QuestionnaireResponse", qr)]))
+                           {"valueQuantity": {"value": gph, "unit": "score", "system": "http://unitsofmeasure.org", "code": "1"}}, derived=[ref("QuestionnaireResponse", qr)], performer=ref("Patient", pid)))
             res.append(obs(f"{enc}-promis-gmh", pid, local("promis10-gmh-t"), when, enc,
-                           {"valueQuantity": {"value": gmh, "system": "http://unitsofmeasure.org", "code": "{score}"}}, derived=[ref("QuestionnaireResponse", qr)]))
+                           {"valueQuantity": {"value": gmh, "unit": "score", "system": "http://unitsofmeasure.org", "code": "1"}}, derived=[ref("QuestionnaireResponse", qr)], performer=ref("Patient", pid)))
         # tier
         accepted = True
         if a["type"] == "reassessment" and last_accepted is not None:
@@ -515,7 +515,7 @@ def build_persona(idx, p):
             derived = [ref("Observation", f"{enc}-stage"), ref("Observation", f"{enc}-pcg"), ref("Observation", f"{enc}-residence")]
             if a["primary"]: derived.append(ref("Observation", zbi_obs[a["primary"]]))
             res.append(obs(f"{enc}-tier", pid, local("guide-tier"), when, enc, {"valueCodeableConcept": local(tier)}, category="survey",
-                           derived=derived, profile=False,
+                           derived=derived, profile=False, performer=ref("Practitioner", "clinician-1"),
                            components=[{"code": local("respite-eligible"), "valueBoolean": resp}]))
         if a["type"] == "unalignment":
             current_tier = None

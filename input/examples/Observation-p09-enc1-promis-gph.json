@@ -36,9 +36,15 @@
   },
   "valueQuantity": {
     "value": 37,
+    "unit": "score",
     "system": "http://unitsofmeasure.org",
-    "code": "{score}"
+    "code": "1"
   },
+  "performer": [
+    {
+      "reference": "Patient/p09"
+    }
+  ],
   "derivedFrom": [
     {
       "reference": "QuestionnaireResponse/p09-enc1-promis"

@@ -4,6 +4,7 @@ ValueSet: GUIDEStagingInstrumentVS
 Id: guide-staging-instrument-vs
 Title: "GUIDE Staging Instruments"
 Description: "CMS-approved staging tools: CDR global score or FAST stage."
+* ^experimental = true
 * GUIDELocalCodes#cdr-global
 * GUIDELocalCodes#fast-stage
 
@@ -11,6 +12,7 @@ ValueSet: GUIDEFASTStageVS
 Id: guide-fast-stage-vs
 Title: "GUIDE FAST Stages"
 Description: "FAST stages 1 to 7f."
+* ^experimental = true
 * GUIDELocalCodes#fast-1
 * GUIDELocalCodes#fast-2
 * GUIDELocalCodes#fast-3
@@ -30,8 +32,9 @@ Description: "FAST stages 1 to 7f."
 
 ValueSet: GUIDECaregiverStatusVS
 Id: guide-caregiver-status-vs
-Title: "GUIDE Caregiver Status"
+Title: "GUIDE Caregiver Status Values"
 Description: "PAAF has_pcg values."
+* ^experimental = true
 * GUIDELocalCodes#pcg-yes-multiple
 * GUIDELocalCodes#pcg-yes-one
 * GUIDELocalCodes#pcg-no
@@ -39,8 +42,9 @@ Description: "PAAF has_pcg values."
 
 ValueSet: GUIDEResidenceTypeVS
 Id: guide-residence-type-vs
-Title: "GUIDE Residence Types"
+Title: "GUIDE Residence Type Values"
 Description: "PAAF residence_type values, plus long-term nursing home for unalignment."
+* ^experimental = true
 * GUIDELocalCodes#res-private
 * GUIDELocalCodes#res-assisted-living
 * GUIDELocalCodes#res-memory-care
@@ -48,8 +52,9 @@ Description: "PAAF residence_type values, plus long-term nursing home for unalig
 
 ValueSet: GUIDETierVS
 Id: guide-tier-vs
-Title: "GUIDE Tiers"
+Title: "GUIDE Tier Values"
 Description: "The five GUIDE tiers from RFA Table 2, plus pending when caregiver status is undetermined."
+* ^experimental = true
 * GUIDELocalCodes#tier-low-dyad
 * GUIDELocalCodes#tier-moderate-dyad
 * GUIDELocalCodes#tier-high-dyad
@@ -61,6 +66,7 @@ ValueSet: GUIDEAssessmentTypeVS
 Id: guide-assessment-type-vs
 Title: "GUIDE Assessment Types"
 Description: "Initial, reassessment, annual, and unalignment."
+* ^experimental = true
 * GUIDELocalCodes#assess-initial
 * GUIDELocalCodes#assess-reassessment
 * GUIDELocalCodes#assess-annual
@@ -70,6 +76,7 @@ ValueSet: GUIDEAssessmentReasonVS
 Id: guide-assessment-reason-vs
 Title: "GUIDE Assessment Reasons"
 Description: "Reassessment and unalignment reasons."
+* ^experimental = true
 * GUIDELocalCodes#reason-stage-change
 * GUIDELocalCodes#reason-caregiver-burden
 * GUIDELocalCodes#reason-caregiver-loss
@@ -81,6 +88,7 @@ ValueSet: GUIDEUnalignmentReasonVS
 Id: guide-unalignment-reason-vs
 Title: "GUIDE Unalignment Reasons"
 Description: "Why alignment ended."
+* ^experimental = true
 * GUIDELocalCodes#unalign-ineligible-stage
 * GUIDELocalCodes#unalign-nursing-home
 
@@ -88,5 +96,6 @@ ValueSet: GUIDEPromisScoreVS
 Id: guide-promis-score-vs
 Title: "GUIDE PROMIS-10 T-Scores"
 Description: "PROMIS-10 Global Physical Health (LOINC) and Global Mental Health (local, pending a confirmed LOINC code) T-scores."
+* ^experimental = true
 * $LNC#71971-6 "PROMIS-10 Global Physical Health (GPH) score T-score"
 * GUIDELocalCodes#promis10-gmh-t

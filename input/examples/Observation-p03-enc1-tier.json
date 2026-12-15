@@ -38,6 +38,11 @@
       }
     ]
   },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ],
   "derivedFrom": [
     {
       "reference": "Observation/p03-enc1-stage"

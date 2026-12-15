@@ -38,6 +38,11 @@
       }
     ]
   },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ],
   "meta": {
     "profile": [
       "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type"
