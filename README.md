@@ -22,7 +22,7 @@ Independent work by Ann Middleton. Not affiliated with or endorsed by CMS or HL7
 Rebuild the data and IG inputs after any change:
 
 ```
-python3 generate.py && python3 test_personas.py && python3 prepare_ig.py && python3 check_ig.py
+python3 generate.py && python3 test_personas.py && python3 prepare_ig.py && python3 describe.py && python3 check_ig.py
 ```
 
 ## Build the guide on your computer

@@ -1,0 +1,106 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p02-enc1-promis",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/promis-10",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p02"
+  },
+  "encounter": {
+    "reference": "Encounter/p02-enc1"
+  },
+  "authored": "2025-09-10T09:30:00-08:00",
+  "author": {
+    "reference": "Patient/p02"
+  },
+  "source": {
+    "reference": "Patient/p02"
+  },
+  "item": [
+    {
+      "linkId": "Global01",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "Global02",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "Global03",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "Global04",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "Global05",
+      "answer": [
+        {
+          "valueInteger": 4
+        }
+      ]
+    },
+    {
+      "linkId": "Global06",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "Global07",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "Global08",
+      "answer": [
+        {
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "linkId": "Global09",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "linkId": "Global10",
+      "answer": [
+        {
+          "valueInteger": 3
+        }
+      ]
+    }
+  ]
+}

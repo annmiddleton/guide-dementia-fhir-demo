@@ -1,0 +1,1099 @@
+{
+  "resourceType": "Bundle",
+  "id": "shared",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/CodeSystem/guide-local",
+      "resource": {
+        "resourceType": "CodeSystem",
+        "id": "guide-local",
+        "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "version": "0.1.0",
+        "name": "GUIDELocalCodes",
+        "title": "GUIDE Demo Local Codes (Unofficial)",
+        "status": "draft",
+        "experimental": true,
+        "publisher": "Ann Middleton (independent; not CMS or HL7)",
+        "description": "Temporary local codes for concepts with no standard code. Each should be retired when a standard code exists.",
+        "caseSensitive": true,
+        "content": "complete",
+        "property": [
+          {
+            "code": "rank",
+            "uri": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local#rank",
+            "type": "integer",
+            "description": "Ordinal position of a FAST stage, 1 (stage 1) to 16 (stage 7f), for sorting and progression analytics"
+          }
+        ],
+        "concept": [
+          {
+            "code": "cdr-global",
+            "display": "Clinical Dementia Rating global score",
+            "definition": "Global CDR (0, 0.5, 1, 2, 3). Panel LOINC 72088-8; global score LOINC not confirmed."
+          },
+          {
+            "code": "fast-stage",
+            "display": "Functional Assessment Staging Tool stage",
+            "definition": "FAST stage 1 to 7 with substages 6a-6e, 7a-7f. No dedicated LOINC."
+          },
+          {
+            "code": "zbi22-total",
+            "display": "Zarit Burden Interview 22-item total score",
+            "definition": "0 to 88. No LOINC found; pending a LOINC new-term request."
+          },
+          {
+            "code": "promis10-gmh-t",
+            "display": "PROMIS-10 Global Mental Health T-score",
+            "definition": "LOINC code not confirmed; physical T-score uses LOINC 71971-6."
+          },
+          {
+            "code": "has-caregiver",
+            "display": "Caregiver status (PAAF has_pcg)",
+            "definition": "Whether the patient has a caregiver."
+          },
+          {
+            "code": "residence-type",
+            "display": "Residence type (PAAF residence_type)",
+            "definition": "Where the patient lives."
+          },
+          {
+            "code": "guide-tier",
+            "display": "GUIDE model tier",
+            "definition": "Tier assigned from staging and caregiver burden (RFA Table 2)."
+          },
+          {
+            "code": "respite-eligible",
+            "display": "GUIDE respite eligibility",
+            "definition": "Moderate or high dyad tier and not living in a residential care community."
+          },
+          {
+            "code": "cg-assessment",
+            "display": "GUIDE caregiver assessment",
+            "definition": "Caregiver assessment per RFA Appendix B, Section 1.2."
+          },
+          {
+            "code": "tier-low-dyad",
+            "display": "Low complexity dyad tier",
+            "definition": "Mild dementia, has caregiver."
+          },
+          {
+            "code": "tier-moderate-dyad",
+            "display": "Moderate complexity dyad tier",
+            "definition": "Moderate or severe dementia, ZBI 0-60."
+          },
+          {
+            "code": "tier-high-dyad",
+            "display": "High complexity dyad tier",
+            "definition": "Moderate or severe dementia, ZBI 61-88."
+          },
+          {
+            "code": "tier-low-individual",
+            "display": "Low complexity individual tier",
+            "definition": "Mild dementia, no caregiver."
+          },
+          {
+            "code": "tier-modhigh-individual",
+            "display": "Moderate to high complexity individual tier",
+            "definition": "Moderate or severe dementia, no caregiver."
+          },
+          {
+            "code": "tier-pending",
+            "display": "Tier pending",
+            "definition": "Caregiver status undetermined; tier not yet assignable."
+          },
+          {
+            "code": "assess-initial",
+            "display": "Initial comprehensive assessment"
+          },
+          {
+            "code": "assess-reassessment",
+            "display": "Reassessment",
+            "definition": "Triggered by change in stage, caregiver status or burden, or residence."
+          },
+          {
+            "code": "assess-annual",
+            "display": "Annual comprehensive assessment"
+          },
+          {
+            "code": "assess-unalignment",
+            "display": "Unalignment"
+          },
+          {
+            "code": "pcg-yes-multiple",
+            "display": "Yes, multiple caregivers"
+          },
+          {
+            "code": "pcg-yes-one",
+            "display": "Yes, one caregiver"
+          },
+          {
+            "code": "pcg-no",
+            "display": "No caregiver"
+          },
+          {
+            "code": "pcg-undetermined",
+            "display": "Caregiver status undetermined"
+          },
+          {
+            "code": "res-private",
+            "display": "Private residence"
+          },
+          {
+            "code": "res-assisted-living",
+            "display": "Assisted living facility",
+            "definition": "Residential care community; no GUIDE respite."
+          },
+          {
+            "code": "res-memory-care",
+            "display": "Memory care program",
+            "definition": "Residential care community; no GUIDE respite."
+          },
+          {
+            "code": "res-nursing-home",
+            "display": "Long-term nursing home",
+            "definition": "Not eligible for GUIDE."
+          },
+          {
+            "code": "caregiver",
+            "display": "Unpaid caregiver (GUIDE definition)",
+            "definition": "Relative or unpaid nonrelative who assists with ADLs or IADLs."
+          },
+          {
+            "code": "reason-stage-change",
+            "display": "Change in dementia severity"
+          },
+          {
+            "code": "reason-caregiver-burden",
+            "display": "Change in caregiver burden (ZBI)"
+          },
+          {
+            "code": "reason-caregiver-loss",
+            "display": "Loss of caregiver"
+          },
+          {
+            "code": "reason-new-caregiver",
+            "display": "New primary caregiver"
+          },
+          {
+            "code": "unalign-ineligible-stage",
+            "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+          },
+          {
+            "code": "unalign-nursing-home",
+            "display": "Long-term nursing home resident"
+          },
+          {
+            "code": "dementia-attestation",
+            "display": "Clinician dementia attestation",
+            "definition": "NIA-AA or DSM-5 criteria, or documented diagnosis."
+          },
+          {
+            "code": "fast-1",
+            "display": "FAST stage 1",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 1
+              }
+            ]
+          },
+          {
+            "code": "fast-2",
+            "display": "FAST stage 2",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "code": "fast-3",
+            "display": "FAST stage 3",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "code": "fast-4",
+            "display": "FAST stage 4",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "code": "fast-5",
+            "display": "FAST stage 5",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 5
+              }
+            ]
+          },
+          {
+            "code": "fast-6a",
+            "display": "FAST stage 6a",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 6
+              }
+            ]
+          },
+          {
+            "code": "fast-6b",
+            "display": "FAST stage 6b",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 7
+              }
+            ]
+          },
+          {
+            "code": "fast-6c",
+            "display": "FAST stage 6c",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 8
+              }
+            ]
+          },
+          {
+            "code": "fast-6d",
+            "display": "FAST stage 6d",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 9
+              }
+            ]
+          },
+          {
+            "code": "fast-6e",
+            "display": "FAST stage 6e",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 10
+              }
+            ]
+          },
+          {
+            "code": "fast-7a",
+            "display": "FAST stage 7a",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 11
+              }
+            ]
+          },
+          {
+            "code": "fast-7b",
+            "display": "FAST stage 7b",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 12
+              }
+            ]
+          },
+          {
+            "code": "fast-7c",
+            "display": "FAST stage 7c",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 13
+              }
+            ]
+          },
+          {
+            "code": "fast-7d",
+            "display": "FAST stage 7d",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 14
+              }
+            ]
+          },
+          {
+            "code": "fast-7e",
+            "display": "FAST stage 7e",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 15
+              }
+            ]
+          },
+          {
+            "code": "fast-7f",
+            "display": "FAST stage 7f",
+            "property": [
+              {
+                "code": "rank",
+                "valueInteger": 16
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "CodeSystem/guide-local"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Organization/guide-participant",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "guide-participant",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "active": true,
+        "name": "East Bay Memory Care Program (synthetic GUIDE participant)",
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.4.4",
+            "value": "00-0000000"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1999999984"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "510-555-0100"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "100 Example Way"
+            ],
+            "city": "Berkeley",
+            "state": "CA",
+            "postalCode": "94704",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/guide-participant"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Practitioner/clinician-1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "clinician-1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1999999976"
+          }
+        ],
+        "name": [
+          {
+            "family": "Okafor",
+            "given": [
+              "Renee"
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/clinician-1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Practitioner/navigator-1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "navigator-1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1999999950"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lindqvist",
+            "given": [
+              "Marco"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/navigator-1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Questionnaire/zbi-22",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "zbi-22",
+        "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/zbi-22",
+        "version": "0.1.0",
+        "name": "ZBI22Scores",
+        "title": "Zarit Burden Interview, 22-item (scores only)",
+        "status": "draft",
+        "subjectType": [
+          "Patient"
+        ],
+        "description": "Shell for ZBI-22 item scores (0-4 each). Item text is copyrighted (Mapi Research Trust) and not reproduced.",
+        "item": [
+          {
+            "linkId": "zbi-1",
+            "text": "ZBI-22 item 1 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-2",
+            "text": "ZBI-22 item 2 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-3",
+            "text": "ZBI-22 item 3 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-4",
+            "text": "ZBI-22 item 4 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-5",
+            "text": "ZBI-22 item 5 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-6",
+            "text": "ZBI-22 item 6 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-7",
+            "text": "ZBI-22 item 7 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-8",
+            "text": "ZBI-22 item 8 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-9",
+            "text": "ZBI-22 item 9 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-10",
+            "text": "ZBI-22 item 10 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-11",
+            "text": "ZBI-22 item 11 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-12",
+            "text": "ZBI-22 item 12 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-13",
+            "text": "ZBI-22 item 13 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-14",
+            "text": "ZBI-22 item 14 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-15",
+            "text": "ZBI-22 item 15 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-16",
+            "text": "ZBI-22 item 16 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-17",
+            "text": "ZBI-22 item 17 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-18",
+            "text": "ZBI-22 item 18 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-19",
+            "text": "ZBI-22 item 19 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-20",
+            "text": "ZBI-22 item 20 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-21",
+            "text": "ZBI-22 item 21 (licensed text not reproduced)",
+            "type": "integer"
+          },
+          {
+            "linkId": "zbi-22",
+            "text": "ZBI-22 item 22 (licensed text not reproduced)",
+            "type": "integer"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Questionnaire/zbi-22"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Questionnaire/promis-10",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "promis-10",
+        "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/promis-10",
+        "version": "0.1.0",
+        "name": "PROMIS10Responses",
+        "title": "PROMIS-10 Global Health (responses only)",
+        "status": "draft",
+        "subjectType": [
+          "Patient"
+        ],
+        "item": [
+          {
+            "linkId": "Global01",
+            "text": "PROMIS-10 Global01 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global02",
+            "text": "PROMIS-10 Global02 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global03",
+            "text": "PROMIS-10 Global03 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global04",
+            "text": "PROMIS-10 Global04 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global05",
+            "text": "PROMIS-10 Global05 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global06",
+            "text": "PROMIS-10 Global06 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global07",
+            "text": "PROMIS-10 Global07 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global08",
+            "text": "PROMIS-10 Global08 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global09",
+            "text": "PROMIS-10 Global09 (see HealthMeasures for item text)",
+            "type": "integer"
+          },
+          {
+            "linkId": "Global10",
+            "text": "PROMIS-10 Global10 (see HealthMeasures for item text)",
+            "type": "integer"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Questionnaire/promis-10"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Questionnaire/guide-caregiver-assessment",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "guide-caregiver-assessment",
+        "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-caregiver-assessment",
+        "version": "0.1.0",
+        "name": "GUIDECaregiverAssessment",
+        "title": "GUIDE Caregiver Assessment (demonstration)",
+        "status": "draft",
+        "subjectType": [
+          "Patient"
+        ],
+        "description": "Original items written for this demonstration. Domains follow GUIDE RFA Appendix B Section 1.2; items informed by Alzheimer's & Dementia 2024 (10.1002/alz.092990), Dementia 2026 (10.1177/14713012261456892), and JGIM 2026 (10.1007/s11606-026-10208-w). Not a validated instrument.",
+        "item": [
+          {
+            "linkId": "ability",
+            "text": "Ability and willingness (RFA 1.2.1)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "able",
+                "text": "Are you able to give the help this person needs right now?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes",
+                      "display": "Yes"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "partly",
+                      "display": "Partly"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "no",
+                      "display": "No"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "willing",
+                "text": "Are you willing to keep giving this help?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes",
+                      "display": "Yes"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "unsure",
+                      "display": "Unsure"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "no",
+                      "display": "No"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "hours",
+                "text": "About how many hours a week do you spend helping?",
+                "type": "integer"
+              }
+            ]
+          },
+          {
+            "linkId": "tasks",
+            "text": "Caregiving tasks (2026 home health tool; JGIM 2026)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "task-types",
+                "text": "Which kinds of help do you give?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "adl",
+                      "display": "Personal care"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "iadl",
+                      "display": "Household tasks and errands"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "meds",
+                      "display": "Medications"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "health",
+                      "display": "Appointments and talking with providers"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "supervision",
+                      "display": "Supervision and safety"
+                    }
+                  }
+                ],
+                "repeats": true
+              },
+              {
+                "linkId": "coord-difficulty",
+                "text": "How hard is it to coordinate care or manage the move home after a hospital stay?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "1",
+                      "display": "1 (lowest)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "2",
+                      "display": "2"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3",
+                      "display": "3"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "4",
+                      "display": "4"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "5",
+                      "display": "5 (highest)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "knowledge",
+            "text": "Knowledge (RFA 1.2.2; 2024 panel)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "dx-understanding",
+                "text": "How well do you understand the diagnosis and what to expect?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "1",
+                      "display": "1 (lowest)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "2",
+                      "display": "2"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3",
+                      "display": "3"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "4",
+                      "display": "4"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "5",
+                      "display": "5 (highest)"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "anosognosia",
+                "text": "Has anyone explained that the person may not recognize their own memory problems?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes",
+                      "display": "Yes"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "no",
+                      "display": "No"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "supports",
+            "text": "Needs and social supports (RFA 1.2.2)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "backup",
+                "text": "Is there someone you can call on if you need help or a break?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes",
+                      "display": "Yes"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "no",
+                      "display": "No"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "respite-plan",
+                "text": "If you had a few hours off from caregiving, how would you use them?",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "linkId": "wellbeing",
+            "text": "Well-being and stress (RFA 1.2.2)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "own-health",
+                "text": "How would you rate your own health?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "1",
+                      "display": "1 (lowest)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "2",
+                      "display": "2"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3",
+                      "display": "3"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "4",
+                      "display": "4"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "5",
+                      "display": "5 (highest)"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "stress",
+                "text": "How stressful is caregiving for you right now?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "1",
+                      "display": "1 (lowest)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "2",
+                      "display": "2"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3",
+                      "display": "3"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "4",
+                      "display": "4"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "5",
+                      "display": "5 (highest)"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "other-challenges",
+                "text": "What other challenges are you facing?",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "linkId": "preferences",
+            "text": "Learning and cultural preferences (2024 panel)",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "learning",
+                "text": "How do you prefer to learn new caregiving skills?",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "in-person",
+                      "display": "In person"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "video",
+                      "display": "Video"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "written",
+                      "display": "Written materials"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "group",
+                      "display": "Group class"
+                    }
+                  }
+                ],
+                "repeats": true
+              },
+              {
+                "linkId": "language",
+                "text": "Preferred language for materials",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Questionnaire/guide-caregiver-assessment"
+      }
+    }
+  ]
+}

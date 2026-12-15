@@ -1,0 +1,43 @@
+{
+  "resourceType": "Provenance",
+  "id": "p12-attestation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+  },
+  "target": [
+    {
+      "reference": "Condition/p12-dementia"
+    }
+  ],
+  "recorded": "2025-10-20T17:00:00-08:00",
+  "activity": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "dementia-attestation",
+        "display": "Clinician dementia attestation"
+      }
+    ]
+  },
+  "agent": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+            "code": "author",
+            "display": "Author"
+          }
+        ]
+      },
+      "who": {
+        "reference": "Practitioner/clinician-1"
+      },
+      "onBehalfOf": {
+        "reference": "Organization/guide-participant"
+      }
+    }
+  ]
+}

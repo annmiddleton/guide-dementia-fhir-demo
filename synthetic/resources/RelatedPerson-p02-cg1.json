@@ -1,0 +1,71 @@
+{
+  "resourceType": "RelatedPerson",
+  "id": "p02-cg1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson"
+    ]
+  },
+  "active": true,
+  "patient": {
+    "reference": "Patient/p02"
+  },
+  "relationship": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "DAU",
+          "display": "natural daughter"
+        }
+      ]
+    },
+    {
+      "coding": [
+        {
+          "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+          "code": "caregiver",
+          "display": "Unpaid caregiver (GUIDE definition)"
+        }
+      ]
+    }
+  ],
+  "name": [
+    {
+      "family": "Chen",
+      "given": [
+        "Grace"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1972-02-14",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-2020"
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "285 Dwight Way"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94702",
+      "country": "US"
+    }
+  ],
+  "extension": [
+    {
+      "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/primary-caregiver",
+      "valueBoolean": true
+    },
+    {
+      "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/lives-with-patient",
+      "valueBoolean": false
+    }
+  ]
+}

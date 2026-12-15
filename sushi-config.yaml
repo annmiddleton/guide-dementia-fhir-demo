@@ -39,3 +39,2325 @@ menu:
 parameters:
   show-inherited-invariants: false
   usage-stats-opt-out: true
+
+# ---- BEGIN GENERATED RESOURCES (written by describe.py; edit the script, not this block) ----
+resources:
+  CareTeam/p01-team:
+    name: "p01-team"
+    description: "Care team (clinician, care navigator, caregivers) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p02-team:
+    name: "p02-team"
+    description: "Care team (clinician, care navigator, caregivers) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p03-team:
+    name: "p03-team"
+    description: "Care team (clinician, care navigator, caregivers) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p04-team:
+    name: "p04-team"
+    description: "Care team (clinician, care navigator, caregivers) for p04 (severe dementia, high strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p05-team:
+    name: "p05-team"
+    description: "Care team (clinician, care navigator, caregivers) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p06-team:
+    name: "p06-team"
+    description: "Care team (clinician, care navigator, caregivers) for p06 (mild dementia, lives alone)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p07-team:
+    name: "p07-team"
+    description: "Care team (clinician, care navigator, caregivers) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p08-team:
+    name: "p08-team"
+    description: "Care team (clinician, care navigator, caregivers) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p09-team:
+    name: "p09-team"
+    description: "Care team (clinician, care navigator, caregivers) for p09 (assisted living resident)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p10-team:
+    name: "p10-team"
+    description: "Care team (clinician, care navigator, caregivers) for p10 (strain rises at reassessment)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p11-team:
+    name: "p11-team"
+    description: "Care team (clinician, care navigator, caregivers) for p11 (reassessment too soon)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p12-team:
+    name: "p12-team"
+    description: "Care team (clinician, care navigator, caregivers) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p13-team:
+    name: "p13-team"
+    description: "Care team (clinician, care navigator, caregivers) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p14-team:
+    name: "p14-team"
+    description: "Care team (clinician, care navigator, caregivers) for p14 (nursing home admission)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p15-team:
+    name: "p15-team"
+    description: "Care team (clinician, care navigator, caregivers) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p16a-team:
+    name: "p16a-team"
+    description: "Care team (clinician, care navigator, caregivers) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p16b-team:
+    name: "p16b-team"
+    description: "Care team (clinician, care navigator, caregivers) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p16c-team:
+    name: "p16c-team"
+    description: "Care team (clinician, care navigator, caregivers) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  CareTeam/p17-team:
+    name: "p17-team"
+    description: "Care team (clinician, care navigator, caregivers) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam
+  Condition/p01-dementia:
+    name: "p01-dementia"
+    description: "Dementia diagnosis (F03.90) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p02-dementia:
+    name: "p02-dementia"
+    description: "Dementia diagnosis (G30.9) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p03-dementia:
+    name: "p03-dementia"
+    description: "Dementia diagnosis (F03.90) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p04-dementia:
+    name: "p04-dementia"
+    description: "Dementia diagnosis (G30.9) for p04 (severe dementia, high strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p05-dementia:
+    name: "p05-dementia"
+    description: "Dementia diagnosis (F03.90) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p06-dementia:
+    name: "p06-dementia"
+    description: "Dementia diagnosis (G30.9) for p06 (mild dementia, lives alone)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p07-dementia:
+    name: "p07-dementia"
+    description: "Dementia diagnosis (F03.90) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p08-dementia:
+    name: "p08-dementia"
+    description: "Dementia diagnosis (G30.9) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p09-dementia:
+    name: "p09-dementia"
+    description: "Dementia diagnosis (F03.90) for p09 (assisted living resident)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p10-dementia:
+    name: "p10-dementia"
+    description: "Dementia diagnosis (G30.9) for p10 (strain rises at reassessment)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p11-dementia:
+    name: "p11-dementia"
+    description: "Dementia diagnosis (F03.90) for p11 (reassessment too soon)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p12-dementia:
+    name: "p12-dementia"
+    description: "Dementia diagnosis (G30.9) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p13-dementia:
+    name: "p13-dementia"
+    description: "Dementia diagnosis (F03.90) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p14-dementia:
+    name: "p14-dementia"
+    description: "Dementia diagnosis (G30.9) for p14 (nursing home admission)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p15-dementia:
+    name: "p15-dementia"
+    description: "Dementia diagnosis (F03.90) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p16a-dementia:
+    name: "p16a-dementia"
+    description: "Dementia diagnosis (G30.9) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p16b-dementia:
+    name: "p16b-dementia"
+    description: "Dementia diagnosis (F03.90) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p16c-dementia:
+    name: "p16c-dementia"
+    description: "Dementia diagnosis (G30.9) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Condition/p17-dementia:
+    name: "p17-dementia"
+    description: "Dementia diagnosis (F03.90) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns
+  Consent/p01-alignment-consent:
+    name: "p01-alignment-consent"
+    description: "Consent to GUIDE alignment for p01 (mild dementia, one caregiver)"
+    exampleBoolean: true
+  Consent/p01-cg1-data-consent:
+    name: "p01-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p01 (mild dementia, one caregiver)"
+    exampleBoolean: true
+  Consent/p02-alignment-consent:
+    name: "p02-alignment-consent"
+    description: "Consent to GUIDE alignment for p02 (mild dementia, strained caregiver)"
+    exampleBoolean: true
+  Consent/p02-cg1-data-consent:
+    name: "p02-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p02 (mild dementia, strained caregiver)"
+    exampleBoolean: true
+  Consent/p03-alignment-consent:
+    name: "p03-alignment-consent"
+    description: "Consent to GUIDE alignment for p03 (moderate dementia, moderate strain)"
+    exampleBoolean: true
+  Consent/p03-cg1-data-consent:
+    name: "p03-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p03 (moderate dementia, moderate strain)"
+    exampleBoolean: true
+  Consent/p04-alignment-consent:
+    name: "p04-alignment-consent"
+    description: "Consent to GUIDE alignment for p04 (severe dementia, high strain)"
+    exampleBoolean: true
+  Consent/p04-cg1-data-consent:
+    name: "p04-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p04 (severe dementia, high strain)"
+    exampleBoolean: true
+  Consent/p05-alignment-consent:
+    name: "p05-alignment-consent"
+    description: "Consent to GUIDE alignment for p05 (two caregivers; spouse on Medicare)"
+    exampleBoolean: true
+  Consent/p05-cg1-data-consent:
+    name: "p05-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p05 (two caregivers; spouse on Medicare)"
+    exampleBoolean: true
+  Consent/p05-cg2-data-consent:
+    name: "p05-cg2-data-consent"
+    description: "Caregiver consent to share their own data, for p05 (two caregivers; spouse on Medicare)"
+    exampleBoolean: true
+  Consent/p06-alignment-consent:
+    name: "p06-alignment-consent"
+    description: "Consent to GUIDE alignment for p06 (mild dementia, lives alone)"
+    exampleBoolean: true
+  Consent/p07-alignment-consent:
+    name: "p07-alignment-consent"
+    description: "Consent to GUIDE alignment for p07 (severe dementia, no caregiver found)"
+    exampleBoolean: true
+  Consent/p08-alignment-consent:
+    name: "p08-alignment-consent"
+    description: "Consent to GUIDE alignment for p08 (caregiver undetermined at intake)"
+    exampleBoolean: true
+  Consent/p09-alignment-consent:
+    name: "p09-alignment-consent"
+    description: "Consent to GUIDE alignment for p09 (assisted living resident)"
+    exampleBoolean: true
+  Consent/p09-cg1-data-consent:
+    name: "p09-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p09 (assisted living resident)"
+    exampleBoolean: true
+  Consent/p10-alignment-consent:
+    name: "p10-alignment-consent"
+    description: "Consent to GUIDE alignment for p10 (strain rises at reassessment)"
+    exampleBoolean: true
+  Consent/p10-cg1-data-consent:
+    name: "p10-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p10 (strain rises at reassessment)"
+    exampleBoolean: true
+  Consent/p11-alignment-consent:
+    name: "p11-alignment-consent"
+    description: "Consent to GUIDE alignment for p11 (reassessment too soon)"
+    exampleBoolean: true
+  Consent/p11-cg1-data-consent:
+    name: "p11-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p11 (reassessment too soon)"
+    exampleBoolean: true
+  Consent/p12-alignment-consent:
+    name: "p12-alignment-consent"
+    description: "Consent to GUIDE alignment for p12 (caregiver lost, no other caregiver)"
+    exampleBoolean: true
+  Consent/p12-cg1-data-consent:
+    name: "p12-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p12 (caregiver lost, no other caregiver)"
+    exampleBoolean: true
+  Consent/p13-alignment-consent:
+    name: "p13-alignment-consent"
+    description: "Consent to GUIDE alignment for p13 (CDR rescored below eligibility)"
+    exampleBoolean: true
+  Consent/p13-cg1-data-consent:
+    name: "p13-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p13 (CDR rescored below eligibility)"
+    exampleBoolean: true
+  Consent/p14-alignment-consent:
+    name: "p14-alignment-consent"
+    description: "Consent to GUIDE alignment for p14 (nursing home admission)"
+    exampleBoolean: true
+  Consent/p14-cg1-data-consent:
+    name: "p14-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p14 (nursing home admission)"
+    exampleBoolean: true
+  Consent/p15-alignment-consent:
+    name: "p15-alignment-consent"
+    description: "Consent to GUIDE alignment for p15 (caregiver and legal representative differ)"
+    exampleBoolean: true
+  Consent/p15-cg1-data-consent:
+    name: "p15-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p15 (caregiver and legal representative differ)"
+    exampleBoolean: true
+  Consent/p16a-alignment-consent:
+    name: "p16a-alignment-consent"
+    description: "Consent to GUIDE alignment for p16a (PROMIS-10 pair, maintained)"
+    exampleBoolean: true
+  Consent/p16a-cg1-data-consent:
+    name: "p16a-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p16a (PROMIS-10 pair, maintained)"
+    exampleBoolean: true
+  Consent/p16b-alignment-consent:
+    name: "p16b-alignment-consent"
+    description: "Consent to GUIDE alignment for p16b (PROMIS-10 pair, improved)"
+    exampleBoolean: true
+  Consent/p16b-cg1-data-consent:
+    name: "p16b-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p16b (PROMIS-10 pair, improved)"
+    exampleBoolean: true
+  Consent/p16c-alignment-consent:
+    name: "p16c-alignment-consent"
+    description: "Consent to GUIDE alignment for p16c (PROMIS-10 pair, second survey missing)"
+    exampleBoolean: true
+  Consent/p16c-cg1-data-consent:
+    name: "p16c-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p16c (PROMIS-10 pair, second survey missing)"
+    exampleBoolean: true
+  Consent/p17-alignment-consent:
+    name: "p17-alignment-consent"
+    description: "Consent to GUIDE alignment for p17 (secondary caregiver becomes primary)"
+    exampleBoolean: true
+  Consent/p17-cg1-data-consent:
+    name: "p17-cg1-data-consent"
+    description: "Caregiver consent to share their own data, for p17 (secondary caregiver becomes primary)"
+    exampleBoolean: true
+  Consent/p17-cg2-data-consent:
+    name: "p17-cg2-data-consent"
+    description: "Caregiver consent to share their own data, for p17 (secondary caregiver becomes primary)"
+    exampleBoolean: true
+  Coverage/p01-medicare:
+    name: "p01-medicare"
+    description: "Original Medicare Parts A and B coverage for p01 (mild dementia, one caregiver)"
+    exampleBoolean: true
+  Coverage/p02-medicare:
+    name: "p02-medicare"
+    description: "Original Medicare Parts A and B coverage for p02 (mild dementia, strained caregiver)"
+    exampleBoolean: true
+  Coverage/p03-medicare:
+    name: "p03-medicare"
+    description: "Original Medicare Parts A and B coverage for p03 (moderate dementia, moderate strain)"
+    exampleBoolean: true
+  Coverage/p04-medicare:
+    name: "p04-medicare"
+    description: "Original Medicare Parts A and B coverage for p04 (severe dementia, high strain)"
+    exampleBoolean: true
+  Coverage/p05-medicare:
+    name: "p05-medicare"
+    description: "Original Medicare Parts A and B coverage for p05 (two caregivers; spouse on Medicare)"
+    exampleBoolean: true
+  Coverage/p06-medicare:
+    name: "p06-medicare"
+    description: "Original Medicare Parts A and B coverage for p06 (mild dementia, lives alone)"
+    exampleBoolean: true
+  Coverage/p07-medicare:
+    name: "p07-medicare"
+    description: "Original Medicare Parts A and B coverage for p07 (severe dementia, no caregiver found)"
+    exampleBoolean: true
+  Coverage/p08-medicare:
+    name: "p08-medicare"
+    description: "Original Medicare Parts A and B coverage for p08 (caregiver undetermined at intake)"
+    exampleBoolean: true
+  Coverage/p09-medicare:
+    name: "p09-medicare"
+    description: "Original Medicare Parts A and B coverage for p09 (assisted living resident)"
+    exampleBoolean: true
+  Coverage/p10-medicare:
+    name: "p10-medicare"
+    description: "Original Medicare Parts A and B coverage for p10 (strain rises at reassessment)"
+    exampleBoolean: true
+  Coverage/p11-medicare:
+    name: "p11-medicare"
+    description: "Original Medicare Parts A and B coverage for p11 (reassessment too soon)"
+    exampleBoolean: true
+  Coverage/p12-medicare:
+    name: "p12-medicare"
+    description: "Original Medicare Parts A and B coverage for p12 (caregiver lost, no other caregiver)"
+    exampleBoolean: true
+  Coverage/p13-medicare:
+    name: "p13-medicare"
+    description: "Original Medicare Parts A and B coverage for p13 (CDR rescored below eligibility)"
+    exampleBoolean: true
+  Coverage/p14-medicare:
+    name: "p14-medicare"
+    description: "Original Medicare Parts A and B coverage for p14 (nursing home admission)"
+    exampleBoolean: true
+  Coverage/p15-medicare:
+    name: "p15-medicare"
+    description: "Original Medicare Parts A and B coverage for p15 (caregiver and legal representative differ)"
+    exampleBoolean: true
+  Coverage/p16a-medicare:
+    name: "p16a-medicare"
+    description: "Original Medicare Parts A and B coverage for p16a (PROMIS-10 pair, maintained)"
+    exampleBoolean: true
+  Coverage/p16b-medicare:
+    name: "p16b-medicare"
+    description: "Original Medicare Parts A and B coverage for p16b (PROMIS-10 pair, improved)"
+    exampleBoolean: true
+  Coverage/p16c-medicare:
+    name: "p16c-medicare"
+    description: "Original Medicare Parts A and B coverage for p16c (PROMIS-10 pair, second survey missing)"
+    exampleBoolean: true
+  Coverage/p17-medicare:
+    name: "p17-medicare"
+    description: "Original Medicare Parts A and B coverage for p17 (secondary caregiver becomes primary)"
+    exampleBoolean: true
+  Encounter/p01-enc1:
+    name: "p01-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-02 for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p02-enc1:
+    name: "p02-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-10 for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p03-enc1:
+    name: "p03-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-18 for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p04-enc1:
+    name: "p04-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-25 for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p05-enc1:
+    name: "p05-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-01 for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p06-enc1:
+    name: "p06-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-06 for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p07-enc1:
+    name: "p07-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-09 for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p08-enc1:
+    name: "p08-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-14 for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p09-enc1:
+    name: "p09-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-20 for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p10-enc1:
+    name: "p10-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-15 for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p10-enc2:
+    name: "p10-enc2 reassessment"
+    description: "Reassessment (change in caregiver burden) on 2026-04-20 for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p11-enc1:
+    name: "p11-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-01 for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p11-enc2:
+    name: "p11-enc2 reassessment"
+    description: "Reassessment (change in caregiver burden) on 2026-01-29 for p11 (reassessment too soon); not accepted for re-tiering (under 180 days since the last accepted assessment), so the earlier tier stays"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p12-enc1:
+    name: "p12-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-10-20 for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p12-enc2:
+    name: "p12-enc2 reassessment"
+    description: "Reassessment (loss of caregiver) on 2026-06-10 for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p13-enc1:
+    name: "p13-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-08-20 for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p13-enc2:
+    name: "p13-enc2 unalignment"
+    description: "Unalignment (stage below eligibility, after the CDR was rescored at 0.5 on further review) on 2025-10-08 for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p14-enc1:
+    name: "p14-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-11-03 for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p14-enc2:
+    name: "p14-enc2 unalignment"
+    description: "Unalignment (long-term nursing home resident) on 2026-07-01 for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p15-enc1:
+    name: "p15-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-11-10 for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16a-enc1:
+    name: "p16a-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-10 for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16a-enc2:
+    name: "p16a-enc2 annual comprehensive assessment"
+    description: "Annual comprehensive assessment on 2026-09-08 for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16b-enc1:
+    name: "p16b-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-12 for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16b-enc2:
+    name: "p16b-enc2 annual comprehensive assessment"
+    description: "Annual comprehensive assessment on 2026-09-14 for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16c-enc1:
+    name: "p16c-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-15 for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p16c-enc2:
+    name: "p16c-enc2 annual comprehensive assessment"
+    description: "Annual comprehensive assessment on 2026-09-16 for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p17-enc1:
+    name: "p17-enc1 initial comprehensive assessment"
+    description: "Initial comprehensive assessment on 2025-09-05 for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  Encounter/p17-enc2:
+    name: "p17-enc2 reassessment"
+    description: "Reassessment (new primary caregiver) on 2026-05-12 for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-assessment-encounter
+  EpisodeOfCare/p01-alignment:
+    name: "p01-alignment"
+    description: "GUIDE alignment for p01 (mild dementia, one caregiver), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p02-alignment:
+    name: "p02-alignment"
+    description: "GUIDE alignment for p02 (mild dementia, strained caregiver), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p03-alignment:
+    name: "p03-alignment"
+    description: "GUIDE alignment for p03 (moderate dementia, moderate strain), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p04-alignment:
+    name: "p04-alignment"
+    description: "GUIDE alignment for p04 (severe dementia, high strain), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p05-alignment:
+    name: "p05-alignment"
+    description: "GUIDE alignment for p05 (two caregivers; spouse on Medicare), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p06-alignment:
+    name: "p06-alignment"
+    description: "GUIDE alignment for p06 (mild dementia, lives alone), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p07-alignment:
+    name: "p07-alignment"
+    description: "GUIDE alignment for p07 (severe dementia, no caregiver found), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p08-alignment:
+    name: "p08-alignment"
+    description: "GUIDE alignment for p08 (caregiver undetermined at intake), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p09-alignment:
+    name: "p09-alignment"
+    description: "GUIDE alignment for p09 (assisted living resident), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p10-alignment:
+    name: "p10-alignment"
+    description: "GUIDE alignment for p10 (strain rises at reassessment), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p11-alignment:
+    name: "p11-alignment"
+    description: "GUIDE alignment for p11 (reassessment too soon), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p12-alignment:
+    name: "p12-alignment"
+    description: "GUIDE alignment for p12 (caregiver lost, no other caregiver), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p13-alignment:
+    name: "p13-alignment"
+    description: "GUIDE alignment for p13 (CDR rescored below eligibility), ended 2025-10-08 (stage below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p14-alignment:
+    name: "p14-alignment"
+    description: "GUIDE alignment for p14 (nursing home admission), ended 2026-07-01 (long-term nursing home resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p15-alignment:
+    name: "p15-alignment"
+    description: "GUIDE alignment for p15 (caregiver and legal representative differ), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p16a-alignment:
+    name: "p16a-alignment"
+    description: "GUIDE alignment for p16a (PROMIS-10 pair, maintained), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p16b-alignment:
+    name: "p16b-alignment"
+    description: "GUIDE alignment for p16b (PROMIS-10 pair, improved), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p16c-alignment:
+    name: "p16c-alignment"
+    description: "GUIDE alignment for p16c (PROMIS-10 pair, second survey missing), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  EpisodeOfCare/p17-alignment:
+    name: "p17-alignment"
+    description: "GUIDE alignment for p17 (secondary caregiver becomes primary), active"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-alignment
+  Observation/p01-enc1-pcg:
+    name: "p01-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p01-enc1-promis-gmh:
+    name: "p01-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 46 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p01-enc1-promis-gph:
+    name: "p01-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 44 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p01-enc1-residence:
+    name: "p01-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p01-enc1-stage:
+    name: "p01-enc1-stage"
+    description: "CDR global score 1 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p01-enc1-tier:
+    name: "p01-enc1-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p01-enc1-zbi-cg1-total:
+    name: "p01-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 25 for caregiver p01-cg1 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p02-enc1-pcg:
+    name: "p02-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p02-enc1-promis-gmh:
+    name: "p02-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 39 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p02-enc1-promis-gph:
+    name: "p02-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 41 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p02-enc1-residence:
+    name: "p02-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p02-enc1-stage:
+    name: "p02-enc1-stage"
+    description: "FAST stage 4 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p02-enc1-tier:
+    name: "p02-enc1-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p02-enc1-zbi-cg1-total:
+    name: "p02-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 70 for caregiver p02-cg1 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p03-enc1-pcg:
+    name: "p03-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p03-enc1-promis-gmh:
+    name: "p03-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 42 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p03-enc1-promis-gph:
+    name: "p03-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 39 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p03-enc1-residence:
+    name: "p03-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p03-enc1-stage:
+    name: "p03-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p03-enc1-tier:
+    name: "p03-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p03-enc1-zbi-cg1-total:
+    name: "p03-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 30 for caregiver p03-cg1 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p04-enc1-pcg:
+    name: "p04-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p04-enc1-promis-gmh:
+    name: "p04-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 36 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p04-enc1-promis-gph:
+    name: "p04-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 33 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p04-enc1-residence:
+    name: "p04-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p04-enc1-stage:
+    name: "p04-enc1-stage"
+    description: "FAST stage 7a (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p04-enc1-tier:
+    name: "p04-enc1-tier"
+    description: "Tier: high complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p04-enc1-zbi-cg1-total:
+    name: "p04-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 72 for caregiver p04-cg1 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p05-enc1-pcg:
+    name: "p05-enc1-pcg"
+    description: "Caregiver status: yes, multiple caregivers (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p05-enc1-promis-gmh:
+    name: "p05-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 40 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p05-enc1-promis-gph:
+    name: "p05-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 38 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p05-enc1-residence:
+    name: "p05-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p05-enc1-stage:
+    name: "p05-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p05-enc1-tier:
+    name: "p05-enc1-tier"
+    description: "Tier: high complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p05-enc1-zbi-cg1-total:
+    name: "p05-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 65 for caregiver p05-cg1 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p05-enc1-zbi-cg2-total:
+    name: "p05-enc1-zbi-cg2-total"
+    description: "ZBI-22 total 38 for caregiver p05-cg2 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p06-enc1-pcg:
+    name: "p06-enc1-pcg"
+    description: "Caregiver status: no caregiver (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p06-enc1-promis-gmh:
+    name: "p06-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 44 (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p06-enc1-promis-gph:
+    name: "p06-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 45 (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p06-enc1-residence:
+    name: "p06-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p06-enc1-stage:
+    name: "p06-enc1-stage"
+    description: "CDR global score 1 (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p06-enc1-tier:
+    name: "p06-enc1-tier"
+    description: "Tier: low complexity individual tier; not respite eligible (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p07-enc1-pcg:
+    name: "p07-enc1-pcg"
+    description: "Caregiver status: no caregiver (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p07-enc1-promis-gmh:
+    name: "p07-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 37 (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p07-enc1-promis-gph:
+    name: "p07-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 35 (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p07-enc1-residence:
+    name: "p07-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p07-enc1-stage:
+    name: "p07-enc1-stage"
+    description: "FAST stage 6c (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p07-enc1-tier:
+    name: "p07-enc1-tier"
+    description: "Tier: moderate to high complexity individual tier; not respite eligible (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p08-enc1-pcg:
+    name: "p08-enc1-pcg"
+    description: "Caregiver status: caregiver status undetermined (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p08-enc1-promis-gmh:
+    name: "p08-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 41 (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p08-enc1-promis-gph:
+    name: "p08-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 40 (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p08-enc1-residence:
+    name: "p08-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p08-enc1-stage:
+    name: "p08-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p08-enc1-tier:
+    name: "p08-enc1-tier"
+    description: "Tier: tier pending; not respite eligible (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p09-enc1-pcg:
+    name: "p09-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p09-enc1-promis-gmh:
+    name: "p09-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 39 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p09-enc1-promis-gph:
+    name: "p09-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 37 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p09-enc1-residence:
+    name: "p09-enc1-residence"
+    description: "Residence type: assisted living facility (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p09-enc1-stage:
+    name: "p09-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p09-enc1-tier:
+    name: "p09-enc1-tier"
+    description: "Tier: high complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p09-enc1-zbi-cg1-total:
+    name: "p09-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 65 for caregiver p09-cg1 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p10-enc1-pcg:
+    name: "p10-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p10-enc1-promis-gmh:
+    name: "p10-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 43 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p10-enc1-promis-gph:
+    name: "p10-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 40 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p10-enc1-residence:
+    name: "p10-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p10-enc1-stage:
+    name: "p10-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p10-enc1-tier:
+    name: "p10-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p10-enc1-zbi-cg1-total:
+    name: "p10-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 40 for caregiver p10-cg1 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p10-enc2-pcg:
+    name: "p10-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p10-enc2-residence:
+    name: "p10-enc2-residence"
+    description: "Residence type: private residence (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p10-enc2-stage:
+    name: "p10-enc2-stage"
+    description: "CDR global score 2 (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p10-enc2-tier:
+    name: "p10-enc2-tier"
+    description: "Tier: high complexity dyad tier; respite eligible (changed from moderate complexity dyad tier) (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p10-enc2-zbi-cg1-total:
+    name: "p10-enc2-zbi-cg1-total"
+    description: "ZBI-22 total 66 for caregiver p10-cg1 (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p11-enc1-pcg:
+    name: "p11-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p11-enc1-promis-gmh:
+    name: "p11-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 42 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p11-enc1-promis-gph:
+    name: "p11-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 41 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p11-enc1-residence:
+    name: "p11-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p11-enc1-stage:
+    name: "p11-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p11-enc1-tier:
+    name: "p11-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p11-enc1-zbi-cg1-total:
+    name: "p11-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 35 for caregiver p11-cg1 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p11-enc2-pcg:
+    name: "p11-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (reassessment, 2026-01-29) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p11-enc2-residence:
+    name: "p11-enc2-residence"
+    description: "Residence type: private residence (reassessment, 2026-01-29) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p11-enc2-stage:
+    name: "p11-enc2-stage"
+    description: "CDR global score 2 (reassessment, 2026-01-29) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p11-enc2-zbi-cg1-total:
+    name: "p11-enc2-zbi-cg1-total"
+    description: "ZBI-22 total 64 for caregiver p11-cg1 (reassessment, 2026-01-29) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p12-enc1-pcg:
+    name: "p12-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p12-enc1-promis-gmh:
+    name: "p12-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 36 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p12-enc1-promis-gph:
+    name: "p12-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 34 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p12-enc1-residence:
+    name: "p12-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p12-enc1-stage:
+    name: "p12-enc1-stage"
+    description: "CDR global score 3 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p12-enc1-tier:
+    name: "p12-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p12-enc1-zbi-cg1-total:
+    name: "p12-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 55 for caregiver p12-cg1 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p12-enc2-pcg:
+    name: "p12-enc2-pcg"
+    description: "Caregiver status: no caregiver (reassessment, 2026-06-10) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p12-enc2-residence:
+    name: "p12-enc2-residence"
+    description: "Residence type: private residence (reassessment, 2026-06-10) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p12-enc2-stage:
+    name: "p12-enc2-stage"
+    description: "CDR global score 3 (reassessment, 2026-06-10) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p12-enc2-tier:
+    name: "p12-enc2-tier"
+    description: "Tier: moderate to high complexity individual tier; not respite eligible (changed from moderate complexity dyad tier) (reassessment, 2026-06-10) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p13-enc1-pcg:
+    name: "p13-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p13-enc1-promis-gmh:
+    name: "p13-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 47 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p13-enc1-promis-gph:
+    name: "p13-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 46 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p13-enc1-residence:
+    name: "p13-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p13-enc1-stage:
+    name: "p13-enc1-stage"
+    description: "CDR global score 1 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p13-enc1-tier:
+    name: "p13-enc1-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p13-enc1-zbi-cg1-total:
+    name: "p13-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 20 for caregiver p13-cg1 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p13-enc2-pcg:
+    name: "p13-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (unalignment, 2025-10-08) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p13-enc2-residence:
+    name: "p13-enc2-residence"
+    description: "Residence type: private residence (unalignment, 2025-10-08) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p13-enc2-stage:
+    name: "p13-enc2-stage"
+    description: "CDR global score 0.5 (unalignment, 2025-10-08) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p14-enc1-pcg:
+    name: "p14-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p14-enc1-promis-gmh:
+    name: "p14-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 38 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p14-enc1-promis-gph:
+    name: "p14-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 36 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p14-enc1-residence:
+    name: "p14-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p14-enc1-stage:
+    name: "p14-enc1-stage"
+    description: "FAST stage 6a (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p14-enc1-tier:
+    name: "p14-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p14-enc1-zbi-cg1-total:
+    name: "p14-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 58 for caregiver p14-cg1 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p14-enc2-pcg:
+    name: "p14-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (unalignment, 2026-07-01) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p14-enc2-residence:
+    name: "p14-enc2-residence"
+    description: "Residence type: long-term nursing home (unalignment, 2026-07-01) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p14-enc2-stage:
+    name: "p14-enc2-stage"
+    description: "FAST stage 6d (unalignment, 2026-07-01) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p15-enc1-pcg:
+    name: "p15-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p15-enc1-promis-gmh:
+    name: "p15-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 41 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p15-enc1-promis-gph:
+    name: "p15-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 38 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p15-enc1-residence:
+    name: "p15-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p15-enc1-stage:
+    name: "p15-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p15-enc1-tier:
+    name: "p15-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p15-enc1-zbi-cg1-total:
+    name: "p15-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 45 for caregiver p15-cg1 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16a-enc1-pcg:
+    name: "p16a-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16a-enc1-promis-gmh:
+    name: "p16a-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 45 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16a-enc1-promis-gph:
+    name: "p16a-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 42 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16a-enc1-residence:
+    name: "p16a-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16a-enc1-stage:
+    name: "p16a-enc1-stage"
+    description: "CDR global score 1 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16a-enc1-tier:
+    name: "p16a-enc1-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16a-enc1-zbi-cg1-total:
+    name: "p16a-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 22 for caregiver p16a-cg1 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16a-enc2-pcg:
+    name: "p16a-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16a-enc2-promis-gmh:
+    name: "p16a-enc2-promis-gmh"
+    description: "PROMIS-10 mental health T-score 45 (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16a-enc2-promis-gph:
+    name: "p16a-enc2-promis-gph"
+    description: "PROMIS-10 physical health T-score 42 (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16a-enc2-residence:
+    name: "p16a-enc2-residence"
+    description: "Residence type: private residence (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16a-enc2-stage:
+    name: "p16a-enc2-stage"
+    description: "CDR global score 1 (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16a-enc2-tier:
+    name: "p16a-enc2-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (unchanged) (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16a-enc2-zbi-cg1-total:
+    name: "p16a-enc2-zbi-cg1-total"
+    description: "ZBI-22 total 24 for caregiver p16a-cg1 (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16b-enc1-pcg:
+    name: "p16b-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16b-enc1-promis-gmh:
+    name: "p16b-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 43 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16b-enc1-promis-gph:
+    name: "p16b-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 40 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16b-enc1-residence:
+    name: "p16b-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16b-enc1-stage:
+    name: "p16b-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16b-enc1-tier:
+    name: "p16b-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16b-enc1-zbi-cg1-total:
+    name: "p16b-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 41 for caregiver p16b-cg1 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16b-enc2-pcg:
+    name: "p16b-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16b-enc2-promis-gmh:
+    name: "p16b-enc2-promis-gmh"
+    description: "PROMIS-10 mental health T-score 47 (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16b-enc2-promis-gph:
+    name: "p16b-enc2-promis-gph"
+    description: "PROMIS-10 physical health T-score 44 (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16b-enc2-residence:
+    name: "p16b-enc2-residence"
+    description: "Residence type: private residence (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16b-enc2-stage:
+    name: "p16b-enc2-stage"
+    description: "CDR global score 2 (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16b-enc2-tier:
+    name: "p16b-enc2-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (unchanged) (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16b-enc2-zbi-cg1-total:
+    name: "p16b-enc2-zbi-cg1-total"
+    description: "ZBI-22 total 37 for caregiver p16b-cg1 (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16c-enc1-pcg:
+    name: "p16c-enc1-pcg"
+    description: "Caregiver status: yes, one caregiver (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16c-enc1-promis-gmh:
+    name: "p16c-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 41 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16c-enc1-promis-gph:
+    name: "p16c-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 38 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p16c-enc1-residence:
+    name: "p16c-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16c-enc1-stage:
+    name: "p16c-enc1-stage"
+    description: "CDR global score 1 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16c-enc1-tier:
+    name: "p16c-enc1-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16c-enc1-zbi-cg1-total:
+    name: "p16c-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 28 for caregiver p16c-cg1 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p16c-enc2-pcg:
+    name: "p16c-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p16c-enc2-residence:
+    name: "p16c-enc2-residence"
+    description: "Residence type: private residence (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p16c-enc2-stage:
+    name: "p16c-enc2-stage"
+    description: "CDR global score 1 (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p16c-enc2-tier:
+    name: "p16c-enc2-tier"
+    description: "Tier: low complexity dyad tier; not respite eligible (unchanged) (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p16c-enc2-zbi-cg1-total:
+    name: "p16c-enc2-zbi-cg1-total"
+    description: "ZBI-22 total 30 for caregiver p16c-cg1 (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p17-enc1-pcg:
+    name: "p17-enc1-pcg"
+    description: "Caregiver status: yes, multiple caregivers (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p17-enc1-promis-gmh:
+    name: "p17-enc1-promis-gmh"
+    description: "PROMIS-10 mental health T-score 41 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p17-enc1-promis-gph:
+    name: "p17-enc1-promis-gph"
+    description: "PROMIS-10 physical health T-score 39 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-promis-score
+  Observation/p17-enc1-residence:
+    name: "p17-enc1-residence"
+    description: "Residence type: private residence (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p17-enc1-stage:
+    name: "p17-enc1-stage"
+    description: "CDR global score 2 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p17-enc1-tier:
+    name: "p17-enc1-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p17-enc1-zbi-cg1-total:
+    name: "p17-enc1-zbi-cg1-total"
+    description: "ZBI-22 total 50 for caregiver p17-cg1 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p17-enc1-zbi-cg2-total:
+    name: "p17-enc1-zbi-cg2-total"
+    description: "ZBI-22 total 48 for caregiver p17-cg2 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Observation/p17-enc2-pcg:
+    name: "p17-enc2-pcg"
+    description: "Caregiver status: yes, one caregiver (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status
+  Observation/p17-enc2-residence:
+    name: "p17-enc2-residence"
+    description: "Residence type: private residence (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-residence-type
+  Observation/p17-enc2-stage:
+    name: "p17-enc2-stage"
+    description: "CDR global score 2 (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging
+  Observation/p17-enc2-tier:
+    name: "p17-enc2-tier"
+    description: "Tier: moderate complexity dyad tier; respite eligible (unchanged) (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-tier
+  Observation/p17-enc2-zbi-cg2-total:
+    name: "p17-enc2-zbi-cg2-total"
+    description: "ZBI-22 total 48 for caregiver p17-cg2 (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden
+  Organization/guide-participant:
+    name: "GUIDE participant"
+    description: "Synthetic GUIDE participant program"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization
+  Patient/p01:
+    name: "Patient p01"
+    description: "Persona p01: Mild dementia, one caregiver"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p02:
+    name: "Patient p02"
+    description: "Persona p02: Mild dementia, strained caregiver"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p03:
+    name: "Patient p03"
+    description: "Persona p03: Moderate dementia, moderate strain"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p04:
+    name: "Patient p04"
+    description: "Persona p04: Severe dementia, high strain"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p05:
+    name: "Patient p05"
+    description: "Persona p05: Two caregivers; spouse on Medicare"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p05-cg1-self:
+    name: "Caregiver Patient record"
+    description: "Caregiver's own Medicare Patient record, linked to RelatedPerson p05-cg1"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient
+  Patient/p06:
+    name: "Patient p06"
+    description: "Persona p06: Mild dementia, lives alone"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p07:
+    name: "Patient p07"
+    description: "Persona p07: Severe dementia, no caregiver found"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p08:
+    name: "Patient p08"
+    description: "Persona p08: Caregiver undetermined at intake"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p09:
+    name: "Patient p09"
+    description: "Persona p09: Assisted living resident"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p10:
+    name: "Patient p10"
+    description: "Persona p10: Strain rises at reassessment"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p11:
+    name: "Patient p11"
+    description: "Persona p11: Reassessment too soon"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p12:
+    name: "Patient p12"
+    description: "Persona p12: Caregiver lost, no other caregiver"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p13:
+    name: "Patient p13"
+    description: "Persona p13: CDR rescored below eligibility"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p14:
+    name: "Patient p14"
+    description: "Persona p14: Nursing home admission"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p15:
+    name: "Patient p15"
+    description: "Persona p15: Caregiver and legal representative differ"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p16a:
+    name: "Patient p16a"
+    description: "Persona p16a: PROMIS-10 pair, maintained"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p16b:
+    name: "Patient p16b"
+    description: "Persona p16b: PROMIS-10 pair, improved"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p16c:
+    name: "Patient p16c"
+    description: "Persona p16c: PROMIS-10 pair, second survey missing"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Patient/p17:
+    name: "Patient p17"
+    description: "Persona p17: Secondary caregiver becomes primary"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient
+  Practitioner/clinician-1:
+    name: "clinician-1"
+    description: "Synthetic attesting clinician"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner
+  Practitioner/navigator-1:
+    name: "navigator-1"
+    description: "Synthetic GUIDE care navigator"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner
+  Provenance/p01-attestation:
+    name: "p01-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p01 (mild dementia, one caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p02-attestation:
+    name: "p02-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p03-attestation:
+    name: "p03-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p04-attestation:
+    name: "p04-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p04 (severe dementia, high strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p05-attestation:
+    name: "p05-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p06-attestation:
+    name: "p06-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p06 (mild dementia, lives alone)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p07-attestation:
+    name: "p07-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p08-attestation:
+    name: "p08-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p08 (caregiver undetermined at intake)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p09-attestation:
+    name: "p09-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p09 (assisted living resident)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p10-attestation:
+    name: "p10-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p10 (strain rises at reassessment)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p11-attestation:
+    name: "p11-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p11 (reassessment too soon)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p12-attestation:
+    name: "p12-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p13-attestation:
+    name: "p13-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p13 (CDR rescored below eligibility)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p14-attestation:
+    name: "p14-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p14 (nursing home admission)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p15-attestation:
+    name: "p15-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p15 (caregiver and legal representative differ)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p16a-attestation:
+    name: "p16a-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p16b-attestation:
+    name: "p16b-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p16c-attestation:
+    name: "p16c-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  Provenance/p17-attestation:
+    name: "p17-attestation"
+    description: "Clinician attestation of the dementia diagnosis for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance
+  QuestionnaireResponse/p01-enc1-cga-cg1:
+    name: "p01-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p01-cg1 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p01-enc1-promis:
+    name: "p01-enc1-promis"
+    description: "PROMIS-10 responses from p01 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p01-enc1-zbi-cg1:
+    name: "p01-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p01-cg1 (initial comprehensive assessment, 2025-09-02) for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p02-enc1-cga-cg1:
+    name: "p02-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p02-cg1 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p02-enc1-promis:
+    name: "p02-enc1-promis"
+    description: "PROMIS-10 responses from p02 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p02-enc1-zbi-cg1:
+    name: "p02-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p02-cg1 (initial comprehensive assessment, 2025-09-10) for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p03-enc1-cga-cg1:
+    name: "p03-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p03-cg1 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p03-enc1-promis:
+    name: "p03-enc1-promis"
+    description: "PROMIS-10 responses from p03 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p03-enc1-zbi-cg1:
+    name: "p03-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p03-cg1 (initial comprehensive assessment, 2025-09-18) for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p04-enc1-cga-cg1:
+    name: "p04-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p04-cg1 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p04-enc1-promis:
+    name: "p04-enc1-promis"
+    description: "PROMIS-10 responses from p04 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p04-enc1-zbi-cg1:
+    name: "p04-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p04-cg1 (initial comprehensive assessment, 2025-09-25) for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p05-enc1-cga-cg1:
+    name: "p05-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p05-cg1 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p05-enc1-cga-cg2:
+    name: "p05-enc1-cga-cg2"
+    description: "GUIDE caregiver assessment from p05-cg2 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p05-enc1-promis:
+    name: "p05-enc1-promis"
+    description: "PROMIS-10 responses from p05 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p05-enc1-zbi-cg1:
+    name: "p05-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p05-cg1 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p05-enc1-zbi-cg2:
+    name: "p05-enc1-zbi-cg2"
+    description: "ZBI-22 item scores from p05-cg2 (initial comprehensive assessment, 2025-10-01) for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p06-enc1-promis:
+    name: "p06-enc1-promis"
+    description: "PROMIS-10 responses from p06 (initial comprehensive assessment, 2025-10-06) for p06 (mild dementia, lives alone)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p07-enc1-promis:
+    name: "p07-enc1-promis"
+    description: "PROMIS-10 responses from p07 (initial comprehensive assessment, 2025-10-09) for p07 (severe dementia, no caregiver found)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p08-enc1-promis:
+    name: "p08-enc1-promis"
+    description: "PROMIS-10 responses from p08 (initial comprehensive assessment, 2025-10-14) for p08 (caregiver undetermined at intake)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p09-enc1-cga-cg1:
+    name: "p09-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p09-cg1 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p09-enc1-promis:
+    name: "p09-enc1-promis"
+    description: "PROMIS-10 responses from p09 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p09-enc1-zbi-cg1:
+    name: "p09-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p09-cg1 (initial comprehensive assessment, 2025-10-20) for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p10-enc1-cga-cg1:
+    name: "p10-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p10-cg1 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p10-enc1-promis:
+    name: "p10-enc1-promis"
+    description: "PROMIS-10 responses from p10 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p10-enc1-zbi-cg1:
+    name: "p10-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p10-cg1 (initial comprehensive assessment, 2025-09-15) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p10-enc2-zbi-cg1:
+    name: "p10-enc2-zbi-cg1"
+    description: "ZBI-22 item scores from p10-cg1 (reassessment, 2026-04-20) for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p11-enc1-cga-cg1:
+    name: "p11-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p11-cg1 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p11-enc1-promis:
+    name: "p11-enc1-promis"
+    description: "PROMIS-10 responses from p11 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p11-enc1-zbi-cg1:
+    name: "p11-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p11-cg1 (initial comprehensive assessment, 2025-10-01) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p11-enc2-zbi-cg1:
+    name: "p11-enc2-zbi-cg1"
+    description: "ZBI-22 item scores from p11-cg1 (reassessment, 2026-01-29) for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p12-enc1-cga-cg1:
+    name: "p12-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p12-cg1 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p12-enc1-promis:
+    name: "p12-enc1-promis"
+    description: "PROMIS-10 responses from p12 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p12-enc1-zbi-cg1:
+    name: "p12-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p12-cg1 (initial comprehensive assessment, 2025-10-20) for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p13-enc1-cga-cg1:
+    name: "p13-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p13-cg1 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p13-enc1-promis:
+    name: "p13-enc1-promis"
+    description: "PROMIS-10 responses from p13 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p13-enc1-zbi-cg1:
+    name: "p13-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p13-cg1 (initial comprehensive assessment, 2025-08-20) for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p14-enc1-cga-cg1:
+    name: "p14-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p14-cg1 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p14-enc1-promis:
+    name: "p14-enc1-promis"
+    description: "PROMIS-10 responses from p14 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p14-enc1-zbi-cg1:
+    name: "p14-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p14-cg1 (initial comprehensive assessment, 2025-11-03) for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p15-enc1-cga-cg1:
+    name: "p15-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p15-cg1 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p15-enc1-promis:
+    name: "p15-enc1-promis"
+    description: "PROMIS-10 responses from p15 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p15-enc1-zbi-cg1:
+    name: "p15-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p15-cg1 (initial comprehensive assessment, 2025-11-10) for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16a-enc1-cga-cg1:
+    name: "p16a-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p16a-cg1 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p16a-enc1-promis:
+    name: "p16a-enc1-promis"
+    description: "PROMIS-10 responses from p16a (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p16a-enc1-zbi-cg1:
+    name: "p16a-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p16a-cg1 (initial comprehensive assessment, 2025-09-10) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16a-enc2-promis:
+    name: "p16a-enc2-promis"
+    description: "PROMIS-10 responses from p16a (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p16a-enc2-zbi-cg1:
+    name: "p16a-enc2-zbi-cg1"
+    description: "ZBI-22 item scores from p16a-cg1 (annual comprehensive assessment, 2026-09-08) for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16b-enc1-cga-cg1:
+    name: "p16b-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p16b-cg1 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p16b-enc1-promis:
+    name: "p16b-enc1-promis"
+    description: "PROMIS-10 responses from p16b (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p16b-enc1-zbi-cg1:
+    name: "p16b-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p16b-cg1 (initial comprehensive assessment, 2025-09-12) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16b-enc2-promis:
+    name: "p16b-enc2-promis"
+    description: "PROMIS-10 responses from p16b (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p16b-enc2-zbi-cg1:
+    name: "p16b-enc2-zbi-cg1"
+    description: "ZBI-22 item scores from p16b-cg1 (annual comprehensive assessment, 2026-09-14) for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16c-enc1-cga-cg1:
+    name: "p16c-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p16c-cg1 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p16c-enc1-promis:
+    name: "p16c-enc1-promis"
+    description: "PROMIS-10 responses from p16c (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p16c-enc1-zbi-cg1:
+    name: "p16c-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p16c-cg1 (initial comprehensive assessment, 2025-09-15) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p16c-enc2-zbi-cg1:
+    name: "p16c-enc2-zbi-cg1"
+    description: "ZBI-22 item scores from p16c-cg1 (annual comprehensive assessment, 2026-09-16) for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p17-enc1-cga-cg1:
+    name: "p17-enc1-cga-cg1"
+    description: "GUIDE caregiver assessment from p17-cg1 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p17-enc1-cga-cg2:
+    name: "p17-enc1-cga-cg2"
+    description: "GUIDE caregiver assessment from p17-cg2 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-assessment-response
+  QuestionnaireResponse/p17-enc1-promis:
+    name: "p17-enc1-promis"
+    description: "PROMIS-10 responses from p17 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  QuestionnaireResponse/p17-enc1-zbi-cg1:
+    name: "p17-enc1-zbi-cg1"
+    description: "ZBI-22 item scores from p17-cg1 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p17-enc1-zbi-cg2:
+    name: "p17-enc1-zbi-cg2"
+    description: "ZBI-22 item scores from p17-cg2 (initial comprehensive assessment, 2025-09-05) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  QuestionnaireResponse/p17-enc2-zbi-cg2:
+    name: "p17-enc2-zbi-cg2"
+    description: "ZBI-22 item scores from p17-cg2 (reassessment, 2026-05-12) for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-zbi-response
+  RelatedPerson/p01-cg1:
+    name: "p01-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p01 (mild dementia, one caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p02-cg1:
+    name: "p02-cg1 primary caregiver"
+    description: "Natural daughter, primary caregiver, for p02 (mild dementia, strained caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p03-cg1:
+    name: "p03-cg1 primary caregiver"
+    description: "Natural son, primary caregiver, for p03 (moderate dementia, moderate strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p04-cg1:
+    name: "p04-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p04 (severe dementia, high strain)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p05-cg1:
+    name: "p05-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p05-cg2:
+    name: "p05-cg2 secondary caregiver"
+    description: "Natural daughter, secondary caregiver, for p05 (two caregivers; spouse on Medicare)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p09-cg1:
+    name: "p09-cg1 primary caregiver"
+    description: "Natural daughter, primary caregiver, for p09 (assisted living resident)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p10-cg1:
+    name: "p10-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p10 (strain rises at reassessment)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p11-cg1:
+    name: "p11-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p11 (reassessment too soon)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p12-cg1:
+    name: "p12-cg1 primary caregiver"
+    description: "Spouse, primary caregiver until death on 2026-05-02, for p12 (caregiver lost, no other caregiver)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p13-cg1:
+    name: "p13-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p13 (CDR rescored below eligibility)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p14-cg1:
+    name: "p14-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p14 (nursing home admission)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p15-cg1:
+    name: "p15-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p15 (caregiver and legal representative differ)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p15-rep:
+    name: "p15-rep legal representative"
+    description: "Healthcare power of attorney, legal representative (not a caregiver), for p15 (caregiver and legal representative differ)"
+    exampleCanonical: http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson
+  RelatedPerson/p16a-cg1:
+    name: "p16a-cg1 primary caregiver"
+    description: "Natural son, primary caregiver, for p16a (PROMIS-10 pair, maintained)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p16b-cg1:
+    name: "p16b-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p16b (PROMIS-10 pair, improved)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p16c-cg1:
+    name: "p16c-cg1 primary caregiver"
+    description: "Spouse, primary caregiver, for p16c (PROMIS-10 pair, second survey missing)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p17-cg1:
+    name: "p17-cg1 primary caregiver"
+    description: "Spouse, primary caregiver until death on 2026-04-20, for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  RelatedPerson/p17-cg2:
+    name: "p17-cg2 primary caregiver"
+    description: "Natural daughter, primary caregiver from 2026-05-12 (secondary before), for p17 (secondary caregiver becomes primary)"
+    exampleCanonical: https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver
+  Questionnaire/guide-caregiver-assessment:
+    name: "GUIDE Caregiver Assessment (demonstration)"
+    description: "Original items written for this demonstration. Domains follow GUIDE RFA Appendix B Section 1.2; items informed by Alzheimer's & Dementia 2024 (10.1002/alz.092990), Dementia 2026 (10.1177/14713012261456892), and JGIM 2026 (10.1007/s11606-026-10208-w). Not a validated instrument."
+  Questionnaire/promis-10:
+    name: "PROMIS-10 Global Health (responses only)"
+    description: "PROMIS-10 Global Health (responses only)"
+  Questionnaire/zbi-22:
+    name: "Zarit Burden Interview, 22-item (scores only)"
+    description: "Shell for ZBI-22 item scores (0-4 each). Item text is copyrighted (Mapi Research Trust) and not reproduced."
+groups:
+  extensions:
+    name: "Extensions"
+    description: "GUIDE extensions"
+    resources:
+      - StructureDefinition/primary-caregiver
+      - StructureDefinition/lives-with-patient
+      - StructureDefinition/unalignment-reason
+  terminology:
+    name: "Terminology"
+    description: "Local code systems and value sets"
+    resources:
+      - ValueSet/guide-staging-instrument-vs
+      - ValueSet/guide-fast-stage-vs
+      - ValueSet/guide-caregiver-status-vs
+      - ValueSet/guide-residence-type-vs
+      - ValueSet/guide-tier-vs
+      - ValueSet/guide-assessment-type-vs
+      - ValueSet/guide-assessment-reason-vs
+      - ValueSet/guide-unalignment-reason-vs
+      - ValueSet/guide-promis-score-vs
+      - CodeSystem/guide-local
+      - CodeSystem/cg-answers
+  questionnaires:
+    name: "Questionnaires"
+    description: "ZBI-22 (scores only), PROMIS-10 (responses only), and the GUIDE caregiver assessment"
+    resources:
+      - Questionnaire/guide-caregiver-assessment
+      - Questionnaire/promis-10
+      - Questionnaire/zbi-22
+  shared:
+    name: "Shared examples"
+    description: "Participant organization, clinician, and care navigator"
+    resources:
+      - Organization/guide-participant
+      - Practitioner/clinician-1
+      - Practitioner/navigator-1
+  persona-p01:
+    name: "Persona p01: Mild dementia, one caregiver"
+    description: "Synthetic example records for persona p01"
+    resources:
+      - CareTeam/p01-team
+      - Condition/p01-dementia
+      - Consent/p01-alignment-consent
+      - Consent/p01-cg1-data-consent
+      - Coverage/p01-medicare
+      - Encounter/p01-enc1
+      - EpisodeOfCare/p01-alignment
+      - Observation/p01-enc1-pcg
+      - Observation/p01-enc1-promis-gmh
+      - Observation/p01-enc1-promis-gph
+      - Observation/p01-enc1-residence
+      - Observation/p01-enc1-stage
+      - Observation/p01-enc1-tier
+      - Observation/p01-enc1-zbi-cg1-total
+      - Patient/p01
+      - Provenance/p01-attestation
+      - QuestionnaireResponse/p01-enc1-cga-cg1
+      - QuestionnaireResponse/p01-enc1-promis
+      - QuestionnaireResponse/p01-enc1-zbi-cg1
+      - RelatedPerson/p01-cg1
+  persona-p02:
+    name: "Persona p02: Mild dementia, strained caregiver"
+    description: "Synthetic example records for persona p02"
+    resources:
+      - CareTeam/p02-team
+      - Condition/p02-dementia
+      - Consent/p02-alignment-consent
+      - Consent/p02-cg1-data-consent
+      - Coverage/p02-medicare
+      - Encounter/p02-enc1
+      - EpisodeOfCare/p02-alignment
+      - Observation/p02-enc1-pcg
+      - Observation/p02-enc1-promis-gmh
+      - Observation/p02-enc1-promis-gph
+      - Observation/p02-enc1-residence
+      - Observation/p02-enc1-stage
+      - Observation/p02-enc1-tier
+      - Observation/p02-enc1-zbi-cg1-total
+      - Patient/p02
+      - Provenance/p02-attestation
+      - QuestionnaireResponse/p02-enc1-cga-cg1
+      - QuestionnaireResponse/p02-enc1-promis
+      - QuestionnaireResponse/p02-enc1-zbi-cg1
+      - RelatedPerson/p02-cg1
+  persona-p03:
+    name: "Persona p03: Moderate dementia, moderate strain"
+    description: "Synthetic example records for persona p03"
+    resources:
+      - CareTeam/p03-team
+      - Condition/p03-dementia
+      - Consent/p03-alignment-consent
+      - Consent/p03-cg1-data-consent
+      - Coverage/p03-medicare
+      - Encounter/p03-enc1
+      - EpisodeOfCare/p03-alignment
+      - Observation/p03-enc1-pcg
+      - Observation/p03-enc1-promis-gmh
+      - Observation/p03-enc1-promis-gph
+      - Observation/p03-enc1-residence
+      - Observation/p03-enc1-stage
+      - Observation/p03-enc1-tier
+      - Observation/p03-enc1-zbi-cg1-total
+      - Patient/p03
+      - Provenance/p03-attestation
+      - QuestionnaireResponse/p03-enc1-cga-cg1
+      - QuestionnaireResponse/p03-enc1-promis
+      - QuestionnaireResponse/p03-enc1-zbi-cg1
+      - RelatedPerson/p03-cg1
+  persona-p04:
+    name: "Persona p04: Severe dementia, high strain"
+    description: "Synthetic example records for persona p04"
+    resources:
+      - CareTeam/p04-team
+      - Condition/p04-dementia
+      - Consent/p04-alignment-consent
+      - Consent/p04-cg1-data-consent
+      - Coverage/p04-medicare
+      - Encounter/p04-enc1
+      - EpisodeOfCare/p04-alignment
+      - Observation/p04-enc1-pcg
+      - Observation/p04-enc1-promis-gmh
+      - Observation/p04-enc1-promis-gph
+      - Observation/p04-enc1-residence
+      - Observation/p04-enc1-stage
+      - Observation/p04-enc1-tier
+      - Observation/p04-enc1-zbi-cg1-total
+      - Patient/p04
+      - Provenance/p04-attestation
+      - QuestionnaireResponse/p04-enc1-cga-cg1
+      - QuestionnaireResponse/p04-enc1-promis
+      - QuestionnaireResponse/p04-enc1-zbi-cg1
+      - RelatedPerson/p04-cg1
+  persona-p05:
+    name: "Persona p05: Two caregivers; spouse on Medicare"
+    description: "Synthetic example records for persona p05"
+    resources:
+      - CareTeam/p05-team
+      - Condition/p05-dementia
+      - Consent/p05-alignment-consent
+      - Consent/p05-cg1-data-consent
+      - Consent/p05-cg2-data-consent
+      - Coverage/p05-medicare
+      - Encounter/p05-enc1
+      - EpisodeOfCare/p05-alignment
+      - Observation/p05-enc1-pcg
+      - Observation/p05-enc1-promis-gmh
+      - Observation/p05-enc1-promis-gph
+      - Observation/p05-enc1-residence
+      - Observation/p05-enc1-stage
+      - Observation/p05-enc1-tier
+      - Observation/p05-enc1-zbi-cg1-total
+      - Observation/p05-enc1-zbi-cg2-total
+      - Patient/p05
+      - Patient/p05-cg1-self
+      - Provenance/p05-attestation
+      - QuestionnaireResponse/p05-enc1-cga-cg1
+      - QuestionnaireResponse/p05-enc1-cga-cg2
+      - QuestionnaireResponse/p05-enc1-promis
+      - QuestionnaireResponse/p05-enc1-zbi-cg1
+      - QuestionnaireResponse/p05-enc1-zbi-cg2
+      - RelatedPerson/p05-cg1
+      - RelatedPerson/p05-cg2
+  persona-p06:
+    name: "Persona p06: Mild dementia, lives alone"
+    description: "Synthetic example records for persona p06"
+    resources:
+      - CareTeam/p06-team
+      - Condition/p06-dementia
+      - Consent/p06-alignment-consent
+      - Coverage/p06-medicare
+      - Encounter/p06-enc1
+      - EpisodeOfCare/p06-alignment
+      - Observation/p06-enc1-pcg
+      - Observation/p06-enc1-promis-gmh
+      - Observation/p06-enc1-promis-gph
+      - Observation/p06-enc1-residence
+      - Observation/p06-enc1-stage
+      - Observation/p06-enc1-tier
+      - Patient/p06
+      - Provenance/p06-attestation
+      - QuestionnaireResponse/p06-enc1-promis
+  persona-p07:
+    name: "Persona p07: Severe dementia, no caregiver found"
+    description: "Synthetic example records for persona p07"
+    resources:
+      - CareTeam/p07-team
+      - Condition/p07-dementia
+      - Consent/p07-alignment-consent
+      - Coverage/p07-medicare
+      - Encounter/p07-enc1
+      - EpisodeOfCare/p07-alignment
+      - Observation/p07-enc1-pcg
+      - Observation/p07-enc1-promis-gmh
+      - Observation/p07-enc1-promis-gph
+      - Observation/p07-enc1-residence
+      - Observation/p07-enc1-stage
+      - Observation/p07-enc1-tier
+      - Patient/p07
+      - Provenance/p07-attestation
+      - QuestionnaireResponse/p07-enc1-promis
+  persona-p08:
+    name: "Persona p08: Caregiver undetermined at intake"
+    description: "Synthetic example records for persona p08"
+    resources:
+      - CareTeam/p08-team
+      - Condition/p08-dementia
+      - Consent/p08-alignment-consent
+      - Coverage/p08-medicare
+      - Encounter/p08-enc1
+      - EpisodeOfCare/p08-alignment
+      - Observation/p08-enc1-pcg
+      - Observation/p08-enc1-promis-gmh
+      - Observation/p08-enc1-promis-gph
+      - Observation/p08-enc1-residence
+      - Observation/p08-enc1-stage
+      - Observation/p08-enc1-tier
+      - Patient/p08
+      - Provenance/p08-attestation
+      - QuestionnaireResponse/p08-enc1-promis
+  persona-p09:
+    name: "Persona p09: Assisted living resident"
+    description: "Synthetic example records for persona p09"
+    resources:
+      - CareTeam/p09-team
+      - Condition/p09-dementia
+      - Consent/p09-alignment-consent
+      - Consent/p09-cg1-data-consent
+      - Coverage/p09-medicare
+      - Encounter/p09-enc1
+      - EpisodeOfCare/p09-alignment
+      - Observation/p09-enc1-pcg
+      - Observation/p09-enc1-promis-gmh
+      - Observation/p09-enc1-promis-gph
+      - Observation/p09-enc1-residence
+      - Observation/p09-enc1-stage
+      - Observation/p09-enc1-tier
+      - Observation/p09-enc1-zbi-cg1-total
+      - Patient/p09
+      - Provenance/p09-attestation
+      - QuestionnaireResponse/p09-enc1-cga-cg1
+      - QuestionnaireResponse/p09-enc1-promis
+      - QuestionnaireResponse/p09-enc1-zbi-cg1
+      - RelatedPerson/p09-cg1
+  persona-p10:
+    name: "Persona p10: Strain rises at reassessment"
+    description: "Synthetic example records for persona p10"
+    resources:
+      - CareTeam/p10-team
+      - Condition/p10-dementia
+      - Consent/p10-alignment-consent
+      - Consent/p10-cg1-data-consent
+      - Coverage/p10-medicare
+      - Encounter/p10-enc1
+      - Encounter/p10-enc2
+      - EpisodeOfCare/p10-alignment
+      - Observation/p10-enc1-pcg
+      - Observation/p10-enc1-promis-gmh
+      - Observation/p10-enc1-promis-gph
+      - Observation/p10-enc1-residence
+      - Observation/p10-enc1-stage
+      - Observation/p10-enc1-tier
+      - Observation/p10-enc1-zbi-cg1-total
+      - Observation/p10-enc2-pcg
+      - Observation/p10-enc2-residence
+      - Observation/p10-enc2-stage
+      - Observation/p10-enc2-tier
+      - Observation/p10-enc2-zbi-cg1-total
+      - Patient/p10
+      - Provenance/p10-attestation
+      - QuestionnaireResponse/p10-enc1-cga-cg1
+      - QuestionnaireResponse/p10-enc1-promis
+      - QuestionnaireResponse/p10-enc1-zbi-cg1
+      - QuestionnaireResponse/p10-enc2-zbi-cg1
+      - RelatedPerson/p10-cg1
+  persona-p11:
+    name: "Persona p11: Reassessment too soon"
+    description: "Synthetic example records for persona p11"
+    resources:
+      - CareTeam/p11-team
+      - Condition/p11-dementia
+      - Consent/p11-alignment-consent
+      - Consent/p11-cg1-data-consent
+      - Coverage/p11-medicare
+      - Encounter/p11-enc1
+      - Encounter/p11-enc2
+      - EpisodeOfCare/p11-alignment
+      - Observation/p11-enc1-pcg
+      - Observation/p11-enc1-promis-gmh
+      - Observation/p11-enc1-promis-gph
+      - Observation/p11-enc1-residence
+      - Observation/p11-enc1-stage
+      - Observation/p11-enc1-tier
+      - Observation/p11-enc1-zbi-cg1-total
+      - Observation/p11-enc2-pcg
+      - Observation/p11-enc2-residence
+      - Observation/p11-enc2-stage
+      - Observation/p11-enc2-zbi-cg1-total
+      - Patient/p11
+      - Provenance/p11-attestation
+      - QuestionnaireResponse/p11-enc1-cga-cg1
+      - QuestionnaireResponse/p11-enc1-promis
+      - QuestionnaireResponse/p11-enc1-zbi-cg1
+      - QuestionnaireResponse/p11-enc2-zbi-cg1
+      - RelatedPerson/p11-cg1
+  persona-p12:
+    name: "Persona p12: Caregiver lost, no other caregiver"
+    description: "Synthetic example records for persona p12"
+    resources:
+      - CareTeam/p12-team
+      - Condition/p12-dementia
+      - Consent/p12-alignment-consent
+      - Consent/p12-cg1-data-consent
+      - Coverage/p12-medicare
+      - Encounter/p12-enc1
+      - Encounter/p12-enc2
+      - EpisodeOfCare/p12-alignment
+      - Observation/p12-enc1-pcg
+      - Observation/p12-enc1-promis-gmh
+      - Observation/p12-enc1-promis-gph
+      - Observation/p12-enc1-residence
+      - Observation/p12-enc1-stage
+      - Observation/p12-enc1-tier
+      - Observation/p12-enc1-zbi-cg1-total
+      - Observation/p12-enc2-pcg
+      - Observation/p12-enc2-residence
+      - Observation/p12-enc2-stage
+      - Observation/p12-enc2-tier
+      - Patient/p12
+      - Provenance/p12-attestation
+      - QuestionnaireResponse/p12-enc1-cga-cg1
+      - QuestionnaireResponse/p12-enc1-promis
+      - QuestionnaireResponse/p12-enc1-zbi-cg1
+      - RelatedPerson/p12-cg1
+  persona-p13:
+    name: "Persona p13: CDR rescored below eligibility"
+    description: "Synthetic example records for persona p13"
+    resources:
+      - CareTeam/p13-team
+      - Condition/p13-dementia
+      - Consent/p13-alignment-consent
+      - Consent/p13-cg1-data-consent
+      - Coverage/p13-medicare
+      - Encounter/p13-enc1
+      - Encounter/p13-enc2
+      - EpisodeOfCare/p13-alignment
+      - Observation/p13-enc1-pcg
+      - Observation/p13-enc1-promis-gmh
+      - Observation/p13-enc1-promis-gph
+      - Observation/p13-enc1-residence
+      - Observation/p13-enc1-stage
+      - Observation/p13-enc1-tier
+      - Observation/p13-enc1-zbi-cg1-total
+      - Observation/p13-enc2-pcg
+      - Observation/p13-enc2-residence
+      - Observation/p13-enc2-stage
+      - Patient/p13
+      - Provenance/p13-attestation
+      - QuestionnaireResponse/p13-enc1-cga-cg1
+      - QuestionnaireResponse/p13-enc1-promis
+      - QuestionnaireResponse/p13-enc1-zbi-cg1
+      - RelatedPerson/p13-cg1
+  persona-p14:
+    name: "Persona p14: Nursing home admission"
+    description: "Synthetic example records for persona p14"
+    resources:
+      - CareTeam/p14-team
+      - Condition/p14-dementia
+      - Consent/p14-alignment-consent
+      - Consent/p14-cg1-data-consent
+      - Coverage/p14-medicare
+      - Encounter/p14-enc1
+      - Encounter/p14-enc2
+      - EpisodeOfCare/p14-alignment
+      - Observation/p14-enc1-pcg
+      - Observation/p14-enc1-promis-gmh
+      - Observation/p14-enc1-promis-gph
+      - Observation/p14-enc1-residence
+      - Observation/p14-enc1-stage
+      - Observation/p14-enc1-tier
+      - Observation/p14-enc1-zbi-cg1-total
+      - Observation/p14-enc2-pcg
+      - Observation/p14-enc2-residence
+      - Observation/p14-enc2-stage
+      - Patient/p14
+      - Provenance/p14-attestation
+      - QuestionnaireResponse/p14-enc1-cga-cg1
+      - QuestionnaireResponse/p14-enc1-promis
+      - QuestionnaireResponse/p14-enc1-zbi-cg1
+      - RelatedPerson/p14-cg1
+  persona-p15:
+    name: "Persona p15: Caregiver and legal representative differ"
+    description: "Synthetic example records for persona p15"
+    resources:
+      - CareTeam/p15-team
+      - Condition/p15-dementia
+      - Consent/p15-alignment-consent
+      - Consent/p15-cg1-data-consent
+      - Coverage/p15-medicare
+      - Encounter/p15-enc1
+      - EpisodeOfCare/p15-alignment
+      - Observation/p15-enc1-pcg
+      - Observation/p15-enc1-promis-gmh
+      - Observation/p15-enc1-promis-gph
+      - Observation/p15-enc1-residence
+      - Observation/p15-enc1-stage
+      - Observation/p15-enc1-tier
+      - Observation/p15-enc1-zbi-cg1-total
+      - Patient/p15
+      - Provenance/p15-attestation
+      - QuestionnaireResponse/p15-enc1-cga-cg1
+      - QuestionnaireResponse/p15-enc1-promis
+      - QuestionnaireResponse/p15-enc1-zbi-cg1
+      - RelatedPerson/p15-cg1
+      - RelatedPerson/p15-rep
+  persona-p16a:
+    name: "Persona p16a: PROMIS-10 pair, maintained"
+    description: "Synthetic example records for persona p16a"
+    resources:
+      - CareTeam/p16a-team
+      - Condition/p16a-dementia
+      - Consent/p16a-alignment-consent
+      - Consent/p16a-cg1-data-consent
+      - Coverage/p16a-medicare
+      - Encounter/p16a-enc1
+      - Encounter/p16a-enc2
+      - EpisodeOfCare/p16a-alignment
+      - Observation/p16a-enc1-pcg
+      - Observation/p16a-enc1-promis-gmh
+      - Observation/p16a-enc1-promis-gph
+      - Observation/p16a-enc1-residence
+      - Observation/p16a-enc1-stage
+      - Observation/p16a-enc1-tier
+      - Observation/p16a-enc1-zbi-cg1-total
+      - Observation/p16a-enc2-pcg
+      - Observation/p16a-enc2-promis-gmh
+      - Observation/p16a-enc2-promis-gph
+      - Observation/p16a-enc2-residence
+      - Observation/p16a-enc2-stage
+      - Observation/p16a-enc2-tier
+      - Observation/p16a-enc2-zbi-cg1-total
+      - Patient/p16a
+      - Provenance/p16a-attestation
+      - QuestionnaireResponse/p16a-enc1-cga-cg1
+      - QuestionnaireResponse/p16a-enc1-promis
+      - QuestionnaireResponse/p16a-enc1-zbi-cg1
+      - QuestionnaireResponse/p16a-enc2-promis
+      - QuestionnaireResponse/p16a-enc2-zbi-cg1
+      - RelatedPerson/p16a-cg1
+  persona-p16b:
+    name: "Persona p16b: PROMIS-10 pair, improved"
+    description: "Synthetic example records for persona p16b"
+    resources:
+      - CareTeam/p16b-team
+      - Condition/p16b-dementia
+      - Consent/p16b-alignment-consent
+      - Consent/p16b-cg1-data-consent
+      - Coverage/p16b-medicare
+      - Encounter/p16b-enc1
+      - Encounter/p16b-enc2
+      - EpisodeOfCare/p16b-alignment
+      - Observation/p16b-enc1-pcg
+      - Observation/p16b-enc1-promis-gmh
+      - Observation/p16b-enc1-promis-gph
+      - Observation/p16b-enc1-residence
+      - Observation/p16b-enc1-stage
+      - Observation/p16b-enc1-tier
+      - Observation/p16b-enc1-zbi-cg1-total
+      - Observation/p16b-enc2-pcg
+      - Observation/p16b-enc2-promis-gmh
+      - Observation/p16b-enc2-promis-gph
+      - Observation/p16b-enc2-residence
+      - Observation/p16b-enc2-stage
+      - Observation/p16b-enc2-tier
+      - Observation/p16b-enc2-zbi-cg1-total
+      - Patient/p16b
+      - Provenance/p16b-attestation
+      - QuestionnaireResponse/p16b-enc1-cga-cg1
+      - QuestionnaireResponse/p16b-enc1-promis
+      - QuestionnaireResponse/p16b-enc1-zbi-cg1
+      - QuestionnaireResponse/p16b-enc2-promis
+      - QuestionnaireResponse/p16b-enc2-zbi-cg1
+      - RelatedPerson/p16b-cg1
+  persona-p16c:
+    name: "Persona p16c: PROMIS-10 pair, second survey missing"
+    description: "Synthetic example records for persona p16c"
+    resources:
+      - CareTeam/p16c-team
+      - Condition/p16c-dementia
+      - Consent/p16c-alignment-consent
+      - Consent/p16c-cg1-data-consent
+      - Coverage/p16c-medicare
+      - Encounter/p16c-enc1
+      - Encounter/p16c-enc2
+      - EpisodeOfCare/p16c-alignment
+      - Observation/p16c-enc1-pcg
+      - Observation/p16c-enc1-promis-gmh
+      - Observation/p16c-enc1-promis-gph
+      - Observation/p16c-enc1-residence
+      - Observation/p16c-enc1-stage
+      - Observation/p16c-enc1-tier
+      - Observation/p16c-enc1-zbi-cg1-total
+      - Observation/p16c-enc2-pcg
+      - Observation/p16c-enc2-residence
+      - Observation/p16c-enc2-stage
+      - Observation/p16c-enc2-tier
+      - Observation/p16c-enc2-zbi-cg1-total
+      - Patient/p16c
+      - Provenance/p16c-attestation
+      - QuestionnaireResponse/p16c-enc1-cga-cg1
+      - QuestionnaireResponse/p16c-enc1-promis
+      - QuestionnaireResponse/p16c-enc1-zbi-cg1
+      - QuestionnaireResponse/p16c-enc2-zbi-cg1
+      - RelatedPerson/p16c-cg1
+  persona-p17:
+    name: "Persona p17: Secondary caregiver becomes primary"
+    description: "Synthetic example records for persona p17"
+    resources:
+      - CareTeam/p17-team
+      - Condition/p17-dementia
+      - Consent/p17-alignment-consent
+      - Consent/p17-cg1-data-consent
+      - Consent/p17-cg2-data-consent
+      - Coverage/p17-medicare
+      - Encounter/p17-enc1
+      - Encounter/p17-enc2
+      - EpisodeOfCare/p17-alignment
+      - Observation/p17-enc1-pcg
+      - Observation/p17-enc1-promis-gmh
+      - Observation/p17-enc1-promis-gph
+      - Observation/p17-enc1-residence
+      - Observation/p17-enc1-stage
+      - Observation/p17-enc1-tier
+      - Observation/p17-enc1-zbi-cg1-total
+      - Observation/p17-enc1-zbi-cg2-total
+      - Observation/p17-enc2-pcg
+      - Observation/p17-enc2-residence
+      - Observation/p17-enc2-stage
+      - Observation/p17-enc2-tier
+      - Observation/p17-enc2-zbi-cg2-total
+      - Patient/p17
+      - Provenance/p17-attestation
+      - QuestionnaireResponse/p17-enc1-cga-cg1
+      - QuestionnaireResponse/p17-enc1-cga-cg2
+      - QuestionnaireResponse/p17-enc1-promis
+      - QuestionnaireResponse/p17-enc1-zbi-cg1
+      - QuestionnaireResponse/p17-enc1-zbi-cg2
+      - QuestionnaireResponse/p17-enc2-zbi-cg2
+      - RelatedPerson/p17-cg1
+      - RelatedPerson/p17-cg2

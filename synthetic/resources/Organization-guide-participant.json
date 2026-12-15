@@ -1,0 +1,38 @@
+{
+  "resourceType": "Organization",
+  "id": "guide-participant",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
+  "active": true,
+  "name": "East Bay Memory Care Program (synthetic GUIDE participant)",
+  "identifier": [
+    {
+      "system": "urn:oid:2.16.840.1.113883.4.4",
+      "value": "00-0000000"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1999999984"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-0100"
+    }
+  ],
+  "address": [
+    {
+      "line": [
+        "100 Example Way"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94704",
+      "country": "US"
+    }
+  ]
+}

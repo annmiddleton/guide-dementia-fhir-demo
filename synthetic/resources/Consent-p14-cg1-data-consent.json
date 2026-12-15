@@ -1,0 +1,67 @@
+{
+  "resourceType": "Consent",
+  "id": "p14-cg1-data-consent",
+  "status": "active",
+  "scope": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+        "code": "patient-privacy",
+        "display": "Privacy Consent"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "59284-0",
+          "display": "Patient Consent"
+        }
+      ]
+    }
+  ],
+  "patient": {
+    "reference": "Patient/p14"
+  },
+  "dateTime": "2025-11-03T16:05:00-08:00",
+  "performer": [
+    {
+      "reference": "RelatedPerson/p14-cg1"
+    }
+  ],
+  "organization": [
+    {
+      "reference": "Organization/guide-participant"
+    }
+  ],
+  "policyRule": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "OPTIN",
+        "display": "opt-in"
+      }
+    ]
+  },
+  "provision": {
+    "type": "permit",
+    "actor": [
+      {
+        "role": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+              "code": "INF",
+              "display": "informant"
+            }
+          ]
+        },
+        "reference": {
+          "reference": "RelatedPerson/p14-cg1"
+        }
+      }
+    ]
+  }
+}

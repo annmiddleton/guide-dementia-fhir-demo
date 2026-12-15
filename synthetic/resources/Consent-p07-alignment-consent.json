@@ -1,0 +1,57 @@
+{
+  "resourceType": "Consent",
+  "id": "p07-alignment-consent",
+  "status": "active",
+  "scope": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+        "code": "treatment",
+        "display": "Treatment"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "59284-0",
+          "display": "Patient Consent"
+        }
+      ]
+    }
+  ],
+  "patient": {
+    "reference": "Patient/p07"
+  },
+  "dateTime": "2025-10-09T16:00:00-08:00",
+  "performer": [
+    {
+      "reference": "Patient/p07"
+    }
+  ],
+  "organization": [
+    {
+      "reference": "Organization/guide-participant"
+    }
+  ],
+  "policyRule": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "OPTIN",
+        "display": "opt-in"
+      }
+    ]
+  },
+  "provision": {
+    "type": "permit",
+    "purpose": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "TREAT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p05-enc1-cga-cg2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-caregiver-assessment",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p05"
+  },
+  "encounter": {
+    "reference": "Encounter/p05-enc1"
+  },
+  "authored": "2025-10-01T10:30:00-08:00",
+  "author": {
+    "reference": "RelatedPerson/p05-cg2"
+  },
+  "source": {
+    "reference": "RelatedPerson/p05-cg2"
+  },
+  "item": [
+    {
+      "linkId": "ability",
+      "item": [
+        {
+          "linkId": "able",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "willing",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "hours",
+          "answer": [
+            {
+              "valueInteger": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tasks",
+      "item": [
+        {
+          "linkId": "task-types",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "iadl"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "health"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "coord-difficulty",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "knowledge",
+      "item": [
+        {
+          "linkId": "dx-understanding",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "anosognosia",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "no"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "supports",
+      "item": [
+        {
+          "linkId": "backup",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "respite-plan",
+          "answer": [
+            {
+              "valueString": "Rest and keep my own medical appointments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "wellbeing",
+      "item": [
+        {
+          "linkId": "own-health",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "4"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "stress",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "3"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "other-challenges",
+          "answer": [
+            {
+              "valueString": "None reported"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "preferences",
+      "item": [
+        {
+          "linkId": "learning",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                "code": "in-person"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "language",
+          "answer": [
+            {
+              "valueString": "English"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

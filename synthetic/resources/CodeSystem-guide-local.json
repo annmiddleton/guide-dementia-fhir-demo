@@ -1,0 +1,345 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "guide-local",
+  "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+  "version": "0.1.0",
+  "name": "GUIDELocalCodes",
+  "title": "GUIDE Demo Local Codes (Unofficial)",
+  "status": "draft",
+  "experimental": true,
+  "publisher": "Ann Middleton (independent; not CMS or HL7)",
+  "description": "Temporary local codes for concepts with no standard code. Each should be retired when a standard code exists.",
+  "caseSensitive": true,
+  "content": "complete",
+  "property": [
+    {
+      "code": "rank",
+      "uri": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local#rank",
+      "type": "integer",
+      "description": "Ordinal position of a FAST stage, 1 (stage 1) to 16 (stage 7f), for sorting and progression analytics"
+    }
+  ],
+  "concept": [
+    {
+      "code": "cdr-global",
+      "display": "Clinical Dementia Rating global score",
+      "definition": "Global CDR (0, 0.5, 1, 2, 3). Panel LOINC 72088-8; global score LOINC not confirmed."
+    },
+    {
+      "code": "fast-stage",
+      "display": "Functional Assessment Staging Tool stage",
+      "definition": "FAST stage 1 to 7 with substages 6a-6e, 7a-7f. No dedicated LOINC."
+    },
+    {
+      "code": "zbi22-total",
+      "display": "Zarit Burden Interview 22-item total score",
+      "definition": "0 to 88. No LOINC found; pending a LOINC new-term request."
+    },
+    {
+      "code": "promis10-gmh-t",
+      "display": "PROMIS-10 Global Mental Health T-score",
+      "definition": "LOINC code not confirmed; physical T-score uses LOINC 71971-6."
+    },
+    {
+      "code": "has-caregiver",
+      "display": "Caregiver status (PAAF has_pcg)",
+      "definition": "Whether the patient has a caregiver."
+    },
+    {
+      "code": "residence-type",
+      "display": "Residence type (PAAF residence_type)",
+      "definition": "Where the patient lives."
+    },
+    {
+      "code": "guide-tier",
+      "display": "GUIDE model tier",
+      "definition": "Tier assigned from staging and caregiver burden (RFA Table 2)."
+    },
+    {
+      "code": "respite-eligible",
+      "display": "GUIDE respite eligibility",
+      "definition": "Moderate or high dyad tier and not living in a residential care community."
+    },
+    {
+      "code": "cg-assessment",
+      "display": "GUIDE caregiver assessment",
+      "definition": "Caregiver assessment per RFA Appendix B, Section 1.2."
+    },
+    {
+      "code": "tier-low-dyad",
+      "display": "Low complexity dyad tier",
+      "definition": "Mild dementia, has caregiver."
+    },
+    {
+      "code": "tier-moderate-dyad",
+      "display": "Moderate complexity dyad tier",
+      "definition": "Moderate or severe dementia, ZBI 0-60."
+    },
+    {
+      "code": "tier-high-dyad",
+      "display": "High complexity dyad tier",
+      "definition": "Moderate or severe dementia, ZBI 61-88."
+    },
+    {
+      "code": "tier-low-individual",
+      "display": "Low complexity individual tier",
+      "definition": "Mild dementia, no caregiver."
+    },
+    {
+      "code": "tier-modhigh-individual",
+      "display": "Moderate to high complexity individual tier",
+      "definition": "Moderate or severe dementia, no caregiver."
+    },
+    {
+      "code": "tier-pending",
+      "display": "Tier pending",
+      "definition": "Caregiver status undetermined; tier not yet assignable."
+    },
+    {
+      "code": "assess-initial",
+      "display": "Initial comprehensive assessment"
+    },
+    {
+      "code": "assess-reassessment",
+      "display": "Reassessment",
+      "definition": "Triggered by change in stage, caregiver status or burden, or residence."
+    },
+    {
+      "code": "assess-annual",
+      "display": "Annual comprehensive assessment"
+    },
+    {
+      "code": "assess-unalignment",
+      "display": "Unalignment"
+    },
+    {
+      "code": "pcg-yes-multiple",
+      "display": "Yes, multiple caregivers"
+    },
+    {
+      "code": "pcg-yes-one",
+      "display": "Yes, one caregiver"
+    },
+    {
+      "code": "pcg-no",
+      "display": "No caregiver"
+    },
+    {
+      "code": "pcg-undetermined",
+      "display": "Caregiver status undetermined"
+    },
+    {
+      "code": "res-private",
+      "display": "Private residence"
+    },
+    {
+      "code": "res-assisted-living",
+      "display": "Assisted living facility",
+      "definition": "Residential care community; no GUIDE respite."
+    },
+    {
+      "code": "res-memory-care",
+      "display": "Memory care program",
+      "definition": "Residential care community; no GUIDE respite."
+    },
+    {
+      "code": "res-nursing-home",
+      "display": "Long-term nursing home",
+      "definition": "Not eligible for GUIDE."
+    },
+    {
+      "code": "caregiver",
+      "display": "Unpaid caregiver (GUIDE definition)",
+      "definition": "Relative or unpaid nonrelative who assists with ADLs or IADLs."
+    },
+    {
+      "code": "reason-stage-change",
+      "display": "Change in dementia severity"
+    },
+    {
+      "code": "reason-caregiver-burden",
+      "display": "Change in caregiver burden (ZBI)"
+    },
+    {
+      "code": "reason-caregiver-loss",
+      "display": "Loss of caregiver"
+    },
+    {
+      "code": "reason-new-caregiver",
+      "display": "New primary caregiver"
+    },
+    {
+      "code": "unalign-ineligible-stage",
+      "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+    },
+    {
+      "code": "unalign-nursing-home",
+      "display": "Long-term nursing home resident"
+    },
+    {
+      "code": "dementia-attestation",
+      "display": "Clinician dementia attestation",
+      "definition": "NIA-AA or DSM-5 criteria, or documented diagnosis."
+    },
+    {
+      "code": "fast-1",
+      "display": "FAST stage 1",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 1
+        }
+      ]
+    },
+    {
+      "code": "fast-2",
+      "display": "FAST stage 2",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 2
+        }
+      ]
+    },
+    {
+      "code": "fast-3",
+      "display": "FAST stage 3",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 3
+        }
+      ]
+    },
+    {
+      "code": "fast-4",
+      "display": "FAST stage 4",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 4
+        }
+      ]
+    },
+    {
+      "code": "fast-5",
+      "display": "FAST stage 5",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 5
+        }
+      ]
+    },
+    {
+      "code": "fast-6a",
+      "display": "FAST stage 6a",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 6
+        }
+      ]
+    },
+    {
+      "code": "fast-6b",
+      "display": "FAST stage 6b",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 7
+        }
+      ]
+    },
+    {
+      "code": "fast-6c",
+      "display": "FAST stage 6c",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 8
+        }
+      ]
+    },
+    {
+      "code": "fast-6d",
+      "display": "FAST stage 6d",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 9
+        }
+      ]
+    },
+    {
+      "code": "fast-6e",
+      "display": "FAST stage 6e",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 10
+        }
+      ]
+    },
+    {
+      "code": "fast-7a",
+      "display": "FAST stage 7a",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 11
+        }
+      ]
+    },
+    {
+      "code": "fast-7b",
+      "display": "FAST stage 7b",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 12
+        }
+      ]
+    },
+    {
+      "code": "fast-7c",
+      "display": "FAST stage 7c",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 13
+        }
+      ]
+    },
+    {
+      "code": "fast-7d",
+      "display": "FAST stage 7d",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 14
+        }
+      ]
+    },
+    {
+      "code": "fast-7e",
+      "display": "FAST stage 7e",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 15
+        }
+      ]
+    },
+    {
+      "code": "fast-7f",
+      "display": "FAST stage 7f",
+      "property": [
+        {
+          "code": "rank",
+          "valueInteger": 16
+        }
+      ]
+    }
+  ]
+}

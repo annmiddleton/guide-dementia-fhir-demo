@@ -14,7 +14,7 @@ Each persona tests one rule from the [Build Decisions](decisions.html). All peop
 | [p10](Patient-p10.html) | Strain rises at reassessment | High dyad | Yes | 2025-09-15 initial; 2026-04-20 reassessment |
 | [p11](Patient-p11.html) | Reassessment too soon | Moderate dyad | Yes | 2025-10-01 initial; 2026-01-29 reassessment (not accepted: under 180 days) |
 | [p12](Patient-p12.html) | Caregiver lost, no other caregiver | Moderate to high individual | No | 2025-10-20 initial; 2026-06-10 reassessment |
-| [p13](Patient-p13.html) | Stage drops below eligibility | Unaligned | No | 2025-08-20 initial; 2026-08-18 unalignment |
+| [p13](Patient-p13.html) | CDR rescored below eligibility | Unaligned | No | 2025-08-20 initial; 2025-10-08 unalignment |
 | [p14](Patient-p14.html) | Nursing home admission | Unaligned | No | 2025-11-03 initial; 2026-07-01 unalignment |
 | [p15](Patient-p15.html) | Caregiver and legal representative differ | Moderate dyad | Yes | 2025-11-10 initial |
 | [p16a](Patient-p16a.html) | PROMIS-10 pair, maintained | Low dyad | No | 2025-09-10 initial; 2026-09-08 annual |

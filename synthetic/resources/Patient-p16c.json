@@ -1,0 +1,89 @@
+{
+  "resourceType": "Patient",
+  "id": "p16c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2028-9",
+            "display": "Asian"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Asian"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2135-2",
+            "display": "Hispanic or Latino"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Hispanic or Latino"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/sid/mrn",
+      "value": "MRN-P16C"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-mbi",
+      "value": "3N80QV3KA63"
+    }
+  ],
+  "name": [
+    {
+      "family": "Harris",
+      "given": [
+        "Evelyn"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1940-06-06",
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "766 Adeline St"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94608",
+      "country": "US"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-1018",
+      "use": "home"
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

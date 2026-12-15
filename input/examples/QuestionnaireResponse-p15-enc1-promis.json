@@ -26,7 +26,7 @@
       "linkId": "Global01",
       "answer": [
         {
-          "valueInteger": 3
+          "valueInteger": 4
         }
       ]
     },
@@ -34,7 +34,7 @@
       "linkId": "Global02",
       "answer": [
         {
-          "valueInteger": 2
+          "valueInteger": 4
         }
       ]
     },
@@ -42,7 +42,7 @@
       "linkId": "Global03",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 3
         }
       ]
     },
@@ -50,7 +50,7 @@
       "linkId": "Global04",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 2
         }
       ]
     },
@@ -58,7 +58,7 @@
       "linkId": "Global05",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 2
         }
       ]
     },
@@ -82,7 +82,7 @@
       "linkId": "Global08",
       "answer": [
         {
-          "valueInteger": 2
+          "valueInteger": 3
         }
       ]
     },
@@ -90,7 +90,7 @@
       "linkId": "Global09",
       "answer": [
         {
-          "valueInteger": 2
+          "valueInteger": 4
         }
       ]
     },
@@ -98,7 +98,7 @@
       "linkId": "Global10",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 3
         }
       ]
     }

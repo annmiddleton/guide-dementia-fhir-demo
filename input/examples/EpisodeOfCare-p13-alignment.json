@@ -15,7 +15,7 @@
   },
   "period": {
     "start": "2025-08-20",
-    "end": "2026-08-18"
+    "end": "2025-10-08"
   },
   "careManager": {
     "reference": "Practitioner/navigator-1"
@@ -30,7 +30,7 @@
       "status": "active",
       "period": {
         "start": "2025-08-20",
-        "end": "2026-08-18"
+        "end": "2025-10-08"
       }
     }
   ],

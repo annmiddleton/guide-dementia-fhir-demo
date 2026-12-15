@@ -1,0 +1,20 @@
+persona,description,expected_tier,computed_tier,expected_respite,computed_respite,assessments,resources
+p01,"Mild dementia, one caregiver",tier-low-dyad,tier-low-dyad,False,False,2025-09-02 initial,20
+p02,"Mild dementia, strained caregiver",tier-low-dyad,tier-low-dyad,False,False,2025-09-10 initial,20
+p03,"Moderate dementia, moderate strain",tier-moderate-dyad,tier-moderate-dyad,True,True,2025-09-18 initial,20
+p04,"Severe dementia, high strain",tier-high-dyad,tier-high-dyad,True,True,2025-09-25 initial,20
+p05,Two caregivers; spouse on Medicare,tier-high-dyad,tier-high-dyad,True,True,2025-10-01 initial,26
+p06,"Mild dementia, lives alone",tier-low-individual,tier-low-individual,False,False,2025-10-06 initial,15
+p07,"Severe dementia, no caregiver found",tier-modhigh-individual,tier-modhigh-individual,False,False,2025-10-09 initial,15
+p08,Caregiver undetermined at intake,tier-pending,tier-pending,False,False,2025-10-14 initial,15
+p09,Assisted living resident,tier-high-dyad,tier-high-dyad,False,False,2025-10-20 initial,20
+p10,Strain rises at reassessment,tier-high-dyad,tier-high-dyad,True,True,2025-09-15 initial; 2026-04-20 reassessment,27
+p11,Reassessment too soon,tier-moderate-dyad,tier-moderate-dyad,True,True,2025-10-01 initial; 2026-01-29 reassessment (not accepted: under 180 days),26
+p12,"Caregiver lost, no other caregiver",tier-modhigh-individual,tier-modhigh-individual,False,False,2025-10-20 initial; 2026-06-10 reassessment,25
+p13,CDR rescored below eligibility,,,False,False,2025-08-20 initial; 2025-10-08 unalignment,24
+p14,Nursing home admission,,,False,False,2025-11-03 initial; 2026-07-01 unalignment,24
+p15,Caregiver and legal representative differ,tier-moderate-dyad,tier-moderate-dyad,True,True,2025-11-10 initial,21
+p16a,"PROMIS-10 pair, maintained",tier-low-dyad,tier-low-dyad,False,False,2025-09-10 initial; 2026-09-08 annual,30
+p16b,"PROMIS-10 pair, improved",tier-moderate-dyad,tier-moderate-dyad,True,True,2025-09-12 initial; 2026-09-14 annual,30
+p16c,"PROMIS-10 pair, second survey missing",tier-low-dyad,tier-low-dyad,False,False,2025-09-15 initial; 2026-09-16 annual,27
+p17,Secondary caregiver becomes primary,tier-moderate-dyad,tier-moderate-dyad,True,True,2025-09-05 initial; 2026-05-12 reassessment,32

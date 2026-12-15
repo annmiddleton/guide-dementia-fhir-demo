@@ -275,11 +275,11 @@ persona("p12", ("Russo", "Angela"), "female", "1938-10-10", "Caregiver lost, no 
         [A("2025-10-20", "initial", "CDR", 3, "yes-one", zbi={"cg1": 55}, primary="cg1", promis=(34, 36)),
          A("2026-06-10", "reassessment", "CDR", 3, "no", reason="reason-caregiver-loss")],
         dict(tier="tier-modhigh-individual", respite=False))
-persona("p13", ("Kowalski", "Edward"), "male", "1946-01-21", "Stage drops below eligibility",
+persona("p13", ("Kowalski", "Edward"), "male", "1946-01-21", "CDR rescored below eligibility",
         {"cg1": dict(name=("Kowalski", "Maria"), gender="female", birth="1948-08-08", **SP, lives_with=True, medicare=False)},
         [A("2025-08-20", "initial", "CDR", 1, "yes-one", zbi={"cg1": 20}, primary="cg1", promis=(46, 47)),
-         A("2026-08-18", "unalignment", "CDR", 0.5, "yes-one", zbi={"cg1": 18}, primary="cg1", promis=(47, 47), unalign="unalign-ineligible-stage")],
-        dict(tier=None, respite=False, note="Unaligned"))
+         A("2025-10-08", "unalignment", "CDR", 0.5, "yes-one", primary="cg1", unalign="unalign-ineligible-stage")],
+        dict(tier=None, respite=False, note="Unaligned: CDR rescored at 0.5 on further review"))
 persona("p14", ("Abara", "Joseph"), "male", "1935-03-30", "Nursing home admission",
         {"cg1": dict(name=("Abara", "Ngozi"), gender="female", birth="1938-12-12", **SP, lives_with=True, medicare=False)},
         [A("2025-11-03", "initial", "FAST", "6a", "yes-one", zbi={"cg1": 58}, primary="cg1", promis=(36, 38)),

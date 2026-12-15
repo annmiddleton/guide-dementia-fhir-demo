@@ -1,0 +1,27 @@
+{
+  "resourceType": "EpisodeOfCare",
+  "id": "p04-alignment",
+  "status": "active",
+  "type": [
+    {
+      "text": "GUIDE model alignment"
+    }
+  ],
+  "patient": {
+    "reference": "Patient/p04"
+  },
+  "managingOrganization": {
+    "reference": "Organization/guide-participant"
+  },
+  "period": {
+    "start": "2025-09-25"
+  },
+  "careManager": {
+    "reference": "Practitioner/navigator-1"
+  },
+  "team": [
+    {
+      "reference": "CareTeam/p04-team"
+    }
+  ]
+}

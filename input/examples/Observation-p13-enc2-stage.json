@@ -28,7 +28,7 @@
   "encounter": {
     "reference": "Encounter/p13-enc2"
   },
-  "effectiveDateTime": "2026-08-18",
+  "effectiveDateTime": "2025-10-08",
   "meta": {
     "profile": [
       "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-dementia-staging"

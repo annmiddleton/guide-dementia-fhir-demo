@@ -1,0 +1,74 @@
+{
+  "resourceType": "Observation",
+  "id": "p16a-enc1-tier",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "guide-tier",
+        "display": "GUIDE model tier"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p16a"
+  },
+  "encounter": {
+    "reference": "Encounter/p16a-enc1"
+  },
+  "effectiveDateTime": "2025-09-10",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "tier-low-dyad",
+        "display": "Low complexity dyad tier"
+      }
+    ]
+  },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ],
+  "derivedFrom": [
+    {
+      "reference": "Observation/p16a-enc1-stage"
+    },
+    {
+      "reference": "Observation/p16a-enc1-pcg"
+    },
+    {
+      "reference": "Observation/p16a-enc1-residence"
+    },
+    {
+      "reference": "Observation/p16a-enc1-zbi-cg1-total"
+    }
+  ],
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+            "code": "respite-eligible",
+            "display": "GUIDE respite eligibility"
+          }
+        ]
+      },
+      "valueBoolean": false
+    }
+  ]
+}

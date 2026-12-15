@@ -1,0 +1,33 @@
+{
+  "resourceType": "Patient",
+  "id": "p05-cg1-self",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-mbi",
+      "value": "4CQ4J06DV11"
+    }
+  ],
+  "name": [
+    {
+      "family": "Haddad",
+      "given": [
+        "Leila"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1944-10-21",
+  "link": [
+    {
+      "other": {
+        "reference": "RelatedPerson/p05-cg1"
+      },
+      "type": "seealso"
+    }
+  ]
+}

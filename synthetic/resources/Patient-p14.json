@@ -1,0 +1,89 @@
+{
+  "resourceType": "Patient",
+  "id": "p14",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2028-9",
+            "display": "Asian"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Asian"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2135-2",
+            "display": "Hispanic or Latino"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Hispanic or Latino"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/sid/mrn",
+      "value": "MRN-P14"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-mbi",
+      "value": "7NF6TP2EU39"
+    }
+  ],
+  "name": [
+    {
+      "family": "Abara",
+      "given": [
+        "Joseph"
+      ]
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1935-03-30",
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "618 Telegraph Ave"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94609",
+      "country": "US"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-1014",
+      "use": "home"
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

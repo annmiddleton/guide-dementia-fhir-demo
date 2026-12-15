@@ -50,7 +50,7 @@
       "linkId": "Global04",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 2
         }
       ]
     },
@@ -74,7 +74,7 @@
       "linkId": "Global07",
       "answer": [
         {
-          "valueInteger": 3
+          "valueInteger": 2
         }
       ]
     },
@@ -90,7 +90,7 @@
       "linkId": "Global09",
       "answer": [
         {
-          "valueInteger": 4
+          "valueInteger": 3
         }
       ]
     },
@@ -98,7 +98,7 @@
       "linkId": "Global10",
       "answer": [
         {
-          "valueInteger": 2
+          "valueInteger": 4
         }
       ]
     }

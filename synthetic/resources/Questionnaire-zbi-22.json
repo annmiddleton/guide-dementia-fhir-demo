@@ -1,0 +1,125 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "zbi-22",
+  "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/zbi-22",
+  "version": "0.1.0",
+  "name": "ZBI22Scores",
+  "title": "Zarit Burden Interview, 22-item (scores only)",
+  "status": "draft",
+  "subjectType": [
+    "Patient"
+  ],
+  "description": "Shell for ZBI-22 item scores (0-4 each). Item text is copyrighted (Mapi Research Trust) and not reproduced.",
+  "item": [
+    {
+      "linkId": "zbi-1",
+      "text": "ZBI-22 item 1 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-2",
+      "text": "ZBI-22 item 2 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-3",
+      "text": "ZBI-22 item 3 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-4",
+      "text": "ZBI-22 item 4 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-5",
+      "text": "ZBI-22 item 5 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-6",
+      "text": "ZBI-22 item 6 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-7",
+      "text": "ZBI-22 item 7 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-8",
+      "text": "ZBI-22 item 8 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-9",
+      "text": "ZBI-22 item 9 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-10",
+      "text": "ZBI-22 item 10 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-11",
+      "text": "ZBI-22 item 11 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-12",
+      "text": "ZBI-22 item 12 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-13",
+      "text": "ZBI-22 item 13 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-14",
+      "text": "ZBI-22 item 14 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-15",
+      "text": "ZBI-22 item 15 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-16",
+      "text": "ZBI-22 item 16 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-17",
+      "text": "ZBI-22 item 17 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-18",
+      "text": "ZBI-22 item 18 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-19",
+      "text": "ZBI-22 item 19 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-20",
+      "text": "ZBI-22 item 20 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-21",
+      "text": "ZBI-22 item 21 (licensed text not reproduced)",
+      "type": "integer"
+    },
+    {
+      "linkId": "zbi-22",
+      "text": "ZBI-22 item 22 (licensed text not reproduced)",
+      "type": "integer"
+    }
+  ]
+}
