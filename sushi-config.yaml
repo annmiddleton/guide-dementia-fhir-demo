@@ -31,12 +31,15 @@ pages:
     title: Synthetic Personas
   mappings.md:
     title: Mappings
+  open-questions.md:
+    title: Open Questions
 
 menu:
   Home: index.html
   Build Decisions: decisions.html
   Personas: personas.html
   Mappings: mappings.html
+  Open Questions: open-questions.html
   Artifacts: artifacts.html
 
 parameters:
