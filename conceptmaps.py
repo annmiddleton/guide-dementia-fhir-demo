@@ -78,6 +78,30 @@ EHR = {
     ]),
 }
 
+# PAAF field -> where it lives in this guide, as built (checked against input/examples)
+PROF = lambda pid, label: f"[{label}](StructureDefinition-{pid}.html)"
+PAAF_FIELDS = [
+    ("model_id, entity_id, tin", "Organization.identifier", "Partly", "TIN and NPI are in the example. Model ID and entity ID are not modeled."),
+    ("assessment_date, assessment_type, reassessment_reason", PROF("guide-assessment-encounter", "GUIDE Assessment Encounter") + ": period, type, reasonCode", "Yes", "Values mapped below."),
+    ("un_effective_date, unalignment_reason", PROF("guide-alignment", "GUIDE Alignment") + " (EpisodeOfCare): status, period.end, unalignment-reason extension", "Yes", "The unalignment Encounter also carries the reason. Values mapped below."),
+    ("initial_patient, pt_referral_source", "(none)", "No", "Referral is not modeled. A ServiceRequest would carry it."),
+    ("first_name to date_of_birth, address, phone", PROF("guide-patient", "GUIDE Patient") + ": name, birthDate, address, telecom", "Yes", ""),
+    ("mbi, medicaid_id", PROF("guide-patient", "GUIDE Patient") + ": identifier", "Partly", "MBI has its own identifier slice. A Medicaid ID would be another identifier; none in the examples."),
+    ("patient_pcp, pcp names and phone", "Patient.generalPractitioner to Practitioner", "Yes", ""),
+    ("residence_type, not_nursing_home", PROF("guide-residence-type", "GUIDE Residence Type") + " (Observation)", "Yes", "Residential care communities get no respite. Values mapped below."),
+    ("staging_tool, staging_score", PROF("guide-dementia-staging", "GUIDE Dementia Staging") + " (Observation)", "Yes", "CDR as a number, FAST as a code with substages."),
+    ("PROMIS_10_score and items", "QuestionnaireResponse and " + PROF("guide-promis-score", "GUIDE PROMIS-10 T-Score"), "Yes", "Collected at initial and annual assessments; item text not reproduced."),
+    ("has_pcg", PROF("guide-caregiver-status", "GUIDE Caregiver Status") + " (Observation), plus one " + PROF("guide-caregiver", "GUIDE Caregiver") + " per caregiver", "Yes", "Undetermined keeps the tier pending. Values mapped below."),
+    ("pcg name, address, phone, date_of_birth, sex", PROF("guide-caregiver", "GUIDE Caregiver") + " (RelatedPerson)", "Yes", ""),
+    ("pcg race, ethnicity", "(none)", "No", "US Core defines race and ethnicity extensions for Patient, not RelatedPerson. Not modeled."),
+    ("pcg_relationship", "RelatedPerson.relationship", "Yes", "HL7 RoleCode plus a local caregiver code. Values mapped below."),
+    ("pcg_residence", "lives-with-patient extension", "Yes", ""),
+    ("pcg_medicare_status, pcg_mbi", "RelatedPerson.identifier (MBI), and the caregiver's own Patient record linked with Patient.link", "Yes", "Persona p05."),
+    ("pcg_role_years, pcg_role_months", "(none)", "No", "Caregiving duration is not modeled. RelatedPerson.period.end records a caregiver's death (p12, p17)."),
+    ("zbi_score and items", PROF("guide-zbi-response", "GUIDE ZBI-22 Response") + " and " + PROF("guide-caregiver-burden", "GUIDE Caregiver Burden"), "Yes", "Every caregiver gets a ZBI-22; only the primary caregiver's score goes on the PAAF. Item text not reproduced."),
+    ("clinician_attestation, clinician names, npi", "Provenance (agent: Practitioner) and Condition.verificationStatus", "Yes", ""),
+]
+
 def check():
     errs = []
     for maps in (PAAF, EHR):
@@ -122,13 +146,17 @@ def tdisp(sys, tgt):
     return f"`{tgt}` (RoleCode)" if sys == ROLE else f"`{tgt}`"
 
 def page():
-    L = ["The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows two of those maps.",
+    L = ["The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows where each PAAF field lives in the guide, then two value maps.",
          "",
          "**The source values are illustrative.** The PAAF field names come from a vendor's public field list, but CMS publishes the PAAF template only to participants, on GUIDE Connect. The numeric values below are placeholders to swap for the real ones. The EHR flowsheet is invented to show common translation problems.",
          "",
          "Each row states how well the source matches the target: **equivalent** (same meaning), **wider** (the target covers more), **narrower** (the target covers less, so some source records need review), **inexact** (overlapping), or **unmatched**. **Unmatched** rows are the point: they show where source data cannot be moved without a person's judgment, or where the model needs a new code.",
          "",
-         "### PAAF flat file to GUIDE model", "",
+         "### PAAF fields in the model", "",
+         "Where each PAAF field lives in this guide. Field names come from a vendor's public field list. **Partly** and **No** rows are not fully modeled yet.", "",
+         "| PAAF fields | Where it lives | Modeled | Note |", "| --- | --- | --- | --- |"] + \
+        [f"| {f} | {w} | {m} | {n} |" for f, w, m, n in PAAF_FIELDS] + ["",
+         "### PAAF values to GUIDE model", "",
          "[ConceptMap: PAAF to GUIDE](ConceptMap-paaf-to-guide.html)", "",
          "| PAAF field | Value | Meaning | Maps to | Match | Note |", "| --- | --- | --- | --- | --- | --- |"]
     for f, (_, rows) in PAAF.items():
@@ -145,6 +173,7 @@ def page():
           "- No reassessment reason for a change in residence.",
           "- No unalignment reason for death or beneficiary choice.",
           "- No way to tell a corrected score from a real change in stage. Both use `unalign-ineligible-stage`.",
+          "- Not modeled: referral source, caregiver race and ethnicity, and how long the caregiver has been caregiving.",
           "", "When CMS publishes its FHIR API value sets, they replace the local codes, and these maps are updated to target them."]
     return "\n".join(L) + "\n"
 

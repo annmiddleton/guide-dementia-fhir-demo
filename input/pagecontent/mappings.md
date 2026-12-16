@@ -1,10 +1,36 @@
-The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows two of those maps.
+The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows where each PAAF field lives in the guide, then two value maps.
 
 **The source values are illustrative.** The PAAF field names come from a vendor's public field list, but CMS publishes the PAAF template only to participants, on GUIDE Connect. The numeric values below are placeholders to swap for the real ones. The EHR flowsheet is invented to show common translation problems.
 
 Each row states how well the source matches the target: **equivalent** (same meaning), **wider** (the target covers more), **narrower** (the target covers less, so some source records need review), **inexact** (overlapping), or **unmatched**. **Unmatched** rows are the point: they show where source data cannot be moved without a person's judgment, or where the model needs a new code.
 
-### PAAF flat file to GUIDE model
+### PAAF fields in the model
+
+Where each PAAF field lives in this guide. Field names come from a vendor's public field list. **Partly** and **No** rows are not fully modeled yet.
+
+| PAAF fields | Where it lives | Modeled | Note |
+| --- | --- | --- | --- |
+| model_id, entity_id, tin | Organization.identifier | Partly | TIN and NPI are in the example. Model ID and entity ID are not modeled. |
+| assessment_date, assessment_type, reassessment_reason | [GUIDE Assessment Encounter](StructureDefinition-guide-assessment-encounter.html): period, type, reasonCode | Yes | Values mapped below. |
+| un_effective_date, unalignment_reason | [GUIDE Alignment](StructureDefinition-guide-alignment.html) (EpisodeOfCare): status, period.end, unalignment-reason extension | Yes | The unalignment Encounter also carries the reason. Values mapped below. |
+| initial_patient, pt_referral_source | (none) | No | Referral is not modeled. A ServiceRequest would carry it. |
+| first_name to date_of_birth, address, phone | [GUIDE Patient](StructureDefinition-guide-patient.html): name, birthDate, address, telecom | Yes |  |
+| mbi, medicaid_id | [GUIDE Patient](StructureDefinition-guide-patient.html): identifier | Partly | MBI has its own identifier slice. A Medicaid ID would be another identifier; none in the examples. |
+| patient_pcp, pcp names and phone | Patient.generalPractitioner to Practitioner | Yes |  |
+| residence_type, not_nursing_home | [GUIDE Residence Type](StructureDefinition-guide-residence-type.html) (Observation) | Yes | Residential care communities get no respite. Values mapped below. |
+| staging_tool, staging_score | [GUIDE Dementia Staging](StructureDefinition-guide-dementia-staging.html) (Observation) | Yes | CDR as a number, FAST as a code with substages. |
+| PROMIS_10_score and items | QuestionnaireResponse and [GUIDE PROMIS-10 T-Score](StructureDefinition-guide-promis-score.html) | Yes | Collected at initial and annual assessments; item text not reproduced. |
+| has_pcg | [GUIDE Caregiver Status](StructureDefinition-guide-caregiver-status.html) (Observation), plus one [GUIDE Caregiver](StructureDefinition-guide-caregiver.html) per caregiver | Yes | Undetermined keeps the tier pending. Values mapped below. |
+| pcg name, address, phone, date_of_birth, sex | [GUIDE Caregiver](StructureDefinition-guide-caregiver.html) (RelatedPerson) | Yes |  |
+| pcg race, ethnicity | (none) | No | US Core defines race and ethnicity extensions for Patient, not RelatedPerson. Not modeled. |
+| pcg_relationship | RelatedPerson.relationship | Yes | HL7 RoleCode plus a local caregiver code. Values mapped below. |
+| pcg_residence | lives-with-patient extension | Yes |  |
+| pcg_medicare_status, pcg_mbi | RelatedPerson.identifier (MBI), and the caregiver's own Patient record linked with Patient.link | Yes | Persona p05. |
+| pcg_role_years, pcg_role_months | (none) | No | Caregiving duration is not modeled. RelatedPerson.period.end records a caregiver's death (p12, p17). |
+| zbi_score and items | [GUIDE ZBI-22 Response](StructureDefinition-guide-zbi-response.html) and [GUIDE Caregiver Burden](StructureDefinition-guide-caregiver-burden.html) | Yes | Every caregiver gets a ZBI-22; only the primary caregiver's score goes on the PAAF. Item text not reproduced. |
+| clinician_attestation, clinician names, npi | Provenance (agent: Practitioner) and Condition.verificationStatus | Yes |  |
+
+### PAAF values to GUIDE model
 
 [ConceptMap: PAAF to GUIDE](ConceptMap-paaf-to-guide.html)
 
@@ -64,5 +90,6 @@ FAST stages with a substage map one to one and are left out of this table.
 - No reassessment reason for a change in residence.
 - No unalignment reason for death or beneficiary choice.
 - No way to tell a corrected score from a real change in stage. Both use `unalign-ineligible-stage`.
+- Not modeled: referral source, caregiver race and ethnicity, and how long the caregiver has been caregiving.
 
 When CMS publishes its FHIR API value sets, they replace the local codes, and these maps are updated to target them.
