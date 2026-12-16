@@ -29,11 +29,14 @@ pages:
     title: Build Decisions
   personas.md:
     title: Synthetic Personas
+  mappings.md:
+    title: Mappings
 
 menu:
   Home: index.html
   Build Decisions: decisions.html
   Personas: personas.html
+  Mappings: mappings.html
   Artifacts: artifacts.html
 
 parameters:
@@ -1833,6 +1836,8 @@ groups:
       - ValueSet/guide-assessment-reason-vs
       - ValueSet/guide-unalignment-reason-vs
       - ValueSet/guide-promis-score-vs
+      - CodeSystem/paaf-values-illustrative
+      - CodeSystem/ehr-flowsheet-example
       - CodeSystem/guide-local
       - CodeSystem/cg-answers
   questionnaires:
@@ -1842,6 +1847,12 @@ groups:
       - Questionnaire/guide-caregiver-assessment
       - Questionnaire/promis-10
       - Questionnaire/zbi-22
+  mappings:
+    name: "Mappings"
+    description: "ConceptMaps from PAAF values and an example EHR flowsheet to the GUIDE model (decision 13)"
+    resources:
+      - ConceptMap/paaf-to-guide
+      - ConceptMap/ehr-flowsheet-to-guide
   shared:
     name: "Shared examples"
     description: "Participant organization, clinician, and care navigator"

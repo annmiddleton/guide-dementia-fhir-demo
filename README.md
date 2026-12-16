@@ -18,11 +18,12 @@ Independent work by Ann Middleton. Not affiliated with or endorsed by CMS or HL7
 | `input/examples/` | 445 synthetic resources for 19 patients, each tagged with its GUIDE profile |
 | `input/pagecontent/` | Home page (with disclaimer), Build Decisions, Personas |
 | `generate.py`, `test_personas.py`, `prepare_ig.py`, `check_ig.py` | Rebuild and test the data |
+| `conceptmaps.py` | Writes `input/fsh/mappings.fsh` and the Mappings page: ConceptMaps from illustrative PAAF values and an example EHR flowsheet |
 
 Rebuild the data and IG inputs after any change:
 
 ```
-python3 generate.py && python3 test_personas.py && python3 prepare_ig.py && python3 describe.py && python3 check_ig.py
+python3 generate.py && python3 test_personas.py && python3 prepare_ig.py && python3 conceptmaps.py && python3 describe.py && python3 check_ig.py
 ```
 
 ## Build the guide on your computer
@@ -41,6 +42,6 @@ Add `output/`, `fsh-generated/`, `input-cache/`, and `temp/` to `.gitignore`.
 
 ## Status
 
-- Not yet compiled. SUSHI and the IG Publisher could not run in the environment where these files were drafted, so the first build may need fixes. A consistency script (`check_ig.py`) confirms every profile, extension, and code the examples use is defined in the FSH.
+- Builds on GitHub Actions with 0 errors. The remaining warnings are the synthetic MRN URL and the deliberate US Core 6.1.0 choice.
 - Expect QA warnings where local codes sit in fields with extensible LOINC bindings.
 - ConceptMaps (Build decision 13) come next, after the first clean build.

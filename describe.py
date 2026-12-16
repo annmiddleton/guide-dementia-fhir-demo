@@ -126,6 +126,8 @@ def main():
         cg.setdefault((gid, gname, gdesc), []).append(f"{rt}/{rid}")
     cg[("questionnaires", "Questionnaires", "ZBI-22 (scores only), PROMIS-10 (responses only), and the GUIDE caregiver assessment")] = \
         [f"Questionnaire/{json.load(open(f))['id']}" for f in sorted(glob.glob("input/resources/Questionnaire-*.json"))]
+    cg[("mappings", "Mappings", "ConceptMaps from PAAF values and an example EHR flowsheet to the GUIDE model (decision 13)")] = \
+        [f"ConceptMap/{i}" for i in re.findall(r"^Instance:\s*(\S+)\s*\nInstanceOf:\s*ConceptMap", fsh, re.M)]
     for (gid, gname, gdesc), keys in cg.items():
         lines += [f"  {gid}:", f"    name: {q(gname)}", f"    description: {q(gdesc)}", "    resources:"] + [f"      - {k}" for k in keys]
     lines += ["  shared:", '    name: "Shared examples"', '    description: "Participant organization, clinician, and care navigator"', "    resources:"] + [f"      - {k}" for k in groups.pop("shared")]

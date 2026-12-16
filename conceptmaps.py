@@ -1,0 +1,171 @@
+"""Writes the decision 13 mappings: source code systems, ConceptMaps (FSH), and the Mappings page.
+
+Source values are ILLUSTRATIVE. The real PAAF template is on GUIDE Connect (participants only),
+and the EHR flowsheet is invented. Every target is checked against the guide's own codes.
+"""
+import generate as g
+
+CANON = g.CANON
+LOCAL = f"{CANON}/CodeSystem/guide-local"
+ROLE = "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+LOCAL_CODES = {c for c, _, _ in g.LOCAL_CODES} | {f"fast-{f}" for f in g.FAST_CODES}
+ROLE_CODES = {"SPS": "spouse", "CHILD": "child", "FAMMEMB": "family member", "FRND": "unrelated friend", "NBOR": "neighbor"}
+
+# field: (title, [(code, display, target_system, target_code or None, equivalence, comment)])
+PAAF = {
+    "has_pcg": ("Caregiver status", [
+        ("1", "Yes, one caregiver", LOCAL, "pcg-yes-one", "equivalent", ""),
+        ("2", "Yes, multiple caregivers", LOCAL, "pcg-yes-multiple", "equivalent", ""),
+        ("0", "No", LOCAL, "pcg-no", "equivalent", ""),
+        ("9", "Undetermined", LOCAL, "pcg-undetermined", "equivalent", "Tier stays pending until resolved."),
+    ]),
+    "residence_type": ("Residence type", [
+        ("1", "Private residence", LOCAL, "res-private", "equivalent", ""),
+        ("2", "Assisted living", LOCAL, "res-assisted-living", "equivalent", "Residential care community: no GUIDE respite."),
+        ("3", "Memory care", LOCAL, "res-memory-care", "equivalent", "Residential care community: no GUIDE respite."),
+        ("4", "Long-term nursing home", LOCAL, "res-nursing-home", "equivalent", "Not eligible; triggers unalignment."),
+        ("8", "Other", None, None, "unmatched", "No GUIDE category. Follow up before tiering."),
+    ]),
+    "assessment_type": ("Assessment type", [
+        ("1", "Initial assessment", LOCAL, "assess-initial", "equivalent", ""),
+        ("2", "Reassessment", LOCAL, "assess-reassessment", "equivalent", ""),
+        ("3", "Unalignment", LOCAL, "assess-unalignment", "equivalent", ""),
+    ]),
+    "reassessment_reason": ("Reassessment reason", [
+        ("1", "Change in dementia stage", LOCAL, "reason-stage-change", "equivalent", ""),
+        ("2", "Change in caregiver burden", LOCAL, "reason-caregiver-burden", "equivalent", ""),
+        ("3", "Change in caregiver", LOCAL, "reason-new-caregiver", "wider", "Source covers loss or replacement; target is a new primary caregiver only. If no caregiver remains, use reason-caregiver-loss."),
+        ("4", "Change in residence", None, None, "unmatched", "Gap: the model has no reassessment reason for a residence change. Candidate local code."),
+    ]),
+    "unalignment_reason": ("Unalignment reason", [
+        ("1", "CDR under 1 or FAST under 4", LOCAL, "unalign-ineligible-stage", "equivalent", "Covers true improvement and a corrected score (persona p13)."),
+        ("2", "Long-term nursing home", LOCAL, "unalign-nursing-home", "equivalent", ""),
+        ("3", "Death", None, None, "unmatched", "Gap: record Patient.deceased and end the EpisodeOfCare; no local reason code yet."),
+        ("4", "Beneficiary choice", None, None, "unmatched", "Gap: candidate local code."),
+    ]),
+    "staging_tool": ("Staging instrument", [
+        ("1", "CDR", LOCAL, "cdr-global", "equivalent", "Score carried as a number in valueQuantity."),
+        ("2", "FAST", LOCAL, "fast-stage", "equivalent", "Stage carried as a code in valueCodeableConcept."),
+    ]),
+    "pcg_relationship": ("Caregiver relationship", [
+        ("1", "Spouse or partner", ROLE, "SPS", "wider", "SPS is spouse; a partner who is not a spouse maps less exactly."),
+        ("2", "Adult child", ROLE, "CHILD", "equivalent", ""),
+        ("3", "Other relative", ROLE, "FAMMEMB", "equivalent", ""),
+        ("4", "Friend", ROLE, "FRND", "equivalent", ""),
+        ("5", "Neighbor", ROLE, "NBOR", "equivalent", ""),
+    ]),
+}
+
+# Example EHR flowsheet rows (invented): row id -> (row name, [(value, display, target_system, target, equivalence, comment)])
+EHR = {
+    "FS-210": ("Primary support person", [
+        ("SPOUSE", "Spouse", LOCAL, "pcg-yes-one", "inexact", "Confirms a caregiver exists; count all caregivers before choosing one or multiple."),
+        ("ADULT-CHILD", "Adult child", LOCAL, "pcg-yes-one", "inexact", "Same as above."),
+        ("PAID-AIDE", "Paid home aide", None, None, "unmatched", "GUIDE caregivers are unpaid, so a paid aide is not a caregiver. Ask about unpaid help."),
+        ("NONE", "None", LOCAL, "pcg-no", "equivalent", ""),
+        ("UNKNOWN", "Unknown", LOCAL, "pcg-undetermined", "equivalent", ""),
+    ]),
+    "FS-220": ("Lives in", [
+        ("HOME", "Home", LOCAL, "res-private", "equivalent", ""),
+        ("HOME-FAMILY", "Home with family", LOCAL, "res-private", "equivalent", ""),
+        ("ALF", "Assisted living facility", LOCAL, "res-assisted-living", "equivalent", ""),
+        ("MCU", "Memory care unit", LOCAL, "res-memory-care", "equivalent", ""),
+        ("SNF-LTC", "Skilled nursing, long-term", LOCAL, "res-nursing-home", "equivalent", ""),
+        ("SNF-REHAB", "Skilled nursing, short-term rehab", None, None, "unmatched", "A short stay is not the usual residence. Record where the patient will live after discharge."),
+    ]),
+    "FS-230": ("FAST stage", [(v, f"FAST {v}", LOCAL, f"fast-{v}", "equivalent", "") for v in g.FAST_CODES] + [
+        ("6", "FAST 6 (no substage)", LOCAL, "fast-6a", "wider", "Substage missing. Stage 6 is enough for the tier (moderate or severe), but ask for the substage."),
+    ]),
+}
+
+def check():
+    errs = []
+    for maps in (PAAF, EHR):
+        for f, (_, rows) in maps.items():
+            for code, disp, sys, tgt, eq, cmt in rows:
+                if tgt is None and eq != "unmatched": errs.append(f"{f} {code}: no target but not unmatched")
+                if sys == LOCAL and tgt not in LOCAL_CODES: errs.append(f"{f} {code}: {tgt} not in guide-local")
+                if sys == ROLE and tgt not in ROLE_CODES: errs.append(f"{f} {code}: {tgt} not a known RoleCode")
+                if eq == "unmatched" and not cmt: errs.append(f"{f} {code}: unmatched needs a comment")
+    assert not errs, "\n".join(errs)
+
+def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
+
+def cs_fsh(name, cid, title, desc, maps, prefix):
+    out = [f"CodeSystem: {name}", f"Id: {cid}", f'Title: "{title}"', f'Description: "{esc(desc)}"',
+           "* ^experimental = true", "* ^caseSensitive = true", "* ^content = #complete"]
+    for f, (ftitle, rows) in maps.items():
+        for code, disp, *_ in rows:
+            out.append(f'* #{prefix(f, code)} "{esc(ftitle + ": " + disp)}"')
+    return "\n".join(out)
+
+def cm_fsh(cid, title, desc, src, maps, prefix):
+    out = [f"Instance: {cid}", "InstanceOf: ConceptMap", "Usage: #definition",
+           f'* url = "{CANON}/ConceptMap/{cid}"', f'* name = "{"".join(w.capitalize() for w in cid.split("-"))}"',
+           f'* title = "{title}"', "* status = #draft", "* experimental = true", f'* description = "{esc(desc)}"']
+    groups = {}
+    for f, (_, rows) in maps.items():
+        for row in rows:
+            groups.setdefault(row[2] or LOCAL, []).append((f, row))
+    for gi, (tsys, items) in enumerate(groups.items()):
+        out += [f'* group[{gi}].source = "{src}"', f'* group[{gi}].target = "{tsys}"']
+        for ei, (f, (code, disp, sys, tgt, eq, cmt)) in enumerate(items):
+            p = f"* group[{gi}].element[{ei}]"
+            out += [f"{p}.code = #{prefix(f, code)}", f'{p}.display = "{esc(disp)}"']
+            if tgt: out.append(f"{p}.target[0].code = #{tgt}")
+            out.append(f"{p}.target[0].equivalence = #{eq}")
+            if cmt: out.append(f'{p}.target[0].comment = "{esc(cmt)}"')
+    return "\n".join(out)
+
+def tdisp(sys, tgt):
+    if not tgt: return "(no match)"
+    return f"`{tgt}` (RoleCode)" if sys == ROLE else f"`{tgt}`"
+
+def page():
+    L = ["The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows two of those maps.",
+         "",
+         "**The source values are illustrative.** The PAAF field names come from a vendor's public field list, but CMS publishes the PAAF template only to participants, on GUIDE Connect. The numeric values below are placeholders to swap for the real ones. The EHR flowsheet is invented to show common translation problems.",
+         "",
+         "Each row states how well the source matches the target. **Unmatched** rows are the point: they show where source data cannot be moved without a person's judgment, or where the model needs a new code.",
+         "",
+         "### PAAF flat file to GUIDE model", "",
+         "[ConceptMap: PAAF to GUIDE](ConceptMap-paaf-to-guide.html)", "",
+         "| PAAF field | Value | Meaning | Maps to | Match | Note |", "| --- | --- | --- | --- | --- | --- |"]
+    for f, (_, rows) in PAAF.items():
+        for code, disp, sys, tgt, eq, cmt in rows:
+            L.append(f"| {f} | {code} | {disp} | {tdisp(sys, tgt)} | {eq} | {cmt} |")
+    L += ["", "### Example EHR flowsheet to GUIDE model", "", "[ConceptMap: EHR flowsheet to GUIDE](ConceptMap-ehr-flowsheet-to-guide.html)", "",
+          "FAST stages with a substage map one to one and are left out of this table.", "",
+          "| Flowsheet row | Value | Maps to | Match | Note |", "| --- | --- | --- | --- | --- |"]
+    for f, (fname, rows) in EHR.items():
+        for code, disp, sys, tgt, eq, cmt in rows:
+            if f == "FS-230" and eq == "equivalent": continue
+            L.append(f"| {f} {fname} | {disp} | {tdisp(sys, tgt)} | {eq} | {cmt} |")
+    L += ["", "### Gaps these maps found", "",
+          "- No reassessment reason for a change in residence.",
+          "- No unalignment reason for death or beneficiary choice.",
+          "- No way to tell a corrected score from a real change in stage. Both use `unalign-ineligible-stage`.",
+          "", "When CMS publishes its FHIR API value sets, they replace the local codes, and these maps are updated to target them."]
+    return "\n".join(L) + "\n"
+
+def main():
+    check()
+    paaf_cs = f"{CANON}/CodeSystem/paaf-values-illustrative"
+    ehr_cs = f"{CANON}/CodeSystem/ehr-flowsheet-example"
+    pp = lambda f, c: f"{f}.{c}"
+    ep = lambda f, c: f"{f}.{c}"
+    fsh = ["// Written by conceptmaps.py. Edit the script, not this file.", "",
+           cs_fsh("PAAFValuesIllustrative", "paaf-values-illustrative", "PAAF Flat-File Values (Illustrative)",
+                  "Illustrative PAAF field values, coded as field.value. CMS publishes the real PAAF template only to GUIDE participants; replace these with its values.", PAAF, pp), "",
+           cs_fsh("EHRFlowsheetExample", "ehr-flowsheet-example", "Example EHR Flowsheet Values",
+                  "Invented EHR flowsheet rows and values, coded as row.value, used to show translation into the GUIDE model.", EHR, ep), "",
+           cm_fsh("paaf-to-guide", "PAAF to GUIDE", "Maps illustrative PAAF flat-file values to the GUIDE model's codes, using HL7 RoleCode for caregiver relationship.", paaf_cs, PAAF, pp), "",
+           cm_fsh("ehr-flowsheet-to-guide", "EHR Flowsheet to GUIDE", "Maps an invented EHR flowsheet to the GUIDE model's codes, including values that cannot be mapped without follow-up.", ehr_cs, EHR, ep), ""]
+    open("input/fsh/mappings.fsh", "w").write("\n".join(fsh))
+    open("input/pagecontent/mappings.md", "w").write(page())
+    n = sum(len(r) for m in (PAAF, EHR) for _, r in m.values())
+    un = sum(1 for m in (PAAF, EHR) for _, r in m.values() for x in r if x[4] == "unmatched")
+    print(f"mappings OK: {n} source values, {un} unmatched")
+
+if __name__ == "__main__":
+    main()

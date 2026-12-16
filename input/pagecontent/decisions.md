@@ -14,5 +14,5 @@ All 14 build decisions were confirmed on December 15, 2026.
 | 10 | Questions the data must answer | Tier counts, respite eligibility, ZBI change, PROMIS-10 maintain or improve rate, and share of patients with multiple caregivers. |
 | 11 | Proportions for a larger data set | 32% high caregiver strain and about half of patients with multiple caregivers. |
 | 12 | Caregiver assessment | An original questionnaire built on RFA Appendix B Section 1.2 domains, with items informed by published work, kept separate from the ZBI-22. |
-| 13 | Mapping strategy | Standard codes first; local codes only for gaps and treated as temporary; ConceptMaps from PAAF values and an example EHR flowsheet; align to CMS value sets once public. |
+| 13 | Mapping strategy | Standard codes first; local codes only for gaps and treated as temporary; ConceptMaps from PAAF values and an example EHR flowsheet ([Mappings](mappings.html)); align to CMS value sets once public. |
 | 14 | Independence | Package ID annmiddleton.guide.dementia.demo, title marked Unofficial Demonstration, and a disclaimer on the home page. |
