@@ -2,7 +2,7 @@ The guide's decision 13 asks for standard codes first, local codes only for gaps
 
 **The source values are illustrative.** The PAAF field names come from a vendor's public field list, but CMS publishes the PAAF template only to participants, on GUIDE Connect. The numeric values below are placeholders to swap for the real ones. The EHR flowsheet is invented to show common translation problems.
 
-Each row states how well the source matches the target. **Unmatched** rows are the point: they show where source data cannot be moved without a person's judgment, or where the model needs a new code.
+Each row states how well the source matches the target: **equivalent** (same meaning), **wider** (the target covers more), **narrower** (the target covers less, so some source records need review), **inexact** (overlapping), or **unmatched**. **Unmatched** rows are the point: they show where source data cannot be moved without a person's judgment, or where the model needs a new code.
 
 ### PAAF flat file to GUIDE model
 
@@ -24,7 +24,7 @@ Each row states how well the source matches the target. **Unmatched** rows are t
 | assessment_type | 3 | Unalignment | `assess-unalignment` | equivalent |  |
 | reassessment_reason | 1 | Change in dementia stage | `reason-stage-change` | equivalent |  |
 | reassessment_reason | 2 | Change in caregiver burden | `reason-caregiver-burden` | equivalent |  |
-| reassessment_reason | 3 | Change in caregiver | `reason-new-caregiver` | wider | Source covers loss or replacement; target is a new primary caregiver only. If no caregiver remains, use reason-caregiver-loss. |
+| reassessment_reason | 3 | Change in caregiver | `reason-new-caregiver` | narrower | Source covers loss or replacement; target is a new primary caregiver only. If no caregiver remains, use reason-caregiver-loss. |
 | reassessment_reason | 4 | Change in residence | (no match) | unmatched | Gap: the model has no reassessment reason for a residence change. Candidate local code. |
 | unalignment_reason | 1 | CDR under 1 or FAST under 4 | `unalign-ineligible-stage` | equivalent | Covers true improvement and a corrected score (persona p13). |
 | unalignment_reason | 2 | Long-term nursing home | `unalign-nursing-home` | equivalent |  |
@@ -32,7 +32,7 @@ Each row states how well the source matches the target. **Unmatched** rows are t
 | unalignment_reason | 4 | Beneficiary choice | (no match) | unmatched | Gap: candidate local code. |
 | staging_tool | 1 | CDR | `cdr-global` | equivalent | Score carried as a number in valueQuantity. |
 | staging_tool | 2 | FAST | `fast-stage` | equivalent | Stage carried as a code in valueCodeableConcept. |
-| pcg_relationship | 1 | Spouse or partner | `SPS` (RoleCode) | wider | SPS is spouse; a partner who is not a spouse maps less exactly. |
+| pcg_relationship | 1 | Spouse or partner | `SPS` (RoleCode) | narrower | SPS is spouse; a partner who is not a spouse maps less exactly. |
 | pcg_relationship | 2 | Adult child | `CHILD` (RoleCode) | equivalent |  |
 | pcg_relationship | 3 | Other relative | `FAMMEMB` (RoleCode) | equivalent |  |
 | pcg_relationship | 4 | Friend | `FRND` (RoleCode) | equivalent |  |
@@ -52,12 +52,12 @@ FAST stages with a substage map one to one and are left out of this table.
 | FS-210 Primary support person | None | `pcg-no` | equivalent |  |
 | FS-210 Primary support person | Unknown | `pcg-undetermined` | equivalent |  |
 | FS-220 Lives in | Home | `res-private` | equivalent |  |
-| FS-220 Lives in | Home with family | `res-private` | equivalent |  |
+| FS-220 Lives in | Home with family | `res-private` | wider | Private residence also covers living alone. |
 | FS-220 Lives in | Assisted living facility | `res-assisted-living` | equivalent |  |
 | FS-220 Lives in | Memory care unit | `res-memory-care` | equivalent |  |
 | FS-220 Lives in | Skilled nursing, long-term | `res-nursing-home` | equivalent |  |
 | FS-220 Lives in | Skilled nursing, short-term rehab | (no match) | unmatched | A short stay is not the usual residence. Record where the patient will live after discharge. |
-| FS-230 FAST stage | FAST 6 (no substage) | `fast-6a` | wider | Substage missing. Stage 6 is enough for the tier (moderate or severe), but ask for the substage. |
+| FS-230 FAST stage | FAST 6 (no substage) | `fast-6a` | narrower | Substage missing. Stage 6 is enough for the tier (moderate or severe), but ask for the substage. |
 
 ### Gaps these maps found
 
