@@ -39,6 +39,7 @@ menu:
 parameters:
   show-inherited-invariants: false
   usage-stats-opt-out: true
+  pin-canonicals: pin-multiples
 
 # ---- BEGIN GENERATED RESOURCES (written by describe.py; edit the script, not this block) ----
 resources:
