@@ -200,7 +200,7 @@ def paaf_questionnaire():
         it("caregiver", "Primary caregiver." + when("initial, caregiver reassessment, and annual"), "group", item=[
             it("has-pcg", "Caregiver status", "choice", answerOption=opts("pcg-")),
             it("pcg-family-name", "Primary caregiver last name", "string"), it("pcg-given-name", "Primary caregiver first name", "string"),
-            it("pcg-relationship", "Relationship to patient", "coding", answerValueSet="http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType"),
+            it("pcg-relationship", "Relationship to patient", "choice", answerValueSet="http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType"),
             it("zbi-items", "ZBI-22 item scores, primary caregiver (0 to 4 each; licensed item text not reproduced)", "group",
                item=[it(f"zbi-{i}", f"ZBI-22 item {i}", "integer") for i in range(1, 23)]),
             it("zbi-total", "ZBI-22 total (0 to 88)", "integer")]),

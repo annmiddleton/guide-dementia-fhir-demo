@@ -495,7 +495,7 @@
         {
           "linkId": "pcg-relationship",
           "text": "Relationship to patient",
-          "type": "coding",
+          "type": "choice",
           "answerValueSet": "http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType"
         },
         {
