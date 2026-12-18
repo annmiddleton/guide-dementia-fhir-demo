@@ -1,7 +1,7 @@
 """Writes the decision 13 mappings: source code systems, ConceptMaps (FSH), and the Mappings page.
 
 Source values are ILLUSTRATIVE. The real PAAF template is on GUIDE Connect (participants only),
-and the EHR flowsheet is invented. Every target is checked against the guide's own codes.
+and the EHR flowsheet is invented. Every target is checked against the IG's own codes.
 """
 import generate as g
 
@@ -21,9 +21,9 @@ PAAF = {
     ]),
     "residence_type": ("Residence type", [
         ("1", "Private residence", LOCAL, "res-private", "equivalent", ""),
-        ("2", "Assisted living", LOCAL, "res-assisted-living", "equivalent", "Residential care community: no GUIDE respite."),
-        ("3", "Memory care", LOCAL, "res-memory-care", "equivalent", "Residential care community: no GUIDE respite."),
-        ("4", "Long-term nursing home", LOCAL, "res-nursing-home", "equivalent", "Not eligible; triggers unalignment."),
+        ("2", "Residential care community (approved RCC partner)", LOCAL, "res-rcc", "equivalent", "RCC tier, any stage; no GUIDE respite (PMP v3.0)."),
+        ("3", "Memory care unit", LOCAL, "res-memory-care", "equivalent", "Ineligible residence: 15-day transition, then unalignment."),
+        ("4", "Long-term nursing home", LOCAL, "res-nursing-home", "equivalent", "Stay of 101 days or more. Not eligible; triggers unalignment."),
         ("8", "Other", None, None, "unmatched", "No GUIDE category. Follow up before tiering."),
     ]),
     "assessment_type": ("Assessment type", [
@@ -35,13 +35,18 @@ PAAF = {
         ("1", "Change in dementia stage", LOCAL, "reason-stage-change", "equivalent", ""),
         ("2", "Change in caregiver burden", LOCAL, "reason-caregiver-burden", "equivalent", ""),
         ("3", "Change in caregiver", LOCAL, "reason-new-caregiver", "narrower", "Source covers loss or replacement; target is a new primary caregiver only. If no caregiver remains, use reason-caregiver-loss."),
-        ("4", "Change in residence", None, None, "unmatched", "Gap: the model has no reassessment reason for a residence change. Candidate local code."),
+        ("4", "Change in residence type", LOCAL, "reason-residence-change", "equivalent", "Accepted every 30 days; stage and caregiver changes every 180 days."),
     ]),
     "unalignment_reason": ("Unalignment reason", [
-        ("1", "CDR under 1 or FAST under 4", LOCAL, "unalign-ineligible-stage", "equivalent", "Covers true improvement and a corrected score (persona p13)."),
-        ("2", "Long-term nursing home", LOCAL, "unalign-nursing-home", "equivalent", ""),
-        ("3", "Death", None, None, "unmatched", "Gap: record Patient.deceased and end the EpisodeOfCare; no local reason code yet."),
-        ("4", "Beneficiary choice", None, None, "unmatched", "Gap: candidate local code."),
+        ("1", "Patient died", LOCAL, "unalign-death", "equivalent", ""),
+        ("2", "Enrolled in hospice", LOCAL, "unalign-hospice", "equivalent", ""),
+        ("3", "Long-term nursing home", LOCAL, "unalign-nursing-home", "equivalent", ""),
+        ("4", "Enrolled in Medicare Advantage or PACE", LOCAL, "unalign-ma-pace", "equivalent", ""),
+        ("5", "Patient or caregiver request", LOCAL, "unalign-request", "equivalent", "Includes choosing a different GUIDE participant."),
+        ("6", "Ineligible residence", LOCAL, "unalign-ineligible-residence", "equivalent", "Memory care unit, or an RCC without an approved partner arrangement."),
+        ("7", "Moved out of service area", LOCAL, "unalign-moved-out", "equivalent", ""),
+        ("8", "No longer has dementia", LOCAL, "unalign-no-dementia", "equivalent", "Requires a clinician's written attestation (persona p13)."),
+        ("9", "CDR under 1 or FAST under 4 (from one vendor's field list)", LOCAL, "unalign-no-dementia", "inexact", "CMS v3.0 unaligns on a clinician's attestation, not a score. CDR 0.5 and FAST 1 to 3 still fall in the low complexity tier."),
     ]),
     "staging_tool": ("Staging instrument", [
         ("1", "CDR", LOCAL, "cdr-global", "equivalent", "Score carried as a number in valueQuantity."),
@@ -68,8 +73,8 @@ EHR = {
     "FS-220": ("Lives in", [
         ("HOME", "Home", LOCAL, "res-private", "equivalent", ""),
         ("HOME-FAMILY", "Home with family", LOCAL, "res-private", "wider", "Private residence also covers living alone."),
-        ("ALF", "Assisted living facility", LOCAL, "res-assisted-living", "equivalent", ""),
-        ("MCU", "Memory care unit", LOCAL, "res-memory-care", "equivalent", ""),
+        ("ALF", "Assisted living facility", LOCAL, "res-rcc", "narrower", "Only if the facility is an approved RCC partner. Otherwise a 60-day transition, then unalignment."),
+        ("MCU", "Memory care unit", LOCAL, "res-memory-care", "equivalent", "Ineligible residence: 15-day transition, then unalignment."),
         ("SNF-LTC", "Skilled nursing, long-term", LOCAL, "res-nursing-home", "equivalent", ""),
         ("SNF-REHAB", "Skilled nursing, short-term rehab", None, None, "unmatched", "A short stay is not the usual residence. Record where the patient will live after discharge."),
     ]),
@@ -78,7 +83,7 @@ EHR = {
     ]),
 }
 
-# PAAF field -> where it lives in this guide, as built (checked against input/examples)
+# PAAF field -> where it lives in this IG, as built (checked against input/examples)
 PROF = lambda pid, label: f"[{label}](StructureDefinition-{pid}.html)"
 PAAF_FIELDS = [
     ("model_id, entity_id, tin", "Organization.identifier", "Partly", "TIN and NPI are in the example. Model ID and entity ID are not modeled."),
@@ -88,7 +93,8 @@ PAAF_FIELDS = [
     ("first_name to date_of_birth, address, phone", PROF("guide-patient", "GUIDE Patient") + ": name, birthDate, address, telecom", "Yes", ""),
     ("mbi, medicaid_id", PROF("guide-patient", "GUIDE Patient") + ": identifier", "Partly", "MBI has its own identifier slice. A Medicaid ID would be another identifier; none in the examples."),
     ("patient_pcp, pcp names and phone", "Patient.generalPractitioner to Practitioner", "Yes", ""),
-    ("residence_type, not_nursing_home", PROF("guide-residence-type", "GUIDE Residence Type") + " (Observation)", "Yes", "Residential care communities get no respite. Values mapped below."),
+    ("residence_type, not_nursing_home", PROF("guide-residence-type", "GUIDE Residence Type") + " (Observation)", "Yes", "Approved RCCs get the RCC tier and no respite; memory care units are ineligible. Values mapped below."),
+    ("eligible residence attestation, RCC Partner ID (PMP v3.0)", "[PAAF Questionnaire](Questionnaire-guide-paaf.html) only", "Partly", "Carried in the PAAF response; not modeled as separate resources."),
     ("staging_tool, staging_score", PROF("guide-dementia-staging", "GUIDE Dementia Staging") + " (Observation)", "Yes", "CDR as a number, FAST as a code with substages."),
     ("PROMIS_10_score and items", "QuestionnaireResponse and " + PROF("guide-promis-score", "GUIDE PROMIS-10 T-Score"), "Yes", "Collected at initial and annual assessments; item text not reproduced."),
     ("has_pcg", PROF("guide-caregiver-status", "GUIDE Caregiver Status") + " (Observation), plus one " + PROF("guide-caregiver", "GUIDE Caregiver") + " per caregiver", "Yes", "Undetermined keeps the tier pending. Values mapped below."),
@@ -146,7 +152,7 @@ def tdisp(sys, tgt):
     return f"`{tgt}` (RoleCode)" if sys == ROLE else f"`{tgt}`"
 
 def page():
-    L = ["The guide's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows where each PAAF field lives in the guide, then two value maps.",
+    L = ["The IG's decision 13 asks for standard codes first, local codes only for gaps, and published ConceptMaps from source data to the model. This page shows where each PAAF field lives in the IG, then two value maps.",
          "",
          "**The source values are illustrative.** The PAAF field names come from a vendor's public field list, but CMS publishes the PAAF template only to participants, on GUIDE Connect. The numeric values below are placeholders to swap for the real ones. The EHR flowsheet is invented to show common translation problems.",
          "",
@@ -169,10 +175,19 @@ def page():
         for code, disp, sys, tgt, eq, cmt in rows:
             if f == "FS-230" and eq == "equivalent": continue
             L.append(f"| {f} {fname} | {disp} | {tdisp(sys, tgt)} | {eq} | {cmt} |")
-    L += ["", "### Gaps these maps found", "",
-          "- No reassessment reason for a change in residence.",
-          "- No unalignment reason for death or beneficiary choice.",
-          "- No way to tell a corrected score from a real change in stage. Both use `unalign-ineligible-stage`.",
+    L += ["", "### The PAAF as a FHIR Questionnaire", "",
+          "CMS accepts PAAF data through FHIR endpoints as a QuestionnaireResponse (Payment Methodology Paper v3.0, Section 2.7). Its Questionnaire is in the GUIDE Manual for ISP Users, which only participants can see. This IG publishes an [illustrative PAAF Questionnaire](Questionnaire-guide-paaf.html) and fills one response per assessment from the IG's own resources, so each submission shows exactly which records it came from.", "",
+          "| PAAF section | Filled from | Submitted with (PMP Exhibit 6) |", "| --- | --- | --- |",
+          "| Assessment | Encounter type, date, and reasonCode | Every submission |",
+          "| Patient | Patient name, birth date, MBI, ZIP | Every submission |",
+          "| Clinician | Practitioner NPI; dementia attestation Provenance | Every submission |",
+          "| Residence | Residence type Observation | Initial, residence-change reassessment, annual, unalignment |",
+          "| Dementia staging | Staging Observation (CDR or FAST) | Initial, severity reassessment, annual |",
+          "| Primary caregiver | Caregiver status Observation, primary caregiver RelatedPerson, their ZBI-22 response and total | Initial, caregiver reassessment, annual |",
+          "| PROMIS-10 | PROMIS-10 response and T-score Observations | Initial, annual |", "",
+          "Only the primary caregiver's ZBI-22 goes on the PAAF. Scores for other caregivers stay in the IG's records (decision 2).",
+          "", "### Gaps these maps found", "",
+          "- A diagnosis revised to mild cognitive impairment and a patient whose dementia truly improved would both end with `unalign-no-dementia`. The attestation and the refuted Condition record the difference (persona p13), but the reason code alone does not.",
           "- Not modeled: referral source, caregiver race and ethnicity, and how long the caregiver has been caregiving.",
           "", "When CMS publishes its FHIR API value sets, they replace the local codes, and these maps are updated to target them."]
     return "\n".join(L) + "\n"

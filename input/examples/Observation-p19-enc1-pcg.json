@@ -1,0 +1,51 @@
+{
+  "resourceType": "Observation",
+  "id": "p19-enc1-pcg",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "social-history",
+          "display": "Social History"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "has-caregiver",
+        "display": "Caregiver status (PAAF has_pcg)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p19"
+  },
+  "encounter": {
+    "reference": "Encounter/p19-enc1"
+  },
+  "effectiveDateTime": "2026-07-22",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "pcg-yes-one",
+        "display": "Yes, one caregiver"
+      }
+    ]
+  },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ],
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-status"
+    ]
+  }
+}

@@ -84,7 +84,7 @@ Profile: GUIDEDementiaStaging
 Parent: $USCoreScreeningAssessment
 Id: guide-dementia-staging
 Title: "GUIDE Dementia Staging"
-Description: "Dementia stage from one of the CMS-approved tools: Clinical Dementia Rating (CDR) global score or Functional Assessment Staging Tool (FAST) stage. Used for tiering (RFA Table 2)."
+Description: "Dementia stage from one of the CMS-approved tools: Clinical Dementia Rating (CDR) global score or Functional Assessment Staging Tool (FAST) stage. Used for tiering (Payment Methodology Paper v3.0, Exhibit 5)."
 * ^experimental = true
 * code from GUIDEStagingInstrumentVS (required)
 * value[x] 1..1 MS
@@ -169,7 +169,7 @@ Profile: GUIDETier
 Parent: Observation
 Id: guide-tier
 Title: "GUIDE Tier"
-Description: "The GUIDE model tier from an accepted assessment, derived from dementia stage, caregiver status, residence, and the primary caregiver's ZBI-22 (RFA Table 2). One per accepted assignment, so tier history is kept (Build decision 5). Reassessments within 180 days of the last accepted one produce no tier. The component records respite eligibility."
+Description: "The GUIDE model tier from an accepted assessment, derived from dementia stage, caregiver status, residence, and the primary caregiver's ZBI-22 (Payment Methodology Paper v3.0, Exhibit 5). One per accepted assignment, so tier history is kept (Build decision 5). A reassessment that comes too soon (under 180 days for stage or caregiver changes, under 30 days for residence changes) produces no tier. The component records respite eligibility."
 * ^experimental = true
 * code = GUIDELocalCodes#guide-tier
 * subject 1..1 MS

@@ -32,19 +32,20 @@ LOCAL_CODES = [
     ("promis10-gmh-t", "PROMIS-10 Global Mental Health T-score", "LOINC code not confirmed; physical T-score uses LOINC 71971-6."),
     ("has-caregiver", "Caregiver status (PAAF has_pcg)", "Whether the patient has a caregiver."),
     ("residence-type", "Residence type (PAAF residence_type)", "Where the patient lives."),
-    ("guide-tier", "GUIDE model tier", "Tier assigned from staging and caregiver burden (RFA Table 2)."),
-    ("respite-eligible", "GUIDE respite eligibility", "Moderate or high dyad tier and not living in a residential care community."),
+    ("guide-tier", "GUIDE model tier", "Tier assigned from dementia stage, residence type, caregiver status, and primary caregiver burden (Payment Methodology Paper v3.0, Exhibit 5, effective July 1, 2026)."),
+    ("respite-eligible", "GUIDE respite eligibility", "Moderate or high complexity dyad tier. The RCC tier is never respite eligible."),
     ("cg-assessment", "GUIDE caregiver assessment", "Caregiver assessment per RFA Appendix B, Section 1.2."),
     # tiers
-    ("tier-low-dyad", "Low complexity dyad tier", "Mild dementia, has caregiver."),
+    ("tier-low-dyad", "Low complexity dyad tier", "Mild dementia (CDR 0-1 or FAST 1-4), has caregiver, any ZBI."),
     ("tier-moderate-dyad", "Moderate complexity dyad tier", "Moderate or severe dementia, ZBI 0-60."),
     ("tier-high-dyad", "High complexity dyad tier", "Moderate or severe dementia, ZBI 61-88."),
     ("tier-low-individual", "Low complexity individual tier", "Mild dementia, no caregiver."),
     ("tier-modhigh-individual", "Moderate to high complexity individual tier", "Moderate or severe dementia, no caregiver."),
+    ("tier-rcc", "RCC tier", "Resides in an approved residential care community; any dementia stage or caregiver strain. Not respite eligible."),
     ("tier-pending", "Tier pending", "Caregiver status undetermined; tier not yet assignable."),
     # assessment types (Encounter.type)
     ("assess-initial", "Initial comprehensive assessment", ""),
-    ("assess-reassessment", "Reassessment", "Triggered by change in stage, caregiver status or burden, or residence."),
+    ("assess-reassessment", "Reassessment", "A change in dementia stage or caregiver status or burden (accepted every 180 days), or in residence type (accepted every 30 days)."),
     ("assess-annual", "Annual comprehensive assessment", ""),
     ("assess-unalignment", "Unalignment", ""),
     # caregiver status values
@@ -54,17 +55,28 @@ LOCAL_CODES = [
     ("pcg-undetermined", "Caregiver status undetermined", ""),
     # residence values
     ("res-private", "Private residence", ""),
-    ("res-assisted-living", "Assisted living facility", "Residential care community; no GUIDE respite."),
-    ("res-memory-care", "Memory care program", "Residential care community; no GUIDE respite."),
-    ("res-nursing-home", "Long-term nursing home", "Not eligible for GUIDE."),
+    ("res-rcc", "Residential care community (approved RCC partner)", "Assisted living, group home, adult family home, board and care, or similar, approved by CMS as a partner organization. RCC tier; no GUIDE respite."),
+    ("res-memory-care", "Memory care unit", "Ineligible residence: 15-day transition, then unalignment."),
+    ("res-nursing-home", "Long-term nursing home", "Stay of 101 days or more. Not eligible for GUIDE."),
     # roles and reasons
     ("caregiver", "Unpaid caregiver (GUIDE definition)", "Relative or unpaid nonrelative who assists with ADLs or IADLs."),
     ("reason-stage-change", "Change in dementia severity", ""),
     ("reason-caregiver-burden", "Change in caregiver burden (ZBI)", ""),
     ("reason-caregiver-loss", "Loss of caregiver", ""),
     ("reason-new-caregiver", "New primary caregiver", ""),
-    ("unalign-ineligible-stage", "Stage below eligibility (CDR under 1 or FAST under 4)", ""),
-    ("unalign-nursing-home", "Long-term nursing home resident", ""),
+    ("reason-residence-change", "Change in residence type", "For example, a move to or from a residential care community."),
+    # unalignment reasons (Payment Methodology Paper v3.0, Section 2.13)
+    ("unalign-death", "Patient died", "Claims-based."),
+    ("unalign-lost-parts-ab", "No longer enrolled in Medicare Parts A and B", "Claims-based."),
+    ("unalign-ma-pace", "Enrolled in Medicare Advantage, a SNP, or PACE", "Claims-based."),
+    ("unalign-not-primary-payer", "Medicare no longer the primary payer", "Claims-based."),
+    ("unalign-hospice", "Enrolled in the Medicare hospice benefit", "Claims-based."),
+    ("unalign-nursing-home", "Long-term nursing home resident (101+ days)", "Claims-based; a participant may also report a scheduled permanent move."),
+    ("unalign-no-claims", "No GUIDE claims for 8 consecutive months", "Claims-based."),
+    ("unalign-request", "Patient or caregiver requested to stop GUIDE services", "Participant-reported, within 15 business days. Includes choosing a different participant."),
+    ("unalign-ineligible-residence", "Moved to an ineligible residence", "Participant-reported: memory care unit, or an RCC without an approved partner arrangement."),
+    ("unalign-moved-out", "Moved out of the participant's service area", "Participant-reported."),
+    ("unalign-no-dementia", "No longer has dementia", "Participant-reported, on written attestation from a dementia-proficient clinician."),
     ("dementia-attestation", "Clinician dementia attestation", "NIA-AA or DSM-5 criteria, or documented diagnosis."),
 ]
 FAST_CODES = ["1", "2", "3", "4", "5", "6a", "6b", "6c", "6d", "6e", "7a", "7b", "7c", "7d", "7e", "7f"]
@@ -142,7 +154,68 @@ def shared_resources():
                 "name": "PROMIS10Responses", "title": "PROMIS-10 Global Health (responses only)", "status": "draft",
                 "subjectType": ["Patient"], "item": promis_items})
     res.append(caregiver_questionnaire())
+    res.append(paaf_questionnaire())
     return res
+
+
+# Which PAAF sections each submission carries (PMP v3.0, Exhibit 6). Keys: initial, residence, severity, caregiver, annual, unalignment
+PAAF_SECTIONS = {
+    "assessment": "all", "patient": "all", "clinician": "all",
+    "residence": {"initial", "residence", "annual", "unalignment"},
+    "staging": {"initial", "severity", "annual"},
+    "caregiver": {"initial", "caregiver", "annual"},
+    "promis": {"initial", "annual"},
+}
+REASON_KIND = {"reason-residence-change": "residence", "reason-stage-change": "severity",
+               "reason-caregiver-burden": "caregiver", "reason-caregiver-loss": "caregiver", "reason-new-caregiver": "caregiver"}
+
+
+def paaf_questionnaire():
+    def opts(prefix):
+        return [{"valueCoding": {"system": LOCAL, "code": c, "display": d}} for c, d, _ in LOCAL_CODES if c.startswith(prefix)]
+    def it(link, text, typ, **kw):
+        return {"linkId": link, "text": text, "type": typ, **kw}
+    when = lambda cols: f" Submitted with: {cols}."
+    groups = [
+        it("assessment", "Assessment", "group", item=[
+            it("assessment-type", "Assessment type", "choice", required=True, answerOption=opts("assess-")),
+            it("assessment-date", "Assessment date (date the dementia staging tool was administered, for initial assessments)", "date", required=True),
+            it("reassessment-reason", "Reassessment reason", "choice", answerOption=opts("reason-")),
+            it("unalignment-reason", "Unalignment reason", "choice", answerOption=opts("unalign-"))]),
+        it("patient", "Patient information." + when("every submission"), "group", item=[
+            it("mbi", "Medicare Beneficiary Identifier", "string", required=True),
+            it("family-name", "Last name", "string"), it("given-name", "First name", "string"),
+            it("birth-date", "Date of birth", "date"), it("zip", "Residence ZIP code", "string")]),
+        it("clinician", "Clinician information." + when("every submission"), "group", item=[
+            it("clinician-npi", "Attesting clinician NPI (on the GUIDE Practitioner Roster)", "string", required=True),
+            it("dementia-attestation", "Clinician attests the patient has dementia (NIA-AA or DSM-5 criteria, or a documented diagnosis)", "boolean")]),
+        it("residence", "Residence." + when("initial, residence-change reassessment, annual, and unalignment"), "group", item=[
+            it("eligible-residence-attestation", "Participant attests the patient lives in an eligible residence type", "boolean"),
+            it("residence-type", "Residence type", "choice", answerOption=opts("res-")),
+            it("rcc-partner-id", "RCC Partner ID (if the patient lives in an approved RCC)", "string")]),
+        it("staging", "Dementia staging." + when("initial, severity reassessment, and annual"), "group", item=[
+            it("staging-tool", "Staging tool", "choice", answerOption=[{"valueCoding": {"system": LOCAL, "code": c, "display": d}} for c, d, _ in LOCAL_CODES if c in ("cdr-global", "fast-stage")]),
+            it("cdr-score", "CDR global score", "decimal"),
+            it("fast-stage", "FAST stage", "choice", answerOption=[{"valueCoding": {"system": LOCAL, "code": f"fast-{f}", "display": f"FAST stage {f}"}} for f in FAST_CODES])]),
+        it("caregiver", "Primary caregiver." + when("initial, caregiver reassessment, and annual"), "group", item=[
+            it("has-pcg", "Caregiver status", "choice", answerOption=opts("pcg-")),
+            it("pcg-family-name", "Primary caregiver last name", "string"), it("pcg-given-name", "Primary caregiver first name", "string"),
+            it("pcg-relationship", "Relationship to patient", "coding", answerValueSet="http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType"),
+            it("zbi-items", "ZBI-22 item scores, primary caregiver (0 to 4 each; licensed item text not reproduced)", "group",
+               item=[it(f"zbi-{i}", f"ZBI-22 item {i}", "integer") for i in range(1, 23)]),
+            it("zbi-total", "ZBI-22 total (0 to 88)", "integer")]),
+        it("promis", "PROMIS-10 Global Health." + when("initial and annual"), "group", item=[
+            *[it(f"Global{i:02d}", f"PROMIS-10 Global{i:02d} response (item text at HealthMeasures)", "integer") for i in range(1, 11)],
+            it("gph-t", "Global Physical Health T-score", "decimal"), it("gmh-t", "Global Mental Health T-score", "decimal")]),
+    ]
+    return {"resourceType": "Questionnaire", "id": "guide-paaf", "url": f"{CANON}/Questionnaire/guide-paaf", "version": "0.3.0",
+            "name": "GUIDEPAAFIllustrative", "title": "GUIDE Patient Assessment and Alignment Form (illustrative)", "status": "draft",
+            "experimental": True, "subjectType": ["Patient"],
+            "description": ("An illustrative FHIR Questionnaire for the PAAF. CMS accepts PAAF data through FHIR endpoints as a "
+                            "QuestionnaireResponse (Payment Methodology Paper v3.0, Section 2.7); its Questionnaire is in the GUIDE Manual "
+                            "for ISP Users, available only to participants. Sections and submission rules follow the paper's Exhibit 6. "
+                            "Item names here are not CMS's."),
+            "item": groups}
 
 
 def caregiver_questionnaire():
@@ -181,18 +254,16 @@ def caregiver_questionnaire():
 
 # ---------------------------------------------------------------- tier logic
 def stage_level(tool, value):
-    """Return 'ineligible', 'mild', or 'modsev' per RFA Table 2."""
+    """'mild' (CDR 0-1, FAST 1-4) or 'modsev' (CDR 2-3, FAST 5-7), per PMP v3.0 Exhibit 5.
+    Eligibility rests on a clinician's dementia attestation, not on the staging score."""
     if tool == "CDR":
-        if value < 1: return "ineligible"
-        return "mild" if value == 1 else "modsev"
-    n = int(str(value)[0])
-    if n < 4: return "ineligible"
-    return "mild" if n == 4 else "modsev"
+        return "mild" if value <= 1 else "modsev"
+    return "mild" if int(str(value)[0]) <= 4 else "modsev"
 
 
-def assign_tier(tool, value, has_pcg, primary_zbi):
+def assign_tier(tool, value, has_pcg, primary_zbi, residence="private"):
+    if residence == "rcc": return "tier-rcc"
     lvl = stage_level(tool, value)
-    if lvl == "ineligible": return None
     if has_pcg == "undetermined": return "tier-pending"
     if has_pcg in ("yes-one", "yes-multiple"):
         if lvl == "mild": return "tier-low-dyad"
@@ -200,8 +271,13 @@ def assign_tier(tool, value, has_pcg, primary_zbi):
     return "tier-low-individual" if lvl == "mild" else "tier-modhigh-individual"
 
 
-def respite_eligible(tier, residence):
-    return tier in ("tier-moderate-dyad", "tier-high-dyad") and residence == "private"
+def respite_eligible(tier, residence=None):
+    return tier in ("tier-moderate-dyad", "tier-high-dyad")
+
+
+# Minimum days between accepted reassessments (PMP v3.0, Section 2.10)
+MIN_DAYS = {"reason-residence-change": 30}
+DEFAULT_MIN_DAYS = 180
 
 
 def zbi_items(total):
@@ -256,10 +332,10 @@ persona("p07", ("Tanaka", "Kenji"), "male", "1938-12-02", "Severe dementia, no c
 persona("p08", ("Jackson", "Dolores"), "female", "1940-02-27", "Caregiver undetermined at intake",
         {}, [A("2025-10-14", "initial", "CDR", 2, "undetermined", promis=(40, 41))],
         dict(tier="tier-pending", respite=False))
-persona("p09", ("Petrov", "Ivan"), "male", "1937-07-15", "Assisted living resident",
+persona("p09", ("Petrov", "Ivan"), "male", "1937-07-15", "Lives in an approved residential care community",
         {"cg1": dict(name=("Petrov", "Anna"), gender="female", birth="1966-03-03", rel="DAU", reld="natural daughter", lives_with=False, medicare=False)},
-        [A("2025-10-20", "initial", "CDR", 2, "yes-one", res="assisted-living", zbi={"cg1": 65}, primary="cg1", promis=(37, 39))],
-        dict(tier="tier-high-dyad", respite=False))
+        [A("2026-08-03", "initial", "CDR", 2, "yes-one", res="rcc", zbi={"cg1": 65}, primary="cg1", promis=(37, 39))],
+        dict(tier="tier-rcc", respite=False, note="RCC tier regardless of caregiver strain; no respite"))
 persona("p10", ("Moreau", "Claire"), "female", "1941-04-04", "Strain rises at reassessment",
         {"cg1": dict(name=("Moreau", "Paul"), gender="male", birth="1939-11-11", **SP, lives_with=True, medicare=False)},
         [A("2025-09-15", "initial", "CDR", 2, "yes-one", zbi={"cg1": 40}, primary="cg1", promis=(40, 43)),
@@ -275,11 +351,12 @@ persona("p12", ("Russo", "Angela"), "female", "1938-10-10", "Caregiver lost, no 
         [A("2025-10-20", "initial", "CDR", 3, "yes-one", zbi={"cg1": 55}, primary="cg1", promis=(34, 36)),
          A("2026-06-10", "reassessment", "CDR", 3, "no", reason="reason-caregiver-loss")],
         dict(tier="tier-modhigh-individual", respite=False))
-persona("p13", ("Kowalski", "Edward"), "male", "1946-01-21", "CDR rescored below eligibility",
+persona("p13", ("Kowalski", "Edward"), "male", "1946-01-21", "Diagnosis revised: no longer has dementia",
         {"cg1": dict(name=("Kowalski", "Maria"), gender="female", birth="1948-08-08", **SP, lives_with=True, medicare=False)},
         [A("2025-08-20", "initial", "CDR", 1, "yes-one", zbi={"cg1": 20}, primary="cg1", promis=(46, 47)),
-         A("2025-10-08", "unalignment", "CDR", 0.5, "yes-one", primary="cg1", unalign="unalign-ineligible-stage")],
-        dict(tier=None, respite=False, note="Unaligned: CDR rescored at 0.5 on further review"))
+         A("2025-10-08", "unalignment", "CDR", 0.5, "yes-one", primary="cg1", unalign="unalign-no-dementia")],
+        dict(tier=None, respite=False, note="Unaligned: after further diagnostic review, the clinician attests mild cognitive impairment, not dementia"),
+        extra=dict(revised_dx=("G31.84", "Mild cognitive impairment of uncertain or unknown etiology")))
 persona("p14", ("Abara", "Joseph"), "male", "1935-03-30", "Nursing home admission",
         {"cg1": dict(name=("Abara", "Ngozi"), gender="female", birth="1938-12-12", **SP, lives_with=True, medicare=False)},
         [A("2025-11-03", "initial", "FAST", "6a", "yes-one", zbi={"cg1": 58}, primary="cg1", promis=(36, 38)),
@@ -311,6 +388,17 @@ persona("p17", ("Ferreira", "Antonio"), "male", "1939-08-28", "Secondary caregiv
         [A("2025-09-05", "initial", "CDR", 2, "yes-multiple", zbi={"cg1": 50, "cg2": 48}, primary="cg1", promis=(39, 41)),
          A("2026-05-12", "reassessment", "CDR", 2, "yes-one", zbi={"cg2": 48}, primary="cg2", reason="reason-new-caregiver")],
         dict(tier="tier-moderate-dyad", respite=True))
+
+persona("p18", ("Delgado", "Rosa Maria"), "female", "1940-09-12", "Moves into a residential care community",
+        {"cg1": dict(name=("Delgado", "Elena"), gender="female", birth="1969-02-20", rel="DAU", reld="natural daughter", lives_with=True, medicare=False)},
+        [A("2026-07-20", "initial", "FAST", "6b", "yes-one", zbi={"cg1": 52}, primary="cg1", promis=(37, 40)),
+         A("2026-09-01", "reassessment", "FAST", "6b", "yes-one", res="rcc", primary="cg1", reason="reason-residence-change")],
+        dict(tier="tier-rcc", respite=False, note="Residence change accepted after 43 days (30-day rule); respite ends"))
+persona("p19", ("Yamamoto", "Hiroshi"), "male", "1936-04-02", "Moves into a memory care unit",
+        {"cg1": dict(name=("Yamamoto", "Keiko"), gender="female", birth="1939-06-15", **SP, lives_with=True, medicare=False)},
+        [A("2026-07-22", "initial", "FAST", "6d", "yes-one", zbi={"cg1": 58}, primary="cg1", promis=(34, 37)),
+         A("2026-10-14", "unalignment", "FAST", "6d", "yes-one", res="memory-care", primary="cg1", unalign="unalign-ineligible-residence")],
+        dict(tier=None, respite=False, note="Unaligned within the 15-day memory care transition period"))
 
 STREETS = ["Ashby Ave", "Sacramento St", "Adeline St", "Shattuck Ave", "Alcatraz Ave", "Dwight Way", "Telegraph Ave", "Grove St"]
 ZIPS = ["94702", "94703", "94705", "94608", "94609"]
@@ -377,6 +465,25 @@ def build_persona(idx, p):
                 "activity": local("dementia-attestation"),
                 "agent": [{"type": cc("http://terminology.hl7.org/CodeSystem/provenance-participant-type", "author", "Author"),
                            "who": ref("Practitioner", "clinician-1"), "onBehalfOf": ref("Organization", "guide-participant")}]})
+
+    # diagnosis revised after review (decision record for "no longer has dementia" unalignment)
+    if p["extra"].get("revised_dx"):
+        last_a = p["assessments"][-1]
+        cond = res[-2]
+        cond["clinicalStatus"] = cc("http://terminology.hl7.org/CodeSystem/condition-clinical", "inactive")
+        cond["verificationStatus"] = cc("http://terminology.hl7.org/CodeSystem/condition-ver-status", "refuted")
+        cond["note"] = [{"text": "Diagnosis revised after further diagnostic review. The clinician attests the patient does not meet dementia criteria."}]
+        code, disp = p["extra"]["revised_dx"]
+        res.append({"resourceType": "Condition", "id": f"{pid}-mci", "meta": {"profile": [USC + "us-core-condition-problems-health-concerns"]},
+                    "clinicalStatus": cc("http://terminology.hl7.org/CodeSystem/condition-clinical", "active"),
+                    "verificationStatus": cc("http://terminology.hl7.org/CodeSystem/condition-ver-status", "confirmed"),
+                    "category": [cc("http://terminology.hl7.org/CodeSystem/condition-category", "problem-list-item", "Problem List Item")],
+                    "code": cc(ICD10, code, disp), "subject": ref("Patient", pid), "recordedDate": last_a["date"]})
+        res.append({"resourceType": "Provenance", "id": f"{pid}-no-dementia-attestation", "meta": {"profile": [USC + "us-core-provenance"]},
+                    "target": [ref("Condition", f"{pid}-dementia"), ref("Condition", f"{pid}-mci")], "recorded": f"{last_a['date']}T17:00:00-08:00",
+                    "activity": local("dementia-attestation"),
+                    "agent": [{"type": cc("http://terminology.hl7.org/CodeSystem/provenance-participant-type", "author", "Author"),
+                               "who": ref("Practitioner", "clinician-1"), "onBehalfOf": ref("Organization", "guide-participant")}]})
 
     # caregivers / related persons
     cg_ids = {}
@@ -448,7 +555,8 @@ def build_persona(idx, p):
 
     # assessments
     results = []
-    last_accepted = None; current_tier = None
+    last_accepted = None; current_tier = None; last_primary_zbi = None
+    zbi_item_vals = {}; promis_vals = None
     for k, a in enumerate(p["assessments"], 1):
         enc = f"{pid}-enc{k}"; when = a["date"]
         e = {"resourceType": "Encounter", "id": enc, "meta": {"profile": [USC + "us-core-encounter"]}, "status": "finished",
@@ -472,7 +580,7 @@ def build_persona(idx, p):
         zbi_obs = {}
         for key, score in a["zbi"].items():
             rid = cg_ids[key]; qr = f"{enc}-zbi-{key}"
-            items = zbi_items(score)
+            items = zbi_items(score); zbi_item_vals[key] = items
             res.append({"resourceType": "QuestionnaireResponse", "id": qr, "meta": {"profile": [USC + "us-core-questionnaireresponse"]},
                         "questionnaire": f"{CANON}/Questionnaire/zbi-22", "status": "completed", "subject": ref("Patient", pid),
                         "encounter": ref("Encounter", enc), "authored": f"{when}T10:00:00-08:00",
@@ -495,10 +603,11 @@ def build_persona(idx, p):
         # PROMIS-10
         if a["promis"]:
             gph, gmh = a["promis"]; qr = f"{enc}-promis"
+            promis_vals = [random.randint(2, 4) for _ in range(10)]
             res.append({"resourceType": "QuestionnaireResponse", "id": qr, "meta": {"profile": [USC + "us-core-questionnaireresponse"]},
                         "questionnaire": f"{CANON}/Questionnaire/promis-10", "status": "completed", "subject": ref("Patient", pid),
                         "encounter": ref("Encounter", enc), "authored": f"{when}T09:30:00-08:00", "author": ref("Patient", pid), "source": ref("Patient", pid),
-                        "item": [{"linkId": f"Global{i:02d}", "answer": [{"valueInteger": random.randint(2, 4)}]} for i in range(1, 11)]})
+                        "item": [{"linkId": f"Global{i:02d}", "answer": [{"valueInteger": v}]} for i, v in enumerate(promis_vals, 1)]})
             res.append(obs(f"{enc}-promis-gph", pid, cc(LOINC, "71971-6", "PROMIS-10 Global Physical Health (GPH) score T-score"), when, enc,
                            {"valueQuantity": {"value": gph, "unit": "score", "system": "http://unitsofmeasure.org", "code": "1"}}, derived=[ref("QuestionnaireResponse", qr)], performer=ref("Patient", pid)))
             res.append(obs(f"{enc}-promis-gmh", pid, local("promis10-gmh-t"), when, enc,
@@ -506,19 +615,23 @@ def build_persona(idx, p):
         # tier
         accepted = True
         if a["type"] == "reassessment" and last_accepted is not None:
-            accepted = (date.fromisoformat(when) - date.fromisoformat(last_accepted)).days >= 180
+            accepted = (date.fromisoformat(when) - date.fromisoformat(last_accepted)).days >= MIN_DAYS.get(a["reason"], DEFAULT_MIN_DAYS)
         primary_zbi = a["zbi"].get(a["primary"]) if a["primary"] else None
-        tier = None if a["type"] == "unalignment" else assign_tier(a["tool"], a["val"], a["pcg"], primary_zbi)
+        if primary_zbi is None and a["primary"] and a["type"] == "reassessment":
+            primary_zbi = last_primary_zbi  # residence-only reassessments carry no new ZBI
+        if primary_zbi is not None: last_primary_zbi = primary_zbi
+        tier = None if a["type"] == "unalignment" else assign_tier(a["tool"], a["val"], a["pcg"], primary_zbi, a["res"])
         if a["type"] != "unalignment" and accepted:
             current_tier = tier; last_accepted = when
-            resp = respite_eligible(tier, a["res"])
+            resp = respite_eligible(tier)
             derived = [ref("Observation", f"{enc}-stage"), ref("Observation", f"{enc}-pcg"), ref("Observation", f"{enc}-residence")]
-            if a["primary"]: derived.append(ref("Observation", zbi_obs[a["primary"]]))
+            if a["primary"] in zbi_obs: derived.append(ref("Observation", zbi_obs[a["primary"]]))
             res.append(obs(f"{enc}-tier", pid, local("guide-tier"), when, enc, {"valueCodeableConcept": local(tier)}, category="survey",
                            derived=derived, profile=False, performer=ref("Practitioner", "clinician-1"),
                            components=[{"code": local("respite-eligible"), "valueBoolean": resp}]))
         if a["type"] == "unalignment":
             current_tier = None
+        res.append(paaf_response(pid, idx, enc, a, p, cg_ids, zbi_item_vals, promis_vals if a["promis"] else None))
         results.append(dict(date=when, type=a["type"], accepted=accepted, tier=tier))
         # update primary flag on reassessment where primary changed
         if a["primary"] and a["primary"] != first.get("primary"):
@@ -529,8 +642,57 @@ def build_persona(idx, p):
                             ex["valueBoolean"] = (r["id"] == cg_ids[a["primary"]])
     final_resp = None
     if current_tier:
-        final_resp = respite_eligible(current_tier, [a for a in p["assessments"] if a["type"] != "unalignment"][-1]["res"])
+        final_resp = respite_eligible(current_tier)
     return res, dict(tier=current_tier, respite=bool(final_resp), steps=results)
+
+
+def paaf_response(pid, idx, enc, a, p, cg_ids, zbi_vals, promis_vals):
+    kind = {"reassessment": REASON_KIND.get(a["reason"], "caregiver")}.get(a["type"], a["type"])
+    inc = lambda sec: PAAF_SECTIONS[sec] == "all" or kind in PAAF_SECTIONS[sec]
+    lc = lambda code: {"valueCoding": {"system": LOCAL, "code": code, "display": {k: v for k, v, _ in LOCAL_CODES}.get(code, f"FAST stage {code[5:]}")}}
+    fam, giv = p["name"]
+    asm = [{"linkId": "assessment-type", "answer": [lc(f"assess-{a['type']}")]},
+           {"linkId": "assessment-date", "answer": [{"valueDate": a["date"]}]}]
+    if a["reason"]: asm.append({"linkId": "reassessment-reason", "answer": [lc(a["reason"])]})
+    if a["unalign"]: asm.append({"linkId": "unalignment-reason", "answer": [lc(a["unalign"])]})
+    items = [{"linkId": "assessment", "item": asm},
+             {"linkId": "patient", "item": [{"linkId": "mbi", "answer": [{"valueString": mbi(pid)}]},
+                                            {"linkId": "family-name", "answer": [{"valueString": fam}]},
+                                            {"linkId": "given-name", "answer": [{"valueString": giv}]},
+                                            {"linkId": "birth-date", "answer": [{"valueDate": p["birth"]}]},
+                                            {"linkId": "zip", "answer": [{"valueString": address(idx)["postalCode"]}]}]},
+             {"linkId": "clinician", "item": [{"linkId": "clinician-npi", "answer": [{"valueString": "1999999976"}]},
+                                              {"linkId": "dementia-attestation", "answer": [{"valueBoolean": a["unalign"] != "unalign-no-dementia"}]}]}]
+    if inc("residence"):
+        r = [{"linkId": "eligible-residence-attestation", "answer": [{"valueBoolean": a["res"] in ("private", "rcc")}]},
+             {"linkId": "residence-type", "answer": [lc(f"res-{a['res']}")]}]
+        if a["res"] == "rcc": r.append({"linkId": "rcc-partner-id", "answer": [{"valueString": "RCC-DEMO-0001"}]})
+        items.append({"linkId": "residence", "item": r})
+    if inc("staging"):
+        st = [{"linkId": "staging-tool", "answer": [lc("cdr-global" if a["tool"] == "CDR" else "fast-stage")]}]
+        st.append({"linkId": "cdr-score", "answer": [{"valueDecimal": a["val"]}]} if a["tool"] == "CDR"
+                  else {"linkId": "fast-stage", "answer": [lc(f"fast-{a['val']}")]})
+        items.append({"linkId": "staging", "item": st})
+    if inc("caregiver"):
+        cg = [{"linkId": "has-pcg", "answer": [lc(f"pcg-{a['pcg']}")]}]
+        key = a["primary"]
+        if key and a["pcg"] in ("yes-one", "yes-multiple"):
+            c = p["caregivers"][key]
+            cg += [{"linkId": "pcg-family-name", "answer": [{"valueString": c["name"][0]}]},
+                   {"linkId": "pcg-given-name", "answer": [{"valueString": c["name"][1]}]},
+                   {"linkId": "pcg-relationship", "answer": [{"valueCoding": {"system": ROLE, "code": c["rel"], "display": c["reld"]}}]}]
+            if key in a["zbi"]:
+                cg += [{"linkId": "zbi-items", "item": [{"linkId": f"zbi-{i}", "answer": [{"valueInteger": v}]} for i, v in enumerate(zbi_vals[key], 1)]},
+                       {"linkId": "zbi-total", "answer": [{"valueInteger": a["zbi"][key]}]}]
+        items.append({"linkId": "caregiver", "item": cg})
+    if inc("promis") and promis_vals:
+        gph, gmh = a["promis"]
+        items.append({"linkId": "promis", "item": [{"linkId": f"Global{i:02d}", "answer": [{"valueInteger": v}]} for i, v in enumerate(promis_vals, 1)]
+                      + [{"linkId": "gph-t", "answer": [{"valueDecimal": gph}]}, {"linkId": "gmh-t", "answer": [{"valueDecimal": gmh}]}]})
+    return {"resourceType": "QuestionnaireResponse", "id": f"{enc}-paaf", "meta": {"profile": [USC + "us-core-questionnaireresponse"]},
+            "questionnaire": f"{CANON}/Questionnaire/guide-paaf", "status": "completed", "subject": ref("Patient", pid),
+            "encounter": ref("Encounter", enc), "authored": f"{a['date']}T16:30:00-08:00",
+            "author": ref("Practitioner", "clinician-1"), "item": items}
 
 
 def cga_answers(z, c):
@@ -580,7 +742,7 @@ def main():
             json.dump(bundle(res, p["pid"]), f, indent=2)
         rows.append(dict(persona=p["pid"], description=p["desc"], expected_tier=p["expected"]["tier"], computed_tier=got["tier"],
                          expected_respite=p["expected"]["respite"], computed_respite=got["respite"],
-                         assessments="; ".join(f"{s['date']} {s['type']}{'' if s['accepted'] else ' (not accepted: under 180 days)'}" for s in got["steps"]),
+                         assessments="; ".join(f"{s['date']} {s['type']}{'' if s['accepted'] else ' (not accepted: too soon after the last accepted assessment)'}" for s in got["steps"]),
                          resources=len(res)))
     for r in all_res:
         with open(f"{OUT}/resources/{r['resourceType']}-{r['id']}.json", "w") as f:

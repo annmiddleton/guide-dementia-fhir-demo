@@ -12,8 +12,8 @@ Description: "Illustrative PAAF field values, coded as field.value. CMS publishe
 * #has_pcg.0 "Caregiver status: No"
 * #has_pcg.9 "Caregiver status: Undetermined"
 * #residence_type.1 "Residence type: Private residence"
-* #residence_type.2 "Residence type: Assisted living"
-* #residence_type.3 "Residence type: Memory care"
+* #residence_type.2 "Residence type: Residential care community (approved RCC partner)"
+* #residence_type.3 "Residence type: Memory care unit"
 * #residence_type.4 "Residence type: Long-term nursing home"
 * #residence_type.8 "Residence type: Other"
 * #assessment_type.1 "Assessment type: Initial assessment"
@@ -22,11 +22,16 @@ Description: "Illustrative PAAF field values, coded as field.value. CMS publishe
 * #reassessment_reason.1 "Reassessment reason: Change in dementia stage"
 * #reassessment_reason.2 "Reassessment reason: Change in caregiver burden"
 * #reassessment_reason.3 "Reassessment reason: Change in caregiver"
-* #reassessment_reason.4 "Reassessment reason: Change in residence"
-* #unalignment_reason.1 "Unalignment reason: CDR under 1 or FAST under 4"
-* #unalignment_reason.2 "Unalignment reason: Long-term nursing home"
-* #unalignment_reason.3 "Unalignment reason: Death"
-* #unalignment_reason.4 "Unalignment reason: Beneficiary choice"
+* #reassessment_reason.4 "Reassessment reason: Change in residence type"
+* #unalignment_reason.1 "Unalignment reason: Patient died"
+* #unalignment_reason.2 "Unalignment reason: Enrolled in hospice"
+* #unalignment_reason.3 "Unalignment reason: Long-term nursing home"
+* #unalignment_reason.4 "Unalignment reason: Enrolled in Medicare Advantage or PACE"
+* #unalignment_reason.5 "Unalignment reason: Patient or caregiver request"
+* #unalignment_reason.6 "Unalignment reason: Ineligible residence"
+* #unalignment_reason.7 "Unalignment reason: Moved out of service area"
+* #unalignment_reason.8 "Unalignment reason: No longer has dementia"
+* #unalignment_reason.9 "Unalignment reason: CDR under 1 or FAST under 4 (from one vendor's field list)"
 * #staging_tool.1 "Staging instrument: CDR"
 * #staging_tool.2 "Staging instrument: FAST"
 * #pcg_relationship.1 "Caregiver relationship: Spouse or partner"
@@ -104,20 +109,20 @@ Usage: #definition
 * group[0].element[4].target[0].code = #res-private
 * group[0].element[4].target[0].equivalence = #equivalent
 * group[0].element[5].code = #residence_type.2
-* group[0].element[5].display = "Residence type: Assisted living"
-* group[0].element[5].target[0].code = #res-assisted-living
+* group[0].element[5].display = "Residence type: Residential care community (approved RCC partner)"
+* group[0].element[5].target[0].code = #res-rcc
 * group[0].element[5].target[0].equivalence = #equivalent
-* group[0].element[5].target[0].comment = "Residential care community: no GUIDE respite."
+* group[0].element[5].target[0].comment = "RCC tier, any stage; no GUIDE respite (PMP v3.0)."
 * group[0].element[6].code = #residence_type.3
-* group[0].element[6].display = "Residence type: Memory care"
+* group[0].element[6].display = "Residence type: Memory care unit"
 * group[0].element[6].target[0].code = #res-memory-care
 * group[0].element[6].target[0].equivalence = #equivalent
-* group[0].element[6].target[0].comment = "Residential care community: no GUIDE respite."
+* group[0].element[6].target[0].comment = "Ineligible residence: 15-day transition, then unalignment."
 * group[0].element[7].code = #residence_type.4
 * group[0].element[7].display = "Residence type: Long-term nursing home"
 * group[0].element[7].target[0].code = #res-nursing-home
 * group[0].element[7].target[0].equivalence = #equivalent
-* group[0].element[7].target[0].comment = "Not eligible; triggers unalignment."
+* group[0].element[7].target[0].comment = "Stay of 101 days or more. Not eligible; triggers unalignment."
 * group[0].element[8].code = #residence_type.8
 * group[0].element[8].display = "Residence type: Other"
 * group[0].element[8].target[0].equivalence = #unmatched
@@ -148,36 +153,60 @@ Usage: #definition
 * group[0].element[14].target[0].equivalence = #narrower
 * group[0].element[14].target[0].comment = "Source covers loss or replacement; target is a new primary caregiver only. If no caregiver remains, use reason-caregiver-loss."
 * group[0].element[15].code = #reassessment_reason.4
-* group[0].element[15].display = "Reassessment reason: Change in residence"
-* group[0].element[15].target[0].equivalence = #unmatched
-* group[0].element[15].target[0].comment = "Gap: the model has no reassessment reason for a residence change. Candidate local code."
+* group[0].element[15].display = "Reassessment reason: Change in residence type"
+* group[0].element[15].target[0].code = #reason-residence-change
+* group[0].element[15].target[0].equivalence = #equivalent
+* group[0].element[15].target[0].comment = "Accepted every 30 days; stage and caregiver changes every 180 days."
 * group[0].element[16].code = #unalignment_reason.1
-* group[0].element[16].display = "Unalignment reason: CDR under 1 or FAST under 4"
-* group[0].element[16].target[0].code = #unalign-ineligible-stage
+* group[0].element[16].display = "Unalignment reason: Patient died"
+* group[0].element[16].target[0].code = #unalign-death
 * group[0].element[16].target[0].equivalence = #equivalent
-* group[0].element[16].target[0].comment = "Covers true improvement and a corrected score (persona p13)."
 * group[0].element[17].code = #unalignment_reason.2
-* group[0].element[17].display = "Unalignment reason: Long-term nursing home"
-* group[0].element[17].target[0].code = #unalign-nursing-home
+* group[0].element[17].display = "Unalignment reason: Enrolled in hospice"
+* group[0].element[17].target[0].code = #unalign-hospice
 * group[0].element[17].target[0].equivalence = #equivalent
 * group[0].element[18].code = #unalignment_reason.3
-* group[0].element[18].display = "Unalignment reason: Death"
-* group[0].element[18].target[0].equivalence = #unmatched
-* group[0].element[18].target[0].comment = "Gap: record Patient.deceased and end the EpisodeOfCare; no local reason code yet."
+* group[0].element[18].display = "Unalignment reason: Long-term nursing home"
+* group[0].element[18].target[0].code = #unalign-nursing-home
+* group[0].element[18].target[0].equivalence = #equivalent
 * group[0].element[19].code = #unalignment_reason.4
-* group[0].element[19].display = "Unalignment reason: Beneficiary choice"
-* group[0].element[19].target[0].equivalence = #unmatched
-* group[0].element[19].target[0].comment = "Gap: candidate local code."
-* group[0].element[20].code = #staging_tool.1
-* group[0].element[20].display = "Staging instrument: CDR"
-* group[0].element[20].target[0].code = #cdr-global
+* group[0].element[19].display = "Unalignment reason: Enrolled in Medicare Advantage or PACE"
+* group[0].element[19].target[0].code = #unalign-ma-pace
+* group[0].element[19].target[0].equivalence = #equivalent
+* group[0].element[20].code = #unalignment_reason.5
+* group[0].element[20].display = "Unalignment reason: Patient or caregiver request"
+* group[0].element[20].target[0].code = #unalign-request
 * group[0].element[20].target[0].equivalence = #equivalent
-* group[0].element[20].target[0].comment = "Score carried as a number in valueQuantity."
-* group[0].element[21].code = #staging_tool.2
-* group[0].element[21].display = "Staging instrument: FAST"
-* group[0].element[21].target[0].code = #fast-stage
+* group[0].element[20].target[0].comment = "Includes choosing a different GUIDE participant."
+* group[0].element[21].code = #unalignment_reason.6
+* group[0].element[21].display = "Unalignment reason: Ineligible residence"
+* group[0].element[21].target[0].code = #unalign-ineligible-residence
 * group[0].element[21].target[0].equivalence = #equivalent
-* group[0].element[21].target[0].comment = "Stage carried as a code in valueCodeableConcept."
+* group[0].element[21].target[0].comment = "Memory care unit, or an RCC without an approved partner arrangement."
+* group[0].element[22].code = #unalignment_reason.7
+* group[0].element[22].display = "Unalignment reason: Moved out of service area"
+* group[0].element[22].target[0].code = #unalign-moved-out
+* group[0].element[22].target[0].equivalence = #equivalent
+* group[0].element[23].code = #unalignment_reason.8
+* group[0].element[23].display = "Unalignment reason: No longer has dementia"
+* group[0].element[23].target[0].code = #unalign-no-dementia
+* group[0].element[23].target[0].equivalence = #equivalent
+* group[0].element[23].target[0].comment = "Requires a clinician's written attestation (persona p13)."
+* group[0].element[24].code = #unalignment_reason.9
+* group[0].element[24].display = "Unalignment reason: CDR under 1 or FAST under 4 (from one vendor's field list)"
+* group[0].element[24].target[0].code = #unalign-no-dementia
+* group[0].element[24].target[0].equivalence = #inexact
+* group[0].element[24].target[0].comment = "CMS v3.0 unaligns on a clinician's attestation, not a score. CDR 0.5 and FAST 1 to 3 still fall in the low complexity tier."
+* group[0].element[25].code = #staging_tool.1
+* group[0].element[25].display = "Staging instrument: CDR"
+* group[0].element[25].target[0].code = #cdr-global
+* group[0].element[25].target[0].equivalence = #equivalent
+* group[0].element[25].target[0].comment = "Score carried as a number in valueQuantity."
+* group[0].element[26].code = #staging_tool.2
+* group[0].element[26].display = "Staging instrument: FAST"
+* group[0].element[26].target[0].code = #fast-stage
+* group[0].element[26].target[0].equivalence = #equivalent
+* group[0].element[26].target[0].comment = "Stage carried as a code in valueCodeableConcept."
 * group[1].source = "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/paaf-values-illustrative"
 * group[1].target = "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
 * group[1].element[0].code = #pcg_relationship.1
@@ -246,12 +275,14 @@ Usage: #definition
 * group[0].element[6].target[0].comment = "Private residence also covers living alone."
 * group[0].element[7].code = #FS-220.ALF
 * group[0].element[7].display = "Lives in: Assisted living facility"
-* group[0].element[7].target[0].code = #res-assisted-living
-* group[0].element[7].target[0].equivalence = #equivalent
+* group[0].element[7].target[0].code = #res-rcc
+* group[0].element[7].target[0].equivalence = #narrower
+* group[0].element[7].target[0].comment = "Only if the facility is an approved RCC partner. Otherwise a 60-day transition, then unalignment."
 * group[0].element[8].code = #FS-220.MCU
 * group[0].element[8].display = "Lives in: Memory care unit"
 * group[0].element[8].target[0].code = #res-memory-care
 * group[0].element[8].target[0].equivalence = #equivalent
+* group[0].element[8].target[0].comment = "Ineligible residence: 15-day transition, then unalignment."
 * group[0].element[9].code = #FS-220.SNF-LTC
 * group[0].element[9].display = "Lives in: Skilled nursing, long-term"
 * group[0].element[9].target[0].code = #res-nursing-home

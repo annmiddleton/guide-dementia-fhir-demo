@@ -153,7 +153,7 @@
           "coding": [
             {
               "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
-              "code": "active"
+              "code": "inactive"
             }
           ]
         },
@@ -161,7 +161,7 @@
           "coding": [
             {
               "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-              "code": "confirmed"
+              "code": "refuted"
             }
           ]
         },
@@ -188,7 +188,12 @@
         "subject": {
           "reference": "Patient/p13"
         },
-        "recordedDate": "2025-08-20"
+        "recordedDate": "2025-08-20",
+        "note": [
+          {
+            "text": "Diagnosis revised after further diagnostic review. The clinician attests the patient does not meet dementia criteria."
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -243,6 +248,115 @@
       "request": {
         "method": "PUT",
         "url": "Provenance/p13-attestation"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Condition/p13-mci",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "p13-mci",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G31.84",
+              "display": "Mild cognitive impairment of uncertain or unknown etiology"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p13"
+        },
+        "recordedDate": "2025-10-08"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/p13-mci"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Provenance/p13-no-dementia-attestation",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "p13-no-dementia-attestation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "Condition/p13-dementia"
+          },
+          {
+            "reference": "Condition/p13-mci"
+          }
+        ],
+        "recorded": "2025-10-08T17:00:00-08:00",
+        "activity": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "dementia-attestation",
+              "display": "Clinician dementia attestation"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Practitioner/clinician-1"
+            },
+            "onBehalfOf": {
+              "reference": "Organization/guide-participant"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/p13-no-dementia-attestation"
       }
     },
     {
@@ -438,8 +552,8 @@
               "coding": [
                 {
                   "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
-                  "code": "unalign-ineligible-stage",
-                  "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+                  "code": "unalign-no-dementia",
+                  "display": "No longer has dementia"
                 }
               ]
             }
@@ -1618,6 +1732,512 @@
       }
     },
     {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p13-enc1-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p13-enc1-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p13"
+        },
+        "encounter": {
+          "reference": "Encounter/p13-enc1"
+        },
+        "authored": "2025-08-20T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-initial",
+                      "display": "Initial comprehensive assessment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2025-08-20"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "5H17RH1QH88"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Kowalski"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Edward"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1946-01-21"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94608"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              },
+              {
+                "linkId": "residence-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-private",
+                      "display": "Private residence"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "staging",
+            "item": [
+              {
+                "linkId": "staging-tool",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "cdr-global",
+                      "display": "Clinical Dementia Rating global score"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "cdr-score",
+                "answer": [
+                  {
+                    "valueDecimal": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "caregiver",
+            "item": [
+              {
+                "linkId": "has-pcg",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-one",
+                      "display": "Yes, one caregiver"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-family-name",
+                "answer": [
+                  {
+                    "valueString": "Kowalski"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-given-name",
+                "answer": [
+                  {
+                    "valueString": "Maria"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-relationship",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                      "code": "SPS",
+                      "display": "spouse"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-items",
+                "item": [
+                  {
+                    "linkId": "zbi-1",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-2",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-3",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-4",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-5",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-6",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-7",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-8",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-9",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-10",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-11",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-12",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-13",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-14",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-15",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-16",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-17",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-18",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-19",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-20",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-21",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-22",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-total",
+                "answer": [
+                  {
+                    "valueInteger": 20
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "promis",
+            "item": [
+              {
+                "linkId": "Global01",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global02",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global03",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global04",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global05",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global06",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global07",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global08",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global09",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global10",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "gph-t",
+                "answer": [
+                  {
+                    "valueDecimal": 46
+                  }
+                ]
+              },
+              {
+                "linkId": "gmh-t",
+                "answer": [
+                  {
+                    "valueDecimal": 47
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p13-enc1-paaf"
+      }
+    },
+    {
       "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Encounter/p13-enc2",
       "resource": {
         "resourceType": "Encounter",
@@ -1671,8 +2291,8 @@
             "coding": [
               {
                 "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
-                "code": "unalign-ineligible-stage",
-                "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+                "code": "unalign-no-dementia",
+                "display": "No longer has dementia"
               }
             ]
           }
@@ -1842,6 +2462,164 @@
       "request": {
         "method": "PUT",
         "url": "Observation/p13-enc2-residence"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p13-enc2-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p13-enc2-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p13"
+        },
+        "encounter": {
+          "reference": "Encounter/p13-enc2"
+        },
+        "authored": "2025-10-08T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-unalignment",
+                      "display": "Unalignment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2025-10-08"
+                  }
+                ]
+              },
+              {
+                "linkId": "unalignment-reason",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-no-dementia",
+                      "display": "No longer has dementia"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "5H17RH1QH88"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Kowalski"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Edward"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1946-01-21"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94608"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              },
+              {
+                "linkId": "residence-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-private",
+                      "display": "Private residence"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p13-enc2-paaf"
       }
     }
   ]

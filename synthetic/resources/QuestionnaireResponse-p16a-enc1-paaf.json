@@ -1,0 +1,499 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p16a-enc1-paaf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p16a"
+  },
+  "encounter": {
+    "reference": "Encounter/p16a-enc1"
+  },
+  "authored": "2025-09-10T16:30:00-08:00",
+  "author": {
+    "reference": "Practitioner/clinician-1"
+  },
+  "item": [
+    {
+      "linkId": "assessment",
+      "item": [
+        {
+          "linkId": "assessment-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-initial",
+                "display": "Initial comprehensive assessment"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "assessment-date",
+          "answer": [
+            {
+              "valueDate": "2025-09-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "patient",
+      "item": [
+        {
+          "linkId": "mbi",
+          "answer": [
+            {
+              "valueString": "5HX0NG1AF60"
+            }
+          ]
+        },
+        {
+          "linkId": "family-name",
+          "answer": [
+            {
+              "valueString": "Lopez"
+            }
+          ]
+        },
+        {
+          "linkId": "given-name",
+          "answer": [
+            {
+              "valueString": "Carmen"
+            }
+          ]
+        },
+        {
+          "linkId": "birth-date",
+          "answer": [
+            {
+              "valueDate": "1944-05-05"
+            }
+          ]
+        },
+        {
+          "linkId": "zip",
+          "answer": [
+            {
+              "valueString": "94703"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "clinician",
+      "item": [
+        {
+          "linkId": "clinician-npi",
+          "answer": [
+            {
+              "valueString": "1999999976"
+            }
+          ]
+        },
+        {
+          "linkId": "dementia-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "residence",
+      "item": [
+        {
+          "linkId": "eligible-residence-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "residence-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "res-private",
+                "display": "Private residence"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "staging",
+      "item": [
+        {
+          "linkId": "staging-tool",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "cdr-global",
+                "display": "Clinical Dementia Rating global score"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "cdr-score",
+          "answer": [
+            {
+              "valueDecimal": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "caregiver",
+      "item": [
+        {
+          "linkId": "has-pcg",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "pcg-yes-one",
+                "display": "Yes, one caregiver"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "pcg-family-name",
+          "answer": [
+            {
+              "valueString": "Lopez"
+            }
+          ]
+        },
+        {
+          "linkId": "pcg-given-name",
+          "answer": [
+            {
+              "valueString": "Miguel"
+            }
+          ]
+        },
+        {
+          "linkId": "pcg-relationship",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "SON",
+                "display": "natural son"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "zbi-items",
+          "item": [
+            {
+              "linkId": "zbi-1",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-2",
+              "answer": [
+                {
+                  "valueInteger": 3
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-3",
+              "answer": [
+                {
+                  "valueInteger": 2
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-4",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-5",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-6",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-7",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-8",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-9",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-10",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-11",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-12",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-13",
+              "answer": [
+                {
+                  "valueInteger": 2
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-14",
+              "answer": [
+                {
+                  "valueInteger": 3
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-15",
+              "answer": [
+                {
+                  "valueInteger": 2
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-16",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-17",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-18",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-19",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-20",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-21",
+              "answer": [
+                {
+                  "valueInteger": 1
+                }
+              ]
+            },
+            {
+              "linkId": "zbi-22",
+              "answer": [
+                {
+                  "valueInteger": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "zbi-total",
+          "answer": [
+            {
+              "valueInteger": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "promis",
+      "item": [
+        {
+          "linkId": "Global01",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global02",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global03",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global04",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global05",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global06",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global07",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global08",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global09",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global10",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "gph-t",
+          "answer": [
+            {
+              "valueDecimal": 42
+            }
+          ]
+        },
+        {
+          "linkId": "gmh-t",
+          "answer": [
+            {
+              "valueDecimal": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

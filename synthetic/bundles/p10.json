@@ -1594,6 +1594,512 @@
       }
     },
     {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p10-enc1-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p10-enc1-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p10"
+        },
+        "encounter": {
+          "reference": "Encounter/p10-enc1"
+        },
+        "authored": "2025-09-15T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-initial",
+                      "display": "Initial comprehensive assessment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2025-09-15"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "2VN7FC3VJ34"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Moreau"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Claire"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1941-04-04"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94702"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              },
+              {
+                "linkId": "residence-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-private",
+                      "display": "Private residence"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "staging",
+            "item": [
+              {
+                "linkId": "staging-tool",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "cdr-global",
+                      "display": "Clinical Dementia Rating global score"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "cdr-score",
+                "answer": [
+                  {
+                    "valueDecimal": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "caregiver",
+            "item": [
+              {
+                "linkId": "has-pcg",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-one",
+                      "display": "Yes, one caregiver"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-family-name",
+                "answer": [
+                  {
+                    "valueString": "Moreau"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-given-name",
+                "answer": [
+                  {
+                    "valueString": "Paul"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-relationship",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                      "code": "SPS",
+                      "display": "spouse"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-items",
+                "item": [
+                  {
+                    "linkId": "zbi-1",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-2",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-3",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-4",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-5",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-6",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-7",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-8",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-9",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-10",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-11",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-12",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-13",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-14",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-15",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-16",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-17",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-18",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-19",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-20",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-21",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-22",
+                    "answer": [
+                      {
+                        "valueInteger": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-total",
+                "answer": [
+                  {
+                    "valueInteger": 40
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "promis",
+            "item": [
+              {
+                "linkId": "Global01",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global02",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global03",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global04",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global05",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global06",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global07",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global08",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global09",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global10",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "gph-t",
+                "answer": [
+                  {
+                    "valueDecimal": 40
+                  }
+                ]
+              },
+              {
+                "linkId": "gmh-t",
+                "answer": [
+                  {
+                    "valueDecimal": 43
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p10-enc1-paaf"
+      }
+    },
+    {
       "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Encounter/p10-enc2",
       "resource": {
         "resourceType": "Encounter",
@@ -2168,6 +2674,373 @@
       "request": {
         "method": "PUT",
         "url": "Observation/p10-enc2-tier"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p10-enc2-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p10-enc2-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p10"
+        },
+        "encounter": {
+          "reference": "Encounter/p10-enc2"
+        },
+        "authored": "2026-04-20T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-reassessment",
+                      "display": "Reassessment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2026-04-20"
+                  }
+                ]
+              },
+              {
+                "linkId": "reassessment-reason",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-caregiver-burden",
+                      "display": "Change in caregiver burden (ZBI)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "2VN7FC3VJ34"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Moreau"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Claire"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1941-04-04"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94702"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "caregiver",
+            "item": [
+              {
+                "linkId": "has-pcg",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-one",
+                      "display": "Yes, one caregiver"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-family-name",
+                "answer": [
+                  {
+                    "valueString": "Moreau"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-given-name",
+                "answer": [
+                  {
+                    "valueString": "Paul"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-relationship",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                      "code": "SPS",
+                      "display": "spouse"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-items",
+                "item": [
+                  {
+                    "linkId": "zbi-1",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-2",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-3",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-4",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-5",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-6",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-7",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-8",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-9",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-10",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-11",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-12",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-13",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-14",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-15",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-16",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-17",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-18",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-19",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-20",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-21",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-22",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-total",
+                "answer": [
+                  {
+                    "valueInteger": 66
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p10-enc2-paaf"
       }
     }
   ]

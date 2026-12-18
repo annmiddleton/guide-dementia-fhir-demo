@@ -1,0 +1,282 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p08-enc1-paaf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p08"
+  },
+  "encounter": {
+    "reference": "Encounter/p08-enc1"
+  },
+  "authored": "2025-10-14T16:30:00-08:00",
+  "author": {
+    "reference": "Practitioner/clinician-1"
+  },
+  "item": [
+    {
+      "linkId": "assessment",
+      "item": [
+        {
+          "linkId": "assessment-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-initial",
+                "display": "Initial comprehensive assessment"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "assessment-date",
+          "answer": [
+            {
+              "valueDate": "2025-10-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "patient",
+      "item": [
+        {
+          "linkId": "mbi",
+          "answer": [
+            {
+              "valueString": "4N89MG7PN15"
+            }
+          ]
+        },
+        {
+          "linkId": "family-name",
+          "answer": [
+            {
+              "valueString": "Jackson"
+            }
+          ]
+        },
+        {
+          "linkId": "given-name",
+          "answer": [
+            {
+              "valueString": "Dolores"
+            }
+          ]
+        },
+        {
+          "linkId": "birth-date",
+          "answer": [
+            {
+              "valueDate": "1940-02-27"
+            }
+          ]
+        },
+        {
+          "linkId": "zip",
+          "answer": [
+            {
+              "valueString": "94608"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "clinician",
+      "item": [
+        {
+          "linkId": "clinician-npi",
+          "answer": [
+            {
+              "valueString": "1999999976"
+            }
+          ]
+        },
+        {
+          "linkId": "dementia-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "residence",
+      "item": [
+        {
+          "linkId": "eligible-residence-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "residence-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "res-private",
+                "display": "Private residence"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "staging",
+      "item": [
+        {
+          "linkId": "staging-tool",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "cdr-global",
+                "display": "Clinical Dementia Rating global score"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "cdr-score",
+          "answer": [
+            {
+              "valueDecimal": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "caregiver",
+      "item": [
+        {
+          "linkId": "has-pcg",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "pcg-undetermined",
+                "display": "Caregiver status undetermined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "promis",
+      "item": [
+        {
+          "linkId": "Global01",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global02",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global03",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global04",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global05",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global06",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global07",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global08",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global09",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global10",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "gph-t",
+          "answer": [
+            {
+              "valueDecimal": 40
+            }
+          ]
+        },
+        {
+          "linkId": "gmh-t",
+          "answer": [
+            {
+              "valueDecimal": 41
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

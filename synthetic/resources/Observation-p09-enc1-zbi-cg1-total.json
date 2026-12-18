@@ -28,7 +28,7 @@
   "encounter": {
     "reference": "Encounter/p09-enc1"
   },
-  "effectiveDateTime": "2025-10-20",
+  "effectiveDateTime": "2026-08-03",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"

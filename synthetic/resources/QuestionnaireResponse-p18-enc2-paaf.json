@@ -1,0 +1,159 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p18-enc2-paaf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p18"
+  },
+  "encounter": {
+    "reference": "Encounter/p18-enc2"
+  },
+  "authored": "2026-09-01T16:30:00-08:00",
+  "author": {
+    "reference": "Practitioner/clinician-1"
+  },
+  "item": [
+    {
+      "linkId": "assessment",
+      "item": [
+        {
+          "linkId": "assessment-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-reassessment",
+                "display": "Reassessment"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "assessment-date",
+          "answer": [
+            {
+              "valueDate": "2026-09-01"
+            }
+          ]
+        },
+        {
+          "linkId": "reassessment-reason",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "reason-residence-change",
+                "display": "Change in residence type"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "patient",
+      "item": [
+        {
+          "linkId": "mbi",
+          "answer": [
+            {
+              "valueString": "3E73H18AA47"
+            }
+          ]
+        },
+        {
+          "linkId": "family-name",
+          "answer": [
+            {
+              "valueString": "Delgado"
+            }
+          ]
+        },
+        {
+          "linkId": "given-name",
+          "answer": [
+            {
+              "valueString": "Rosa Maria"
+            }
+          ]
+        },
+        {
+          "linkId": "birth-date",
+          "answer": [
+            {
+              "valueDate": "1940-09-12"
+            }
+          ]
+        },
+        {
+          "linkId": "zip",
+          "answer": [
+            {
+              "valueString": "94702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "clinician",
+      "item": [
+        {
+          "linkId": "clinician-npi",
+          "answer": [
+            {
+              "valueString": "1999999976"
+            }
+          ]
+        },
+        {
+          "linkId": "dementia-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "residence",
+      "item": [
+        {
+          "linkId": "eligible-residence-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "residence-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "res-rcc",
+                "display": "Residential care community (approved RCC partner)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "rcc-partner-id",
+          "answer": [
+            {
+              "valueString": "RCC-DEMO-0001"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

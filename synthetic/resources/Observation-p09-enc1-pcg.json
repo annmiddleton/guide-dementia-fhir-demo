@@ -28,7 +28,7 @@
   "encounter": {
     "reference": "Encounter/p09-enc1"
   },
-  "effectiveDateTime": "2025-10-20",
+  "effectiveDateTime": "2026-08-03",
   "valueCodeableConcept": {
     "coding": [
       {

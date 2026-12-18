@@ -1,0 +1,53 @@
+{
+  "resourceType": "Observation",
+  "id": "p19-enc1-zbi-cg1-total",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "zbi22-total",
+        "display": "Zarit Burden Interview 22-item total score"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p19"
+  },
+  "encounter": {
+    "reference": "Encounter/p19-enc1"
+  },
+  "effectiveDateTime": "2026-07-22",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-caregiver-burden"
+    ]
+  },
+  "valueInteger": 58,
+  "focus": [
+    {
+      "reference": "RelatedPerson/p19-cg1"
+    }
+  ],
+  "performer": [
+    {
+      "reference": "RelatedPerson/p19-cg1"
+    }
+  ],
+  "derivedFrom": [
+    {
+      "reference": "QuestionnaireResponse/p19-enc1-zbi-cg1"
+    }
+  ]
+}

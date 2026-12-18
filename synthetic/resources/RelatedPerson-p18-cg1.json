@@ -1,0 +1,71 @@
+{
+  "resourceType": "RelatedPerson",
+  "id": "p18-cg1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson"
+    ]
+  },
+  "active": true,
+  "patient": {
+    "reference": "Patient/p18"
+  },
+  "relationship": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "DAU",
+          "display": "natural daughter"
+        }
+      ]
+    },
+    {
+      "coding": [
+        {
+          "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+          "code": "caregiver",
+          "display": "Unpaid caregiver (GUIDE definition)"
+        }
+      ]
+    }
+  ],
+  "name": [
+    {
+      "family": "Delgado",
+      "given": [
+        "Elena"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1969-02-20",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-2200"
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "840 Alcatraz Ave"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94702",
+      "country": "US"
+    }
+  ],
+  "extension": [
+    {
+      "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/primary-caregiver",
+      "valueBoolean": true
+    },
+    {
+      "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/lives-with-patient",
+      "valueBoolean": true
+    }
+  ]
+}

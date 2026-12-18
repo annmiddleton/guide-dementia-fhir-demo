@@ -1,0 +1,89 @@
+{
+  "resourceType": "Patient",
+  "id": "p18",
+  "meta": {
+    "profile": [
+      "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/guide-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2106-3",
+            "display": "White"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "White"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2135-2",
+            "display": "Hispanic or Latino"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Hispanic or Latino"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/sid/mrn",
+      "value": "MRN-P18"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-mbi",
+      "value": "3E73H18AA47"
+    }
+  ],
+  "name": [
+    {
+      "family": "Delgado",
+      "given": [
+        "Rosa Maria"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1940-09-12",
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "840 Alcatraz Ave"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "postalCode": "94702",
+      "country": "US"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "510-555-1020",
+      "use": "home"
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

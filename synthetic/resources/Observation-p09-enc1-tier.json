@@ -28,13 +28,13 @@
   "encounter": {
     "reference": "Encounter/p09-enc1"
   },
-  "effectiveDateTime": "2025-10-20",
+  "effectiveDateTime": "2026-08-03",
   "valueCodeableConcept": {
     "coding": [
       {
         "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
-        "code": "tier-high-dyad",
-        "display": "High complexity dyad tier"
+        "code": "tier-rcc",
+        "display": "RCC tier"
       }
     ]
   },

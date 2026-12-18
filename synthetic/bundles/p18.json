@@ -1,0 +1,2584 @@
+{
+  "resourceType": "Bundle",
+  "id": "p18",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Patient/p18",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p18",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2106-3",
+                  "display": "White"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "White"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2135-2",
+                  "display": "Hispanic or Latino"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Hispanic or Latino"
+              }
+            ]
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/sid/mrn",
+            "value": "MRN-P18"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/us-mbi",
+            "value": "3E73H18AA47"
+          }
+        ],
+        "name": [
+          {
+            "family": "Delgado",
+            "given": [
+              "Rosa Maria"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1940-09-12",
+        "address": [
+          {
+            "use": "home",
+            "line": [
+              "840 Alcatraz Ave"
+            ],
+            "city": "Berkeley",
+            "state": "CA",
+            "postalCode": "94702",
+            "country": "US"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "510-555-1020",
+            "use": "home"
+          }
+        ],
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/p18"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Coverage/p18-medicare",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "p18-medicare",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "SUBSIDIZ",
+              "display": "subsidized health program"
+            }
+          ],
+          "text": "Original Medicare Parts A and B"
+        },
+        "subscriberId": "3E73H18AA47",
+        "beneficiary": {
+          "reference": "Patient/p18"
+        },
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "payor": [
+          {
+            "display": "Centers for Medicare & Medicaid Services"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/p18-medicare"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Condition/p18-dementia",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "p18-dementia",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G30.9",
+              "display": "Alzheimer's disease, unspecified"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "recordedDate": "2026-07-20"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/p18-dementia"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Provenance/p18-attestation",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "p18-attestation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "Condition/p18-dementia"
+          }
+        ],
+        "recorded": "2026-07-20T17:00:00-08:00",
+        "activity": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "dementia-attestation",
+              "display": "Clinician dementia attestation"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Practitioner/clinician-1"
+            },
+            "onBehalfOf": {
+              "reference": "Organization/guide-participant"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/p18-attestation"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/RelatedPerson/p18-cg1",
+      "resource": {
+        "resourceType": "RelatedPerson",
+        "id": "p18-cg1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson"
+          ]
+        },
+        "active": true,
+        "patient": {
+          "reference": "Patient/p18"
+        },
+        "relationship": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "DAU",
+                "display": "natural daughter"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "caregiver",
+                "display": "Unpaid caregiver (GUIDE definition)"
+              }
+            ]
+          }
+        ],
+        "name": [
+          {
+            "family": "Delgado",
+            "given": [
+              "Elena"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1969-02-20",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "510-555-2200"
+          }
+        ],
+        "address": [
+          {
+            "use": "home",
+            "line": [
+              "840 Alcatraz Ave"
+            ],
+            "city": "Berkeley",
+            "state": "CA",
+            "postalCode": "94702",
+            "country": "US"
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/primary-caregiver",
+            "valueBoolean": true
+          },
+          {
+            "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/lives-with-patient",
+            "valueBoolean": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "RelatedPerson/p18-cg1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/CareTeam/p18-team",
+      "resource": {
+        "resourceType": "CareTeam",
+        "id": "p18-team",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam"
+          ]
+        },
+        "status": "active",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "participant": [
+          {
+            "role": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "309343006",
+                    "display": "Physician"
+                  }
+                ]
+              }
+            ],
+            "member": {
+              "reference": "Practitioner/clinician-1"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Care navigator"
+              }
+            ],
+            "member": {
+              "reference": "Practitioner/navigator-1",
+              "display": "Care navigator"
+            }
+          },
+          {
+            "role": [
+              {
+                "coding": [
+                  {
+                    "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                    "code": "caregiver",
+                    "display": "Unpaid caregiver (GUIDE definition)"
+                  }
+                ]
+              }
+            ],
+            "member": {
+              "reference": "RelatedPerson/p18-cg1"
+            }
+          }
+        ],
+        "managingOrganization": [
+          {
+            "reference": "Organization/guide-participant"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "CareTeam/p18-team"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/EpisodeOfCare/p18-alignment",
+      "resource": {
+        "resourceType": "EpisodeOfCare",
+        "id": "p18-alignment",
+        "status": "active",
+        "type": [
+          {
+            "text": "GUIDE model alignment"
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p18"
+        },
+        "managingOrganization": {
+          "reference": "Organization/guide-participant"
+        },
+        "period": {
+          "start": "2026-07-20"
+        },
+        "careManager": {
+          "reference": "Practitioner/navigator-1"
+        },
+        "team": [
+          {
+            "reference": "CareTeam/p18-team"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "EpisodeOfCare/p18-alignment"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Consent/p18-alignment-consent",
+      "resource": {
+        "resourceType": "Consent",
+        "id": "p18-alignment-consent",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0",
+                "display": "Patient Consent"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p18"
+        },
+        "dateTime": "2026-07-20T16:00:00-08:00",
+        "performer": [
+          {
+            "reference": "Patient/p18"
+          }
+        ],
+        "organization": [
+          {
+            "reference": "Organization/guide-participant"
+          }
+        ],
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "OPTIN",
+              "display": "opt-in"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "purpose": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "TREAT"
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Consent/p18-alignment-consent"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Consent/p18-cg1-data-consent",
+      "resource": {
+        "resourceType": "Consent",
+        "id": "p18-cg1-data-consent",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "patient-privacy",
+              "display": "Privacy Consent"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0",
+                "display": "Patient Consent"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p18"
+        },
+        "dateTime": "2026-07-20T16:05:00-08:00",
+        "performer": [
+          {
+            "reference": "RelatedPerson/p18-cg1"
+          }
+        ],
+        "organization": [
+          {
+            "reference": "Organization/guide-participant"
+          }
+        ],
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "OPTIN",
+              "display": "opt-in"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                    "code": "INF",
+                    "display": "informant"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "RelatedPerson/p18-cg1"
+              }
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Consent/p18-cg1-data-consent"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Encounter/p18-enc1",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "p18-enc1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-initial",
+                "display": "Initial comprehensive assessment"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/clinician-1"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-20T09:00:00-08:00",
+          "end": "2026-07-20T11:00:00-08:00"
+        },
+        "episodeOfCare": [
+          {
+            "reference": "EpisodeOfCare/p18-alignment"
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/guide-participant"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/p18-enc1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-stage",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-stage",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "fast-stage",
+              "display": "Functional Assessment Staging Tool stage"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
+          ]
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "fast-6b",
+              "display": "FAST stage 6b"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-stage"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-pcg",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-pcg",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "has-caregiver",
+              "display": "Caregiver status (PAAF has_pcg)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "pcg-yes-one",
+              "display": "Yes, one caregiver"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-pcg"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-residence",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-residence",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "residence-type",
+              "display": "Residence type (PAAF residence_type)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "res-private",
+              "display": "Private residence"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-residence"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p18-enc1-zbi-cg1",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p18-enc1-zbi-cg1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/zbi-22",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "authored": "2026-07-20T10:00:00-08:00",
+        "author": {
+          "reference": "RelatedPerson/p18-cg1"
+        },
+        "source": {
+          "reference": "RelatedPerson/p18-cg1"
+        },
+        "item": [
+          {
+            "linkId": "zbi-1",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-2",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-3",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-4",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-5",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-6",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-7",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-8",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-9",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-10",
+            "answer": [
+              {
+                "valueInteger": 1
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-11",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-12",
+            "answer": [
+              {
+                "valueInteger": 1
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-13",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-14",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-15",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-16",
+            "answer": [
+              {
+                "valueInteger": 1
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-17",
+            "answer": [
+              {
+                "valueInteger": 1
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-18",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-19",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-20",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-21",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "zbi-22",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p18-enc1-zbi-cg1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-zbi-cg1-total",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-zbi-cg1-total",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "zbi22-total",
+              "display": "Zarit Burden Interview 22-item total score"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
+          ]
+        },
+        "valueInteger": 52,
+        "focus": [
+          {
+            "reference": "RelatedPerson/p18-cg1"
+          }
+        ],
+        "performer": [
+          {
+            "reference": "RelatedPerson/p18-cg1"
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/p18-enc1-zbi-cg1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-zbi-cg1-total"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p18-enc1-cga-cg1",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p18-enc1-cga-cg1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-caregiver-assessment",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "authored": "2026-07-20T10:30:00-08:00",
+        "author": {
+          "reference": "RelatedPerson/p18-cg1"
+        },
+        "source": {
+          "reference": "RelatedPerson/p18-cg1"
+        },
+        "item": [
+          {
+            "linkId": "ability",
+            "item": [
+              {
+                "linkId": "able",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "partly"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "willing",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "hours",
+                "answer": [
+                  {
+                    "valueInteger": 46
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "tasks",
+            "item": [
+              {
+                "linkId": "task-types",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "adl"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "iadl"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "meds"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "health"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "supervision"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "coord-difficulty",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "knowledge",
+            "item": [
+              {
+                "linkId": "dx-understanding",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "anosognosia",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "no"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "supports",
+            "item": [
+              {
+                "linkId": "backup",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "yes"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "respite-plan",
+                "answer": [
+                  {
+                    "valueString": "Rest and keep my own medical appointments"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "wellbeing",
+            "item": [
+              {
+                "linkId": "own-health",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "2"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "stress",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "3"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "other-challenges",
+                "answer": [
+                  {
+                    "valueString": "Night waking"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "preferences",
+            "item": [
+              {
+                "linkId": "learning",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/cg-answers",
+                      "code": "in-person"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "language",
+                "answer": [
+                  {
+                    "valueString": "English"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p18-enc1-cga-cg1"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p18-enc1-promis",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p18-enc1-promis",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/promis-10",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "authored": "2026-07-20T09:30:00-08:00",
+        "author": {
+          "reference": "Patient/p18"
+        },
+        "source": {
+          "reference": "Patient/p18"
+        },
+        "item": [
+          {
+            "linkId": "Global01",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "Global02",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "Global03",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          },
+          {
+            "linkId": "Global04",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "Global05",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "Global06",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "Global07",
+            "answer": [
+              {
+                "valueInteger": 3
+              }
+            ]
+          },
+          {
+            "linkId": "Global08",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "Global09",
+            "answer": [
+              {
+                "valueInteger": 2
+              }
+            ]
+          },
+          {
+            "linkId": "Global10",
+            "answer": [
+              {
+                "valueInteger": 4
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p18-enc1-promis"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-promis-gph",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-promis-gph",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "71971-6",
+              "display": "PROMIS-10 Global Physical Health (GPH) score T-score"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
+          ]
+        },
+        "valueQuantity": {
+          "value": 37,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        },
+        "performer": [
+          {
+            "reference": "Patient/p18"
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/p18-enc1-promis"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-promis-gph"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-promis-gmh",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-promis-gmh",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "promis10-gmh-t",
+              "display": "PROMIS-10 Global Mental Health T-score"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
+          ]
+        },
+        "valueQuantity": {
+          "value": 40,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        },
+        "performer": [
+          {
+            "reference": "Patient/p18"
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/p18-enc1-promis"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-promis-gmh"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc1-tier",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc1-tier",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "guide-tier",
+              "display": "GUIDE model tier"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "effectiveDateTime": "2026-07-20",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "tier-moderate-dyad",
+              "display": "Moderate complexity dyad tier"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "Observation/p18-enc1-stage"
+          },
+          {
+            "reference": "Observation/p18-enc1-pcg"
+          },
+          {
+            "reference": "Observation/p18-enc1-residence"
+          },
+          {
+            "reference": "Observation/p18-enc1-zbi-cg1-total"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                  "code": "respite-eligible",
+                  "display": "GUIDE respite eligibility"
+                }
+              ]
+            },
+            "valueBoolean": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc1-tier"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p18-enc1-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p18-enc1-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc1"
+        },
+        "authored": "2026-07-20T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-initial",
+                      "display": "Initial comprehensive assessment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2026-07-20"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "3E73H18AA47"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Delgado"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Rosa Maria"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1940-09-12"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94702"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              },
+              {
+                "linkId": "residence-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-private",
+                      "display": "Private residence"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "staging",
+            "item": [
+              {
+                "linkId": "staging-tool",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-stage",
+                      "display": "Functional Assessment Staging Tool stage"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "fast-stage",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6b",
+                      "display": "FAST stage 6b"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "caregiver",
+            "item": [
+              {
+                "linkId": "has-pcg",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-one",
+                      "display": "Yes, one caregiver"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-family-name",
+                "answer": [
+                  {
+                    "valueString": "Delgado"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-given-name",
+                "answer": [
+                  {
+                    "valueString": "Elena"
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-relationship",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                      "code": "DAU",
+                      "display": "natural daughter"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-items",
+                "item": [
+                  {
+                    "linkId": "zbi-1",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-2",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-3",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-4",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-5",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-6",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-7",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-8",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-9",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-10",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-11",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-12",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-13",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-14",
+                    "answer": [
+                      {
+                        "valueInteger": 4
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-15",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-16",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-17",
+                    "answer": [
+                      {
+                        "valueInteger": 1
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-18",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-19",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-20",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-21",
+                    "answer": [
+                      {
+                        "valueInteger": 3
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "zbi-22",
+                    "answer": [
+                      {
+                        "valueInteger": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-total",
+                "answer": [
+                  {
+                    "valueInteger": 52
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "promis",
+            "item": [
+              {
+                "linkId": "Global01",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global02",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global03",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "Global04",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global05",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global06",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global07",
+                "answer": [
+                  {
+                    "valueInteger": 3
+                  }
+                ]
+              },
+              {
+                "linkId": "Global08",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global09",
+                "answer": [
+                  {
+                    "valueInteger": 2
+                  }
+                ]
+              },
+              {
+                "linkId": "Global10",
+                "answer": [
+                  {
+                    "valueInteger": 4
+                  }
+                ]
+              },
+              {
+                "linkId": "gph-t",
+                "answer": [
+                  {
+                    "valueDecimal": 37
+                  }
+                ]
+              },
+              {
+                "linkId": "gmh-t",
+                "answer": [
+                  {
+                    "valueDecimal": 40
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p18-enc1-paaf"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Encounter/p18-enc2",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "p18-enc2",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-reassessment",
+                "display": "Reassessment"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/clinician-1"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-09-01T09:00:00-08:00",
+          "end": "2026-09-01T11:00:00-08:00"
+        },
+        "episodeOfCare": [
+          {
+            "reference": "EpisodeOfCare/p18-alignment"
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/guide-participant"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "reason-residence-change",
+                "display": "Change in residence type"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/p18-enc2"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc2-stage",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc2-stage",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "fast-stage",
+              "display": "Functional Assessment Staging Tool stage"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc2"
+        },
+        "effectiveDateTime": "2026-09-01",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
+          ]
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "fast-6b",
+              "display": "FAST stage 6b"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc2-stage"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc2-pcg",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc2-pcg",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "has-caregiver",
+              "display": "Caregiver status (PAAF has_pcg)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc2"
+        },
+        "effectiveDateTime": "2026-09-01",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "pcg-yes-one",
+              "display": "Yes, one caregiver"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc2-pcg"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc2-residence",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc2-residence",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "residence-type",
+              "display": "Residence type (PAAF residence_type)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc2"
+        },
+        "effectiveDateTime": "2026-09-01",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "res-rcc",
+              "display": "Residential care community (approved RCC partner)"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc2-residence"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Observation/p18-enc2-tier",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p18-enc2-tier",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "guide-tier",
+              "display": "GUIDE model tier"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc2"
+        },
+        "effectiveDateTime": "2026-09-01",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+              "code": "tier-rcc",
+              "display": "RCC tier"
+            }
+          ]
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/clinician-1"
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "Observation/p18-enc2-stage"
+          },
+          {
+            "reference": "Observation/p18-enc2-pcg"
+          },
+          {
+            "reference": "Observation/p18-enc2-residence"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                  "code": "respite-eligible",
+                  "display": "GUIDE respite eligibility"
+                }
+              ]
+            },
+            "valueBoolean": false
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p18-enc2-tier"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/QuestionnaireResponse/p18-enc2-paaf",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "p18-enc2-paaf",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/p18"
+        },
+        "encounter": {
+          "reference": "Encounter/p18-enc2"
+        },
+        "authored": "2026-09-01T16:30:00-08:00",
+        "author": {
+          "reference": "Practitioner/clinician-1"
+        },
+        "item": [
+          {
+            "linkId": "assessment",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-reassessment",
+                      "display": "Reassessment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "answer": [
+                  {
+                    "valueDate": "2026-09-01"
+                  }
+                ]
+              },
+              {
+                "linkId": "reassessment-reason",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-residence-change",
+                      "display": "Change in residence type"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "item": [
+              {
+                "linkId": "mbi",
+                "answer": [
+                  {
+                    "valueString": "3E73H18AA47"
+                  }
+                ]
+              },
+              {
+                "linkId": "family-name",
+                "answer": [
+                  {
+                    "valueString": "Delgado"
+                  }
+                ]
+              },
+              {
+                "linkId": "given-name",
+                "answer": [
+                  {
+                    "valueString": "Rosa Maria"
+                  }
+                ]
+              },
+              {
+                "linkId": "birth-date",
+                "answer": [
+                  {
+                    "valueDate": "1940-09-12"
+                  }
+                ]
+              },
+              {
+                "linkId": "zip",
+                "answer": [
+                  {
+                    "valueString": "94702"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "answer": [
+                  {
+                    "valueString": "1999999976"
+                  }
+                ]
+              },
+              {
+                "linkId": "dementia-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              },
+              {
+                "linkId": "residence-type",
+                "answer": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-rcc",
+                      "display": "Residential care community (approved RCC partner)"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "rcc-partner-id",
+                "answer": [
+                  {
+                    "valueString": "RCC-DEMO-0001"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/p18-enc2-paaf"
+      }
+    }
+  ]
+}

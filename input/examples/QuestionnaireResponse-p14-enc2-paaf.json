@@ -1,0 +1,151 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p14-enc2-paaf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p14"
+  },
+  "encounter": {
+    "reference": "Encounter/p14-enc2"
+  },
+  "authored": "2026-07-01T16:30:00-08:00",
+  "author": {
+    "reference": "Practitioner/clinician-1"
+  },
+  "item": [
+    {
+      "linkId": "assessment",
+      "item": [
+        {
+          "linkId": "assessment-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-unalignment",
+                "display": "Unalignment"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "assessment-date",
+          "answer": [
+            {
+              "valueDate": "2026-07-01"
+            }
+          ]
+        },
+        {
+          "linkId": "unalignment-reason",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "unalign-nursing-home",
+                "display": "Long-term nursing home resident (101+ days)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "patient",
+      "item": [
+        {
+          "linkId": "mbi",
+          "answer": [
+            {
+              "valueString": "7NF6TP2EU39"
+            }
+          ]
+        },
+        {
+          "linkId": "family-name",
+          "answer": [
+            {
+              "valueString": "Abara"
+            }
+          ]
+        },
+        {
+          "linkId": "given-name",
+          "answer": [
+            {
+              "valueString": "Joseph"
+            }
+          ]
+        },
+        {
+          "linkId": "birth-date",
+          "answer": [
+            {
+              "valueDate": "1935-03-30"
+            }
+          ]
+        },
+        {
+          "linkId": "zip",
+          "answer": [
+            {
+              "valueString": "94609"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "clinician",
+      "item": [
+        {
+          "linkId": "clinician-npi",
+          "answer": [
+            {
+              "valueString": "1999999976"
+            }
+          ]
+        },
+        {
+          "linkId": "dementia-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "residence",
+      "item": [
+        {
+          "linkId": "eligible-residence-attestation",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "residence-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "res-nursing-home",
+                "display": "Long-term nursing home"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

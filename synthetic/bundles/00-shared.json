@@ -60,12 +60,12 @@
           {
             "code": "guide-tier",
             "display": "GUIDE model tier",
-            "definition": "Tier assigned from staging and caregiver burden (RFA Table 2)."
+            "definition": "Tier assigned from dementia stage, residence type, caregiver status, and primary caregiver burden (Payment Methodology Paper v3.0, Exhibit 5, effective July 1, 2026)."
           },
           {
             "code": "respite-eligible",
             "display": "GUIDE respite eligibility",
-            "definition": "Moderate or high dyad tier and not living in a residential care community."
+            "definition": "Moderate or high complexity dyad tier. The RCC tier is never respite eligible."
           },
           {
             "code": "cg-assessment",
@@ -75,7 +75,7 @@
           {
             "code": "tier-low-dyad",
             "display": "Low complexity dyad tier",
-            "definition": "Mild dementia, has caregiver."
+            "definition": "Mild dementia (CDR 0-1 or FAST 1-4), has caregiver, any ZBI."
           },
           {
             "code": "tier-moderate-dyad",
@@ -98,6 +98,11 @@
             "definition": "Moderate or severe dementia, no caregiver."
           },
           {
+            "code": "tier-rcc",
+            "display": "RCC tier",
+            "definition": "Resides in an approved residential care community; any dementia stage or caregiver strain. Not respite eligible."
+          },
+          {
             "code": "tier-pending",
             "display": "Tier pending",
             "definition": "Caregiver status undetermined; tier not yet assignable."
@@ -109,7 +114,7 @@
           {
             "code": "assess-reassessment",
             "display": "Reassessment",
-            "definition": "Triggered by change in stage, caregiver status or burden, or residence."
+            "definition": "A change in dementia stage or caregiver status or burden (accepted every 180 days), or in residence type (accepted every 30 days)."
           },
           {
             "code": "assess-annual",
@@ -140,19 +145,19 @@
             "display": "Private residence"
           },
           {
-            "code": "res-assisted-living",
-            "display": "Assisted living facility",
-            "definition": "Residential care community; no GUIDE respite."
+            "code": "res-rcc",
+            "display": "Residential care community (approved RCC partner)",
+            "definition": "Assisted living, group home, adult family home, board and care, or similar, approved by CMS as a partner organization. RCC tier; no GUIDE respite."
           },
           {
             "code": "res-memory-care",
-            "display": "Memory care program",
-            "definition": "Residential care community; no GUIDE respite."
+            "display": "Memory care unit",
+            "definition": "Ineligible residence: 15-day transition, then unalignment."
           },
           {
             "code": "res-nursing-home",
             "display": "Long-term nursing home",
-            "definition": "Not eligible for GUIDE."
+            "definition": "Stay of 101 days or more. Not eligible for GUIDE."
           },
           {
             "code": "caregiver",
@@ -176,12 +181,64 @@
             "display": "New primary caregiver"
           },
           {
-            "code": "unalign-ineligible-stage",
-            "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+            "code": "reason-residence-change",
+            "display": "Change in residence type",
+            "definition": "For example, a move to or from a residential care community."
+          },
+          {
+            "code": "unalign-death",
+            "display": "Patient died",
+            "definition": "Claims-based."
+          },
+          {
+            "code": "unalign-lost-parts-ab",
+            "display": "No longer enrolled in Medicare Parts A and B",
+            "definition": "Claims-based."
+          },
+          {
+            "code": "unalign-ma-pace",
+            "display": "Enrolled in Medicare Advantage, a SNP, or PACE",
+            "definition": "Claims-based."
+          },
+          {
+            "code": "unalign-not-primary-payer",
+            "display": "Medicare no longer the primary payer",
+            "definition": "Claims-based."
+          },
+          {
+            "code": "unalign-hospice",
+            "display": "Enrolled in the Medicare hospice benefit",
+            "definition": "Claims-based."
           },
           {
             "code": "unalign-nursing-home",
-            "display": "Long-term nursing home resident"
+            "display": "Long-term nursing home resident (101+ days)",
+            "definition": "Claims-based; a participant may also report a scheduled permanent move."
+          },
+          {
+            "code": "unalign-no-claims",
+            "display": "No GUIDE claims for 8 consecutive months",
+            "definition": "Claims-based."
+          },
+          {
+            "code": "unalign-request",
+            "display": "Patient or caregiver requested to stop GUIDE services",
+            "definition": "Participant-reported, within 15 business days. Includes choosing a different participant."
+          },
+          {
+            "code": "unalign-ineligible-residence",
+            "display": "Moved to an ineligible residence",
+            "definition": "Participant-reported: memory care unit, or an RCC without an approved partner arrangement."
+          },
+          {
+            "code": "unalign-moved-out",
+            "display": "Moved out of the participant's service area",
+            "definition": "Participant-reported."
+          },
+          {
+            "code": "unalign-no-dementia",
+            "display": "No longer has dementia",
+            "definition": "Participant-reported, on written attestation from a dementia-proficient clinician."
           },
           {
             "code": "dementia-attestation",
@@ -1093,6 +1150,706 @@
       "request": {
         "method": "PUT",
         "url": "Questionnaire/guide-caregiver-assessment"
+      }
+    },
+    {
+      "fullUrl": "https://annmiddleton.github.io/guide-dementia-fhir-demo/fhir/Questionnaire/guide-paaf",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "guide-paaf",
+        "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+        "version": "0.3.0",
+        "name": "GUIDEPAAFIllustrative",
+        "title": "GUIDE Patient Assessment and Alignment Form (illustrative)",
+        "status": "draft",
+        "experimental": true,
+        "subjectType": [
+          "Patient"
+        ],
+        "description": "An illustrative FHIR Questionnaire for the PAAF. CMS accepts PAAF data through FHIR endpoints as a QuestionnaireResponse (Payment Methodology Paper v3.0, Section 2.7); its Questionnaire is in the GUIDE Manual for ISP Users, available only to participants. Sections and submission rules follow the paper's Exhibit 6. Item names here are not CMS's.",
+        "item": [
+          {
+            "linkId": "assessment",
+            "text": "Assessment",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "assessment-type",
+                "text": "Assessment type",
+                "type": "choice",
+                "required": true,
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-initial",
+                      "display": "Initial comprehensive assessment"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-reassessment",
+                      "display": "Reassessment"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-annual",
+                      "display": "Annual comprehensive assessment"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "assess-unalignment",
+                      "display": "Unalignment"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "assessment-date",
+                "text": "Assessment date (date the dementia staging tool was administered, for initial assessments)",
+                "type": "date",
+                "required": true
+              },
+              {
+                "linkId": "reassessment-reason",
+                "text": "Reassessment reason",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-stage-change",
+                      "display": "Change in dementia severity"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-caregiver-burden",
+                      "display": "Change in caregiver burden (ZBI)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-caregiver-loss",
+                      "display": "Loss of caregiver"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-new-caregiver",
+                      "display": "New primary caregiver"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "reason-residence-change",
+                      "display": "Change in residence type"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "unalignment-reason",
+                "text": "Unalignment reason",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-death",
+                      "display": "Patient died"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-lost-parts-ab",
+                      "display": "No longer enrolled in Medicare Parts A and B"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-ma-pace",
+                      "display": "Enrolled in Medicare Advantage, a SNP, or PACE"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-not-primary-payer",
+                      "display": "Medicare no longer the primary payer"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-hospice",
+                      "display": "Enrolled in the Medicare hospice benefit"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-nursing-home",
+                      "display": "Long-term nursing home resident (101+ days)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-no-claims",
+                      "display": "No GUIDE claims for 8 consecutive months"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-request",
+                      "display": "Patient or caregiver requested to stop GUIDE services"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-ineligible-residence",
+                      "display": "Moved to an ineligible residence"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-moved-out",
+                      "display": "Moved out of the participant's service area"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "unalign-no-dementia",
+                      "display": "No longer has dementia"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "patient",
+            "text": "Patient information. Submitted with: every submission.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "mbi",
+                "text": "Medicare Beneficiary Identifier",
+                "type": "string",
+                "required": true
+              },
+              {
+                "linkId": "family-name",
+                "text": "Last name",
+                "type": "string"
+              },
+              {
+                "linkId": "given-name",
+                "text": "First name",
+                "type": "string"
+              },
+              {
+                "linkId": "birth-date",
+                "text": "Date of birth",
+                "type": "date"
+              },
+              {
+                "linkId": "zip",
+                "text": "Residence ZIP code",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "linkId": "clinician",
+            "text": "Clinician information. Submitted with: every submission.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "clinician-npi",
+                "text": "Attesting clinician NPI (on the GUIDE Practitioner Roster)",
+                "type": "string",
+                "required": true
+              },
+              {
+                "linkId": "dementia-attestation",
+                "text": "Clinician attests the patient has dementia (NIA-AA or DSM-5 criteria, or a documented diagnosis)",
+                "type": "boolean"
+              }
+            ]
+          },
+          {
+            "linkId": "residence",
+            "text": "Residence. Submitted with: initial, residence-change reassessment, annual, and unalignment.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "eligible-residence-attestation",
+                "text": "Participant attests the patient lives in an eligible residence type",
+                "type": "boolean"
+              },
+              {
+                "linkId": "residence-type",
+                "text": "Residence type",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-private",
+                      "display": "Private residence"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-rcc",
+                      "display": "Residential care community (approved RCC partner)"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-memory-care",
+                      "display": "Memory care unit"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "res-nursing-home",
+                      "display": "Long-term nursing home"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "rcc-partner-id",
+                "text": "RCC Partner ID (if the patient lives in an approved RCC)",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "linkId": "staging",
+            "text": "Dementia staging. Submitted with: initial, severity reassessment, and annual.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "staging-tool",
+                "text": "Staging tool",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "cdr-global",
+                      "display": "Clinical Dementia Rating global score"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-stage",
+                      "display": "Functional Assessment Staging Tool stage"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "cdr-score",
+                "text": "CDR global score",
+                "type": "decimal"
+              },
+              {
+                "linkId": "fast-stage",
+                "text": "FAST stage",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-1",
+                      "display": "FAST stage 1"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-2",
+                      "display": "FAST stage 2"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-3",
+                      "display": "FAST stage 3"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-4",
+                      "display": "FAST stage 4"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-5",
+                      "display": "FAST stage 5"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6a",
+                      "display": "FAST stage 6a"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6b",
+                      "display": "FAST stage 6b"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6c",
+                      "display": "FAST stage 6c"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6d",
+                      "display": "FAST stage 6d"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-6e",
+                      "display": "FAST stage 6e"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7a",
+                      "display": "FAST stage 7a"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7b",
+                      "display": "FAST stage 7b"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7c",
+                      "display": "FAST stage 7c"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7d",
+                      "display": "FAST stage 7d"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7e",
+                      "display": "FAST stage 7e"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "fast-7f",
+                      "display": "FAST stage 7f"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "caregiver",
+            "text": "Primary caregiver. Submitted with: initial, caregiver reassessment, and annual.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "has-pcg",
+                "text": "Caregiver status",
+                "type": "choice",
+                "answerOption": [
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-multiple",
+                      "display": "Yes, multiple caregivers"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-yes-one",
+                      "display": "Yes, one caregiver"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-no",
+                      "display": "No caregiver"
+                    }
+                  },
+                  {
+                    "valueCoding": {
+                      "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                      "code": "pcg-undetermined",
+                      "display": "Caregiver status undetermined"
+                    }
+                  }
+                ]
+              },
+              {
+                "linkId": "pcg-family-name",
+                "text": "Primary caregiver last name",
+                "type": "string"
+              },
+              {
+                "linkId": "pcg-given-name",
+                "text": "Primary caregiver first name",
+                "type": "string"
+              },
+              {
+                "linkId": "pcg-relationship",
+                "text": "Relationship to patient",
+                "type": "coding",
+                "answerValueSet": "http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType"
+              },
+              {
+                "linkId": "zbi-items",
+                "text": "ZBI-22 item scores, primary caregiver (0 to 4 each; licensed item text not reproduced)",
+                "type": "group",
+                "item": [
+                  {
+                    "linkId": "zbi-1",
+                    "text": "ZBI-22 item 1",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-2",
+                    "text": "ZBI-22 item 2",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-3",
+                    "text": "ZBI-22 item 3",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-4",
+                    "text": "ZBI-22 item 4",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-5",
+                    "text": "ZBI-22 item 5",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-6",
+                    "text": "ZBI-22 item 6",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-7",
+                    "text": "ZBI-22 item 7",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-8",
+                    "text": "ZBI-22 item 8",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-9",
+                    "text": "ZBI-22 item 9",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-10",
+                    "text": "ZBI-22 item 10",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-11",
+                    "text": "ZBI-22 item 11",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-12",
+                    "text": "ZBI-22 item 12",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-13",
+                    "text": "ZBI-22 item 13",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-14",
+                    "text": "ZBI-22 item 14",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-15",
+                    "text": "ZBI-22 item 15",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-16",
+                    "text": "ZBI-22 item 16",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-17",
+                    "text": "ZBI-22 item 17",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-18",
+                    "text": "ZBI-22 item 18",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-19",
+                    "text": "ZBI-22 item 19",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-20",
+                    "text": "ZBI-22 item 20",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-21",
+                    "text": "ZBI-22 item 21",
+                    "type": "integer"
+                  },
+                  {
+                    "linkId": "zbi-22",
+                    "text": "ZBI-22 item 22",
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "linkId": "zbi-total",
+                "text": "ZBI-22 total (0 to 88)",
+                "type": "integer"
+              }
+            ]
+          },
+          {
+            "linkId": "promis",
+            "text": "PROMIS-10 Global Health. Submitted with: initial and annual.",
+            "type": "group",
+            "item": [
+              {
+                "linkId": "Global01",
+                "text": "PROMIS-10 Global01 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global02",
+                "text": "PROMIS-10 Global02 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global03",
+                "text": "PROMIS-10 Global03 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global04",
+                "text": "PROMIS-10 Global04 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global05",
+                "text": "PROMIS-10 Global05 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global06",
+                "text": "PROMIS-10 Global06 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global07",
+                "text": "PROMIS-10 Global07 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global08",
+                "text": "PROMIS-10 Global08 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global09",
+                "text": "PROMIS-10 Global09 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "Global10",
+                "text": "PROMIS-10 Global10 response (item text at HealthMeasures)",
+                "type": "integer"
+              },
+              {
+                "linkId": "gph-t",
+                "text": "Global Physical Health T-score",
+                "type": "decimal"
+              },
+              {
+                "linkId": "gmh-t",
+                "text": "Global Mental Health T-score",
+                "type": "decimal"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Questionnaire/guide-paaf"
       }
     }
   ]

@@ -1,0 +1,46 @@
+{
+  "resourceType": "Observation",
+  "id": "p18-enc2-residence",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "social-history",
+          "display": "Social History"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "residence-type",
+        "display": "Residence type (PAAF residence_type)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/p18"
+  },
+  "encounter": {
+    "reference": "Encounter/p18-enc2"
+  },
+  "effectiveDateTime": "2026-09-01",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+        "code": "res-rcc",
+        "display": "Residential care community (approved RCC partner)"
+      }
+    ]
+  },
+  "performer": [
+    {
+      "reference": "Practitioner/clinician-1"
+    }
+  ]
+}

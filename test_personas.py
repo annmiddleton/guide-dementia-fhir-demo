@@ -77,6 +77,44 @@ rp = res["RelatedPerson/p17-cg2"]
 if not [e for e in rp["extension"] if e["url"].endswith("primary-caregiver")][0]["valueBoolean"]:
     fails.append("p17: daughter not flagged primary after reassessment")
 
+# PMP v3.0: RCC tier, never respite (p09 from intake, p18 after a residence change)
+for pid, enc in [("p09", "p09-enc1"), ("p18", "p18-enc2")]:
+    t = res.get(f"Observation/{enc}-tier")
+    if not t or t["valueCodeableConcept"]["coding"][0]["code"] != "tier-rcc": fails.append(f"{pid}: expected RCC tier at {enc}")
+    elif t["component"][0]["valueBoolean"]: fails.append(f"{pid}: RCC tier must not be respite eligible")
+
+# 30-day rule for residence changes: p18 reassessment 43 days after intake is accepted
+if "Observation/p18-enc2-tier" not in res: fails.append("p18: residence reassessment after 43 days should be accepted (30-day rule)")
+
+# memory care unit: p19 alignment ends with ineligible residence
+ep = res["EpisodeOfCare/p19-alignment"]
+if ep["status"] != "finished" or ep["extension"][0]["valueCodeableConcept"]["coding"][0]["code"] != "unalign-ineligible-residence":
+    fails.append("p19: memory care move should end alignment for ineligible residence")
+
+# no longer has dementia: p13 diagnosis refuted, MCI recorded, attestation present
+if res["Condition/p13-dementia"]["verificationStatus"]["coding"][0]["code"] != "refuted": fails.append("p13: dementia Condition not refuted")
+if "Condition/p13-mci" not in res or "Provenance/p13-no-dementia-attestation" not in res: fails.append("p13: MCI Condition or attestation missing")
+
+# PAAF: one response per assessment, every linkId defined, sections follow Exhibit 6
+q = res["Questionnaire/guide-paaf"]
+def links(items):
+    for i in items:
+        yield i["linkId"]; yield from links(i.get("item", []))
+qlinks = set(links(q["item"]))
+encs = [k for k in res if k.startswith("Encounter/")]
+paafs = [x for x in res.values() if x["resourceType"] == "QuestionnaireResponse" and x["questionnaire"].endswith("/guide-paaf")]
+if len(paafs) != len(encs): fails.append(f"PAAF: {len(paafs)} responses for {len(encs)} assessments")
+for x in paafs:
+    bad = set(links(x["item"])) - qlinks
+    if bad: fails.append(f"{x['id']}: unknown linkIds {bad}")
+    secs = {i["linkId"] for i in x["item"]}
+    if x["id"] == "p18-enc2-paaf" and secs != {"assessment", "patient", "clinician", "residence"}:
+        fails.append(f"p18-enc2-paaf: residence reassessment sections {secs}")
+    if x["id"] == "p10-enc2-paaf" and ("caregiver" not in secs or "promis" in secs):
+        fails.append(f"p10-enc2-paaf: caregiver reassessment sections {secs}")
+
+print("PMP v3.0 checks done")
+
 print(f"{len(rows)} personas, {len(res)} resources, {n_refs} references checked")
 print("ALL TESTS PASSED" if not fails else "FAILURES:\n" + "\n".join(fails))
 

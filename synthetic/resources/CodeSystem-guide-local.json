@@ -53,12 +53,12 @@
     {
       "code": "guide-tier",
       "display": "GUIDE model tier",
-      "definition": "Tier assigned from staging and caregiver burden (RFA Table 2)."
+      "definition": "Tier assigned from dementia stage, residence type, caregiver status, and primary caregiver burden (Payment Methodology Paper v3.0, Exhibit 5, effective July 1, 2026)."
     },
     {
       "code": "respite-eligible",
       "display": "GUIDE respite eligibility",
-      "definition": "Moderate or high dyad tier and not living in a residential care community."
+      "definition": "Moderate or high complexity dyad tier. The RCC tier is never respite eligible."
     },
     {
       "code": "cg-assessment",
@@ -68,7 +68,7 @@
     {
       "code": "tier-low-dyad",
       "display": "Low complexity dyad tier",
-      "definition": "Mild dementia, has caregiver."
+      "definition": "Mild dementia (CDR 0-1 or FAST 1-4), has caregiver, any ZBI."
     },
     {
       "code": "tier-moderate-dyad",
@@ -91,6 +91,11 @@
       "definition": "Moderate or severe dementia, no caregiver."
     },
     {
+      "code": "tier-rcc",
+      "display": "RCC tier",
+      "definition": "Resides in an approved residential care community; any dementia stage or caregiver strain. Not respite eligible."
+    },
+    {
       "code": "tier-pending",
       "display": "Tier pending",
       "definition": "Caregiver status undetermined; tier not yet assignable."
@@ -102,7 +107,7 @@
     {
       "code": "assess-reassessment",
       "display": "Reassessment",
-      "definition": "Triggered by change in stage, caregiver status or burden, or residence."
+      "definition": "A change in dementia stage or caregiver status or burden (accepted every 180 days), or in residence type (accepted every 30 days)."
     },
     {
       "code": "assess-annual",
@@ -133,19 +138,19 @@
       "display": "Private residence"
     },
     {
-      "code": "res-assisted-living",
-      "display": "Assisted living facility",
-      "definition": "Residential care community; no GUIDE respite."
+      "code": "res-rcc",
+      "display": "Residential care community (approved RCC partner)",
+      "definition": "Assisted living, group home, adult family home, board and care, or similar, approved by CMS as a partner organization. RCC tier; no GUIDE respite."
     },
     {
       "code": "res-memory-care",
-      "display": "Memory care program",
-      "definition": "Residential care community; no GUIDE respite."
+      "display": "Memory care unit",
+      "definition": "Ineligible residence: 15-day transition, then unalignment."
     },
     {
       "code": "res-nursing-home",
       "display": "Long-term nursing home",
-      "definition": "Not eligible for GUIDE."
+      "definition": "Stay of 101 days or more. Not eligible for GUIDE."
     },
     {
       "code": "caregiver",
@@ -169,12 +174,64 @@
       "display": "New primary caregiver"
     },
     {
-      "code": "unalign-ineligible-stage",
-      "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+      "code": "reason-residence-change",
+      "display": "Change in residence type",
+      "definition": "For example, a move to or from a residential care community."
+    },
+    {
+      "code": "unalign-death",
+      "display": "Patient died",
+      "definition": "Claims-based."
+    },
+    {
+      "code": "unalign-lost-parts-ab",
+      "display": "No longer enrolled in Medicare Parts A and B",
+      "definition": "Claims-based."
+    },
+    {
+      "code": "unalign-ma-pace",
+      "display": "Enrolled in Medicare Advantage, a SNP, or PACE",
+      "definition": "Claims-based."
+    },
+    {
+      "code": "unalign-not-primary-payer",
+      "display": "Medicare no longer the primary payer",
+      "definition": "Claims-based."
+    },
+    {
+      "code": "unalign-hospice",
+      "display": "Enrolled in the Medicare hospice benefit",
+      "definition": "Claims-based."
     },
     {
       "code": "unalign-nursing-home",
-      "display": "Long-term nursing home resident"
+      "display": "Long-term nursing home resident (101+ days)",
+      "definition": "Claims-based; a participant may also report a scheduled permanent move."
+    },
+    {
+      "code": "unalign-no-claims",
+      "display": "No GUIDE claims for 8 consecutive months",
+      "definition": "Claims-based."
+    },
+    {
+      "code": "unalign-request",
+      "display": "Patient or caregiver requested to stop GUIDE services",
+      "definition": "Participant-reported, within 15 business days. Includes choosing a different participant."
+    },
+    {
+      "code": "unalign-ineligible-residence",
+      "display": "Moved to an ineligible residence",
+      "definition": "Participant-reported: memory care unit, or an RCC without an approved partner arrangement."
+    },
+    {
+      "code": "unalign-moved-out",
+      "display": "Moved out of the participant's service area",
+      "definition": "Participant-reported."
+    },
+    {
+      "code": "unalign-no-dementia",
+      "display": "No longer has dementia",
+      "definition": "Participant-reported, on written attestation from a dementia-proficient clinician."
     },
     {
       "code": "dementia-attestation",

@@ -1,0 +1,51 @@
+{
+  "resourceType": "EpisodeOfCare",
+  "id": "p19-alignment",
+  "status": "finished",
+  "type": [
+    {
+      "text": "GUIDE model alignment"
+    }
+  ],
+  "patient": {
+    "reference": "Patient/p19"
+  },
+  "managingOrganization": {
+    "reference": "Organization/guide-participant"
+  },
+  "period": {
+    "start": "2026-07-22",
+    "end": "2026-10-14"
+  },
+  "careManager": {
+    "reference": "Practitioner/navigator-1"
+  },
+  "team": [
+    {
+      "reference": "CareTeam/p19-team"
+    }
+  ],
+  "statusHistory": [
+    {
+      "status": "active",
+      "period": {
+        "start": "2026-07-22",
+        "end": "2026-10-14"
+      }
+    }
+  ],
+  "extension": [
+    {
+      "url": "https://annmiddleton.github.io/guide-dementia-fhir-demo/StructureDefinition/unalignment-reason",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+            "code": "unalign-ineligible-residence",
+            "display": "Moved to an ineligible residence"
+          }
+        ]
+      }
+    }
+  ]
+}

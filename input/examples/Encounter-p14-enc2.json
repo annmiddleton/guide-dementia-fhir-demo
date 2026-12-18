@@ -51,7 +51,7 @@
         {
           "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
           "code": "unalign-nursing-home",
-          "display": "Long-term nursing home resident"
+          "display": "Long-term nursing home resident (101+ days)"
         }
       ]
     }

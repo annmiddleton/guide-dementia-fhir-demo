@@ -1,0 +1,286 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "p07-enc1-paaf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "questionnaire": "https://annmiddleton.github.io/guide-dementia-fhir-demo/Questionnaire/guide-paaf",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/p07"
+  },
+  "encounter": {
+    "reference": "Encounter/p07-enc1"
+  },
+  "authored": "2025-10-09T16:30:00-08:00",
+  "author": {
+    "reference": "Practitioner/clinician-1"
+  },
+  "item": [
+    {
+      "linkId": "assessment",
+      "item": [
+        {
+          "linkId": "assessment-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "assess-initial",
+                "display": "Initial comprehensive assessment"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "assessment-date",
+          "answer": [
+            {
+              "valueDate": "2025-10-09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "patient",
+      "item": [
+        {
+          "linkId": "mbi",
+          "answer": [
+            {
+              "valueString": "6FG0HD2WR93"
+            }
+          ]
+        },
+        {
+          "linkId": "family-name",
+          "answer": [
+            {
+              "valueString": "Tanaka"
+            }
+          ]
+        },
+        {
+          "linkId": "given-name",
+          "answer": [
+            {
+              "valueString": "Kenji"
+            }
+          ]
+        },
+        {
+          "linkId": "birth-date",
+          "answer": [
+            {
+              "valueDate": "1938-12-02"
+            }
+          ]
+        },
+        {
+          "linkId": "zip",
+          "answer": [
+            {
+              "valueString": "94705"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "clinician",
+      "item": [
+        {
+          "linkId": "clinician-npi",
+          "answer": [
+            {
+              "valueString": "1999999976"
+            }
+          ]
+        },
+        {
+          "linkId": "dementia-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "residence",
+      "item": [
+        {
+          "linkId": "eligible-residence-attestation",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "residence-type",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "res-private",
+                "display": "Private residence"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "staging",
+      "item": [
+        {
+          "linkId": "staging-tool",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "fast-stage",
+                "display": "Functional Assessment Staging Tool stage"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "fast-stage",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "fast-6c",
+                "display": "FAST stage 6c"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "caregiver",
+      "item": [
+        {
+          "linkId": "has-pcg",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
+                "code": "pcg-no",
+                "display": "No caregiver"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "promis",
+      "item": [
+        {
+          "linkId": "Global01",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global02",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global03",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global04",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "Global05",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global06",
+          "answer": [
+            {
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "linkId": "Global07",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global08",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global09",
+          "answer": [
+            {
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "linkId": "Global10",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "gph-t",
+          "answer": [
+            {
+              "valueDecimal": 35
+            }
+          ]
+        },
+        {
+          "linkId": "gmh-t",
+          "answer": [
+            {
+              "valueDecimal": 37
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

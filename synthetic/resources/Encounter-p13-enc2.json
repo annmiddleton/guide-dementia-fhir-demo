@@ -50,8 +50,8 @@
       "coding": [
         {
           "system": "https://annmiddleton.github.io/guide-dementia-fhir-demo/CodeSystem/guide-local",
-          "code": "unalign-ineligible-stage",
-          "display": "Stage below eligibility (CDR under 1 or FAST under 4)"
+          "code": "unalign-no-dementia",
+          "display": "No longer has dementia"
         }
       ]
     }

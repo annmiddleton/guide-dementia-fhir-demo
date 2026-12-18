@@ -43,23 +43,24 @@ Description: "PAAF has_pcg values."
 ValueSet: GUIDEResidenceTypeVS
 Id: guide-residence-type-vs
 Title: "GUIDE Residence Type Values"
-Description: "PAAF residence_type values, plus long-term nursing home for unalignment."
+Description: "PAAF residence types: private residence and approved RCC are eligible; memory care unit and long-term nursing home lead to unalignment."
 * ^experimental = true
 * GUIDELocalCodes#res-private
-* GUIDELocalCodes#res-assisted-living
+* GUIDELocalCodes#res-rcc
 * GUIDELocalCodes#res-memory-care
 * GUIDELocalCodes#res-nursing-home
 
 ValueSet: GUIDETierVS
 Id: guide-tier-vs
 Title: "GUIDE Tier Values"
-Description: "The five GUIDE tiers from RFA Table 2, plus pending when caregiver status is undetermined."
+Description: "The six GUIDE tiers (Payment Methodology Paper v3.0, Exhibit 5, effective July 1, 2026), plus pending when caregiver status is undetermined."
 * ^experimental = true
 * GUIDELocalCodes#tier-low-dyad
 * GUIDELocalCodes#tier-moderate-dyad
 * GUIDELocalCodes#tier-high-dyad
 * GUIDELocalCodes#tier-low-individual
 * GUIDELocalCodes#tier-modhigh-individual
+* GUIDELocalCodes#tier-rcc
 * GUIDELocalCodes#tier-pending
 
 ValueSet: GUIDEAssessmentTypeVS
@@ -81,16 +82,35 @@ Description: "Reassessment and unalignment reasons."
 * GUIDELocalCodes#reason-caregiver-burden
 * GUIDELocalCodes#reason-caregiver-loss
 * GUIDELocalCodes#reason-new-caregiver
-* GUIDELocalCodes#unalign-ineligible-stage
+* GUIDELocalCodes#reason-residence-change
+* GUIDELocalCodes#unalign-death
+* GUIDELocalCodes#unalign-lost-parts-ab
+* GUIDELocalCodes#unalign-ma-pace
+* GUIDELocalCodes#unalign-not-primary-payer
+* GUIDELocalCodes#unalign-hospice
 * GUIDELocalCodes#unalign-nursing-home
+* GUIDELocalCodes#unalign-no-claims
+* GUIDELocalCodes#unalign-request
+* GUIDELocalCodes#unalign-ineligible-residence
+* GUIDELocalCodes#unalign-moved-out
+* GUIDELocalCodes#unalign-no-dementia
 
 ValueSet: GUIDEUnalignmentReasonVS
 Id: guide-unalignment-reason-vs
 Title: "GUIDE Unalignment Reasons"
 Description: "Why alignment ended."
 * ^experimental = true
-* GUIDELocalCodes#unalign-ineligible-stage
+* GUIDELocalCodes#unalign-death
+* GUIDELocalCodes#unalign-lost-parts-ab
+* GUIDELocalCodes#unalign-ma-pace
+* GUIDELocalCodes#unalign-not-primary-payer
+* GUIDELocalCodes#unalign-hospice
 * GUIDELocalCodes#unalign-nursing-home
+* GUIDELocalCodes#unalign-no-claims
+* GUIDELocalCodes#unalign-request
+* GUIDELocalCodes#unalign-ineligible-residence
+* GUIDELocalCodes#unalign-moved-out
+* GUIDELocalCodes#unalign-no-dementia
 
 ValueSet: GUIDEPromisScoreVS
 Id: guide-promis-score-vs

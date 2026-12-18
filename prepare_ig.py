@@ -48,8 +48,8 @@ def write_valuesets():
         ("GUIDEStagingInstrumentVS", "guide-staging-instrument-vs", "GUIDE Staging Instruments", "CMS-approved staging tools: CDR global score or FAST stage.", ["cdr-global", "fast-stage"]),
         ("GUIDEFASTStageVS", "guide-fast-stage-vs", "GUIDE FAST Stages", "FAST stages 1 to 7f.", [f"fast-{f}" for f in g.FAST_CODES]),
         ("GUIDECaregiverStatusVS", "guide-caregiver-status-vs", "GUIDE Caregiver Status Values", "PAAF has_pcg values.", [c for c in codes if c.startswith("pcg-")]),
-        ("GUIDEResidenceTypeVS", "guide-residence-type-vs", "GUIDE Residence Type Values", "PAAF residence_type values, plus long-term nursing home for unalignment.", [c for c in codes if c.startswith("res-")]),
-        ("GUIDETierVS", "guide-tier-vs", "GUIDE Tier Values", "The five GUIDE tiers from RFA Table 2, plus pending when caregiver status is undetermined.", [c for c in codes if c.startswith("tier-")]),
+        ("GUIDEResidenceTypeVS", "guide-residence-type-vs", "GUIDE Residence Type Values", "PAAF residence types: private residence and approved RCC are eligible; memory care unit and long-term nursing home lead to unalignment.", [c for c in codes if c.startswith("res-")]),
+        ("GUIDETierVS", "guide-tier-vs", "GUIDE Tier Values", "The six GUIDE tiers (Payment Methodology Paper v3.0, Exhibit 5, effective July 1, 2026), plus pending when caregiver status is undetermined.", [c for c in codes if c.startswith("tier-")]),
         ("GUIDEAssessmentTypeVS", "guide-assessment-type-vs", "GUIDE Assessment Types", "Initial, reassessment, annual, and unalignment.", [c for c in codes if c.startswith("assess-")]),
         ("GUIDEAssessmentReasonVS", "guide-assessment-reason-vs", "GUIDE Assessment Reasons", "Reassessment and unalignment reasons.", [c for c in codes if c.startswith("reason-") or c.startswith("unalign-")]),
         ("GUIDEUnalignmentReasonVS", "guide-unalignment-reason-vs", "GUIDE Unalignment Reasons", "Why alignment ended.", [c for c in codes if c.startswith("unalign-")]),
@@ -111,7 +111,7 @@ def write_examples():
 
 def write_personas_page():
     rows = list(csv.DictReader(open("synthetic/personas.csv")))
-    lab = lambda t: {"": "Unaligned"}.get(t, t.replace("tier-", "").replace("-", " ").replace("modhigh", "moderate to high").capitalize()) if t else "Unaligned"
+    lab = lambda t: ("RCC" if t == "tier-rcc" else t.replace("tier-", "").replace("-", " ").replace("modhigh", "moderate to high").capitalize()) if t else "Unaligned"
     out = ["Each persona tests one rule from the [Build Decisions](decisions.html). All people and identifiers are synthetic.", "",
            "| Persona | Situation | Final tier | Respite eligible | Assessments |", "| --- | --- | --- | --- | --- |"]
     for r in rows:
